@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\Large Long plateaus in factorial divisor ratios}\\[4pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+\noindent
+\href{https://github.com/plasma-ai/erdos-420}{Plasma AI} already proved the two density questions in Erd\H{o}s problem 420. We give a variant using the classical Banks--Freiberg--Maynard sieve. The additional feature is simultaneous approximation across a range of window lengths. This draft has not been formally verified or peer reviewed. No priority is claimed.
+
+Write $D(n)=\tau(n!)$, $\log_j$ for the $j$-fold iterated natural logarithm, and
+\[
+ Y(x)=\log x\,\log_2 x/(\log_3 x)^4.
+\]
+\begin{thm}
+For $R>1$, $\eta>0$ and any fixed $A>0$ there is an integer $H$ such that for all sufficiently large $X$ some integer $x\in[X,3X]$ satisfies
+\[
+ \left|\log\frac{D(x+s)}{D(x)}-\log R\right|<\eta
+ \qquad(H\le s\le A Y(x),\ s\in\mathbb Z).
+\]
+\end{thm}
+Consequently every tail of the ratios with $s=\lfloor f(x)\rfloor$ is dense in $(1,\infty)$ whenever $f\to\infty$ and $f=O(Y)$. Monotonicity is unnecessary. This does not settle divergence at sufficiently large powers of $\log x$.
+
+\section*{1. The jumps and the cluster}
+Set $J(t)=\log D(t)-\log D(t-1)$. Each $p\mid t$ contributes
+\[
+ \log\left(1+\frac{v_p(t)}{1+v_p((t-1)!)}\right).
+\]
+Since $1+v_p((t-1)!)\ge t/p$, the total for $p\le\sqrt t$ is $O(t^{-1/2}\log t)$. There is at most one larger prime. If it exists, write $t=ap$. Its contribution is exactly $\log(1+1/a)$ since $p^2>t$.
+
+Choose an integer $q$ with $u=\log(1+1/q)<\eta/3$ and an integer $m$ with $mu>\log R$. Put $N=\lceil X/q\rceil$, $L=\log N$, $V=\log L$, $U=\log V$. All parameters except $N$ and those explicitly varying with it are fixed. Our target positions are $qn+qh_i$, where $h_i=i k!$, $1\le i\le k$, and $N<n\le 2N$. We will arrange at least $m$ primes among $n+h_i$ and negligible total jump at the other positions $qn+h$, $1\le h\le M=\lceil 3(A+1)LV/U^4\rceil$, $h\notin\{qh_i\}$.
+
+\section*{2. Sieve input}
+Use \href{https://arxiv.org/pdf/1404.5094v2}{Banks, Freiberg and Maynard (BFM), Section 4.2}, equations (4.15)--(4.22) and Lemmas 4.4--4.6. Take $\delta=1/10$, then $k$ sufficiently large (a multiple as in their Theorem 4.3), then $\epsilon>0$ sufficiently small depending on $k$. Set
+\[
+ w=\epsilon L,\qquad Z=Z_{N^{4\epsilon}},\qquad
+ W=\prod_{p\le w,\,p\nmid Z}p,\qquad B=L\varphi(W)/W\asymp L/V .
+\]
+Here $Z$ is one or a single prime. The tuple is admissible, its differences have only fixed prime factors, and the partitions required in the setup can be arbitrary of the indicated sizes. For any $b\bmod W$ avoiding $-h_i$ modulo every prime of $W$, use the nonnegative weights
+\[
+ \omega(n)=\left(\sum_{d_i\mid n+h_i\ \forall i}\lambda_{d_1,\dots,d_k}\right)^2
+\]
+on $n\equiv b\bmod W$ in $(N,2N]$. The coefficients vanish when $(\prod d_i,Z)>1$ and otherwise are $\prod_i\mu(d_i)$ times a fixed finite sum of products of smooth cutoffs in $\log d_i/L$, supported on $\prod d_i\le N^\delta$. Write $\mathbb P_\omega$ for the normalized weights. By Lemma 4.5(i),(ii) their mass is asymptotic to $(N/W)B^{-k} I_k(F)$ and the expected prime count tends to $kJ_k(F)/I_k(F)$. By Lemma 4.6 this last ratio can be made larger than $m+1$. The estimates apply to varying admissible $b$ (the progression error is bounded by a maximum over reduced classes). Hence the probability of at least $m$ primes is bounded below by a positive constant.
+
+\section*{3. Choosing the progression}
+Put $z=\exp(V/(10U))$. We use the notation $\sum_h^*$ for the non-target offsets above. We claim that one can choose $b$ with
+\[
+ \sum_h^* g_h^{-1}=o(L/V),\qquad g_h=(qb+h,W).
+\]
+Use $b=0\bmod p$ for $z<p\mid W$ and choose independently and uniformly among admissible residues for $p\le z$ dividing $W$. The medium-prime choice is admissible for large $N$. If a medium prime divides $h$, then $g_h>z$. The total cost is at most $M/z$. Multiples of an omitted prime in $(z,w]$ also cost at most $M/z$.
+
+Of the remaining offsets, those with all prime factors at most $z$ number at most
+\[
+ M^{1-1/\log z}\prod_{p\le z}(1-p^{-1+1/\log z})^{-1}\ll M V^{-10}\log z .
+\]
+Indeed the logarithm of the product differs from $\sum_{p\le z}1/p$ by $O(1)$, using $\sum_{p\le z}(\log p)/p\ll\log z$ and summability of the higher powers. Also $M\ge L$ eventually. The other offsets have a prime factor greater than $w$, so they number
+\[
+ \le\sum_{a\le M/w}\pi(M/a)\ll (M/V)(1+\log(M/w))\ll MU/V .
+\]
+For each such $h$ put $E_h=q\prod_i|h-qh_i|>0$. At every $p\le z$ in $W$ not dividing $E_h$, the chance that $p\mid qb+h$ is at least $1/p$. Thus
+\[
+ \E g_h^{-1}\le \prod_{\substack{p\le z\\p\nmid Z E_h}}
+ (1-1/p+1/p^2)\ll \frac{U}{\log z}\ll U^2/V .
+\]
+For the last estimate use Mertens' product theorem. Removing primes up to $V$ costs $O(\log V)$, while $\log E_h=O_k(V)$ bounds the sum of reciprocals of its prime divisors above $V$ by $O_k(1)$. Removing $Z$ costs at most a constant. Altogether the expected cost is $O(L/(VU))+o(L/V)$, proving the claim.
+
+\section*{4. One additional form}
+Uniformly in the non-target offsets we have
+\[
+ \mathbb P_\omega(qn+h\text{ has no prime factor in }(w,N^{1/10}])\ll B^{-1}.
+\]
+Here are details to handle even primes dividing $h-qh_i$ above $w$. Denote by $P$ the primes $w<p\le N$ not dividing $Z$. Let $C\subset P$ consist of those dividing $\prod_i(h-qh_i)$. Since $M+q h_k<w^2$ eventually, $|C|\le k$. Choose a smooth real cutoff $G$ on the nonnegative half-line with support in $[0,0.09]$ and $G(0)=1$. Majorize the event by
+\[
+ \left(\sum_{\substack{e\mid qn+h\\p\mid e\Rightarrow p\in P\setminus C}}
+ \mu(e)G(\log e/L)\right)^2 .
+\]
+On the event this square is one. All tuple divisors may likewise be restricted to primes in $P$ by admissibility and the coefficient definition.
+
+Expand the product of this square with $\omega$. By the Chinese remainder theorem its sum equals $N/W$ times its expectation with independent uniform residues modulo each prime in $P$, up to $O(N^{2\delta+0.18+o(1)})$. Indeed each expanded congruence has error at most one, and the number of divisor vectors of product at most $N^\delta$ is $N^{\delta+o(1)}$. This error is negligible even relative to $(N/W)B^{-k-1}$ since $W<N^{2\epsilon}$.
+
+At every $p\notin C$ in $P$ there are $k+1$ distinct roots, one per form. At $p\in C$ we ignore the last form, leaving $k$ distinct roots. Compare to a fictitious model having $k+1$ distinct roots at every prime, and restrict that model to no last-form hit anywhere in $C$. Retain the original probability mass without renormalizing. At each $p\in C$ the individual tuple-hit masses agree, and the ratio of the no-hit masses is $(p-k)/(p-k-1)$. Their product is bounded by two for large $N$. On this restricted sample the last divisor sum equals the full one using $P$. The integrand is nonnegative, so the actual expectation is at most twice the unrestricted fictitious expectation with the full last sum.
+
+The latter is $O(B^{-k-1})$ by BFM Lemma 4.4 in dimension $k+1$. Indeed in the expansion the least common multiples within coordinates must be pairwise coprime, as a prime can hit only one coordinate. The probability then equals the reciprocal of their product. This is precisely the sum in that lemma, applied termwise to the finite smooth product expansion with the additional cutoff $G$. The lemma is an arithmetic sum estimate with no tuple or partition requirement. Division by the mass proves the bound.
+
+\section*{5. From small background to a plateau}
+For $t=qn+h$ with a prime $p>\sqrt t$ and $t=ap$, we have $g_h\mid a$. If $a$ has a prime factor above $w$, then $a>wg_h$. Otherwise $t$ satisfies the event of Section 4. Thus
+\[
+ \E_\omega\sum_h^* J(qn+h)
+ \ll M L/\sqrt N+(1/w+1/B)\sum_h^*g_h^{-1}=o(1).
+\]
+Since the cluster event has probability bounded below, some $n$ on it has total non-target jump $o(1)$. At each target the jump is at most $u+o(1)$, because any prime above the square root leaves a cofactor divisible by $q$. At a target with $n+h_i$ prime the jump is at least $u$.
+
+Take $H=qh_k$. As $j$ increases from 0 to $H$, the sum of target jumps with $qh_i>j$ decreases from above $\log R$ to zero in steps of size at most $u+o(1)$. Choose $j$ at the first crossing below or at $\log R$ and set $x=qn+j$. Every window $(x,x+s]$ in the theorem contains exactly these targets and stays inside $(qn,qn+M]$, because $Y(x)\sim LV/U^4$. Its other jumps total $o(1)$. The resulting error is at most $u+o(1)<\eta$, and $X\le x\le3X$ for large $X$. \hfill$\square$
+\end{document}
