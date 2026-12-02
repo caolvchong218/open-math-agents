@@ -1,0 +1,395 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large Two-value concentration for fresh prime divisors}\\[4pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+\noindent
+For $n\ge1$ and $k\ge0$ count distinct primes $p\mid n+k$ satisfying $p>k$ by $v(n,k)$, and those satisfying $p^{v_p(n+k)}>k$ by $V(n,k)$. These are precisely the primes, respectively exact prime powers, that have not divided any of the preceding $k$ numbers. Denote the suprema over $k\ge\ell$ by $v_\ell(n),V_\ell(n)$.
+\href{https://www.erdosproblems.com/889}{Erd\H{o}s and Selfridge} ask about divergence for every sufficiently large $n$. We treat the size and fluctuations for almost all $n$.
+
+\begin{theorem}
+Assume the Riemann hypothesis for $\zeta$. Put $L=\log X$ and $B=\sqrt{2L/\log L}$. There are a real $b=b(X)\sim B$ and an integer $m=m(X)=b+O(1)$, specified below, such that for all but $o(X)$ integers $n\in[X,2X]$,
+\[
+ v_\ell(n)=V_0(n)\in\{m-2,m-1\}
+ \qquad(0\le\ell\le \exp(L/(2B)),\ \ell\in\mathbb Z).
+\]
+At most two consecutive integers suffice. This number is optimal even for $v_0$ alone, as shown in Section 8.
+\end{theorem}
+The Riemann hypothesis (RH) is stated explicitly to identify the analytic input.
+\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean FRO and the Mathlib Initiative report verification of Alp\"oge's proof}.
+We have not replayed that proof. The present argument has not undergone independent peer review or formal verification. We make no claim of priority.
+
+\section*{1. The center}
+Write $I(t)=\int_t^\infty e^{-u}\dd u/u$, $H(t)=e^{-t}/I(t)$.
+For $0.95 B\le r\le1.05 B$ real put $A=L/r$ and
+\[
+ F_r(x)=2x+r\log I(x^2/L)-\log\Gamma(r+1),\qquad
+ f(r)=\max_{A/2\le x\le 2A}F_r(x).
+\]
+The center $b$ is the unique zero of $f$ in this range for large $X$. To see this, integration by parts gives $H(t)=t+1+O(1/t)$. Then
+\[
+ F'_r(x)=2-2rH(t)/x,\qquad
+ \frac{\dd}{\dd x}\log(H(t)/x)=\frac{2(H(t)-t)-1}{x},\qquad t=x^2/L .
+\]
+The unique maximum is interior, at $x=x_r=rH(t)$, with $x_r=A-r+O(r^2/A)$. Indeed the derivative changes sign, first giving $x_r\sim A$, then $x_r(1-x_r/A)=r+O(r^2/A)$.
+Stirling's formula and $\log I(t)=-t-\log t+O(1/t)$ give
+\[
+ f(r)=A+r-r\log A+o(r).
+\]
+Here $2x_r-rx_r^2/L=A-O(r^2/A)$. The endpoint signs are opposite and $b\sim B$. By differentiation at the maximizer,
+\[
+ f'(r)=\log I(x_r^2/L)-\Gamma'(r+1)/\Gamma(r+1)<0 ,
+ \qquad f'(r)=-(1+o(1))\log L\quad(r\sim B).
+\]
+In particular $L/b^2=\log(L/b)-1+o(1)$.
+
+\newpage
+\section*{2. First moment}
+In this section $r=b+O(1)$ is an integer. A witness for $V(n,k)\ge r$ gives $r$ powers of distinct primes, each exceeding $k$, with product $d\mid n+k$. Since $(k+1)^r\le2X+k$, we have $k\le X$ and $d\le3X$. For any fixed $k,d$ the fraction of starts with $d\mid n+k$ is $O(1/d)$.
+
+Offsets $0\le k\le\exp(0.6 A)$ contribute $o(1)$ to the proportion by the union bound
+\[
+ \ll e^{0.6 A}\frac{(\log\log(3X)+O(1))^r}{r!}=o(1).
+\]
+Here the reciprocal sum of all higher prime powers is bounded, and $r\log r\sim A$. Stratify the remaining offsets by $x=\lfloor\log k\rfloor$. Then $A/2\le x\le 2A$ and there are $O(A)$ bins. Put $s=x/L$. In this bin the fraction is at most
+\[
+ \ll \frac{e^x(3X)^s}{r!}
+ \left(\sum_{p^j\ge e^x,\ j\ge1}p^{-j(1+s)}\right)^r
+ \ll e^{F_r(x)}.
+\]
+For the first inequality multiply by $(3X/d)^s$ and allow all ordered lists after division by $r!$. For the second, the prime sum equals $(1+o(1/r))I(sx)$ uniformly, by the prime number theorem with classical remainder and partial summation. More explicitly, integrating $u^{-1-s}$ against $\dd\operatorname{Li}(u)$ gives $I(sx)$, and the error is $O((1+1/s)e^{-sx-c\sqrt{x}})$ for some $c>0$. The higher powers contribute $O(e^{-x/2})$ by splitting at $p=e^{x/2}$ and summing geometric tails.
+
+For any integer $r=b+O(1)$ the contribution with at least one higher power is also $o(1)$. Indeed the large-offset bin bound then gains a factor $O(r e^{-x/2}/I(sx))$, smaller than every inverse power of $L$, whereas $e^{f(r)}=L^{O(1)}$. In particular outside these exceptional sets every offset giving at least $r$ counted prime powers uses only first powers (choose a subset including any offending power), and exceeds $e^{0.6 A}$.
+
+For the remaining prime-only events we refine the bin estimate. When summing over ordered lists with weights $p^{-1-s}$, retain
+\[
+ (d/(3X))^s\,{\bf1}_{d\le3X}
+\]
+inside the sum. With independent primes $p\ge e^x$ sampled proportionally to these weights, the expectation of this factor is $O(r^{-1/2})$. Indeed $s(\log p-x)$ has variance tending to one and bounded third absolute moment, uniformly in the bins. To see this, its upper tail at $v\ge0$ is $(1+o(1))I(sx+v)/I(sx)$, by the same partial summation uniformly even for increased cutoffs. The ratio tends to $e^{-v}$ for fixed $v$ and is bounded by $e^{-v}$ by translating the integral. Thus convergence of moments follows. The Berry--Esseen theorem now bounds the probability of $s\log(3X/d)$ in any unit interval by $O(1/\sqrt r)$. Sum over the intervals $[j,j+1)$ for $j\ge0$ with weights $e^{-j}$.
+
+Moreover $F_r''(x)=-(2rH(t)/x^2)(2(H(t)-t)-1)$, so $-F_r''$ is comparable to $1/A$ throughout the range. Summing the Gaussian upper bound around $x_r$ gives $\sum_x e^{F_r(x)}\ll \sqrt A\,e^{f(r)}$ over integer bins.
+Let $b_*$ solve $f(b_*)=-\tfrac34\log\log L$ near $b$, and put
+$m=\lceil b_*\rceil$. The derivative estimate gives $b_*=b+o(1)$.
+At $r=m$ the resulting bound
+$\ll\sqrt{A/m}\,e^{f(m)}\ll(\log L)^{-1/4}$ tends to zero.
+
+For the rest of the proof fix $r=m-2$, $A=L/r$, and write $x_0=x_r$.
+We shall use
+\begin{equation}
+ e^{f(r)}\gg L(\log L)^{1/4}.                         \label{eq:margin}
+\end{equation}
+Indeed $r\le b_*-1$. Uniformly for $u=b+O(1)$ we have
+$x_u^2/L=L/u^2-2+o(1)=\log(L/u)-3+o(1)$, by Section 1.
+Stationarity and the digamma estimate give
+$f'(u)=-x_u^2/L-\log x_u+o(1)=-2\log(L/u)+O(1)$.
+Since $(L/u)^2\asymp L\log L$, integration gives \eqref{eq:margin}.
+
+\section*{3. Many offset scales and broad prime completion}
+We describe the measures and the counting estimate needed for the
+lower bound. Put $J=\lfloor\sqrt r\rfloor$. For $0\le j<J$ let
+\[
+ x_j=x_0+j,\quad y_j=e^{x_j},\quad s_j=x_j/L,\quad
+ t_j=s_j x_j,\quad T_j=X/y_j .
+\]
+Here and below $x_j$ denotes a scale, distinct from the maximizer
+notation $x_u$ of Section 1. Uniformly, $s_j\sim1/r$,
+$F_r(x_j)=f(r)+O(1)$ by the curvature bound, and $H(t_j)\asymp L/r^2$.
+
+Choose a large fixed $C>5$, to be specified below. Write $Q_j(u)$ for
+a smooth cutoff between zero and one, supported on $[x_j,5x_j]$
+and equal to one on $[x_j+1,5x_j-1]$, with fixed translated smooth
+transitions. Let $w(u)$ equal the convolution of the indicator of
+$[3r/2,(C+1/2)r]$ with $10r$ copies of the uniform probability
+density on $[-1/40,1/40]$. Thus $0\le w\le1$, it vanishes outside
+$[r,(C+1)r]$, and equals one on $[2r,Cr]$. Its Fourier transform is
+bounded by $O_C(r)\min(1,(40/|\xi|)^{10r})$.
+
+Form the nonnegative measure on the logarithmic line
+\[
+ D_j=\sum_d \frac{c_{jd}}{\sqrt d}\delta_{\log d},\qquad
+ c_{jd}=\frac{w(L-x_j-\log d)}{(r-1)!}
+ \sum_{\substack{a p_1\cdots p_{r-1}=d\\1\le a\le e^r}}
+ \prod_{\nu=1}^{r-1}Q_j(\log p_\nu).
+\]
+The sum uses ordered primes, allowing repetition. The cofactor $a$
+is uniquely determined since $e^r<y_j$, so $0\le c_{jd}\le1$.
+Also $d\le T_j e^{-r}$. Set $W_j=\sum_d c_{jd}/d$. We claim
+\begin{equation}
+ y_j W_j\gg_C e^{f(r)}H(t_j) r^{3/2}.                \label{eq:mass}
+\end{equation}
+
+For this estimate sample $r-1$ independent primes in
+$[e^{x_j+1},e^{5x_j-1}]$ with weights $p^{-1-s_j}$.
+Their individual normalizing sum is $I(t_j)(1+O(1/r))$.
+Indeed the removed lower strip costs $O(s_j)$ relatively,
+and the removed upper tail costs $O(e^{-4t_j})=o(1/r)$.
+Each log prime has mean $A+O(\sqrt r)$, standard deviation
+comparable to $r$, and third absolute centered moment $O(r^3)$.
+For details, before truncation the continuous log density
+$e^{-s_j u}/(u I(t_j))$ on $u\ge x_j$ has mean $H(t_j)/s_j$.
+This equals $A$ at $j=0$ and has bounded derivative as a
+function of $x_j$ by the derivative formula in Section 1.
+Truncation changes the mean by $O(1)$, by integrating the centered
+variable $u-x_j$ over the discarded tails and renormalizing.
+The scaled variable $s_j(u-x_j)$ converges in moments to a
+mean-one exponential. Partial summation with the remainder of
+Section 2 transfers all these estimates to primes, with errors
+smaller than any inverse power of $L$ in the moments through order
+three, since the integrands have only powers of $u$ as extra factors.
+
+For each $a\le e^r$, the probability that the sum of the log primes
+belongs to
+\[
+ [L-x_j-\log a-Cr,\ L-x_j-\log a-2r]
+\]
+is $\gg1/\sqrt r$. Indeed its right endpoint is within $O(r^{3/2})$
+of the mean, with an absolute constant independent of $C$.
+For each fixed $C$, the normal mass is at least an absolute constant
+times $(C-2)/\sqrt r$ for all large $X$. The Berry--Esseen error
+is $O(1/\sqrt r)$ independently of $C$, so choose $C$ sufficiently
+large. On this event $w=1$. Removing the tilt multiplies the
+weights by at least a fixed positive constant times
+$e^{s_j(L-x_j)}$. Hence
+\[
+ W_j\gg_C \frac{I(t_j)^{r-1}}{(r-1)!}
+            \frac{e^{s_j(L-x_j)}}{\sqrt r}
+            \sum_{a\le e^r}\frac1a .
+\]
+This gives \eqref{eq:mass}.
+
+Choose a fixed smooth nonnegative $G$ supported on $[1/2,C+3]$
+and equal to one on $[1,C+2]$. Put
+\begin{align*}
+ P_j&=\sum_p\frac{\log p}{\sqrt p}
+           G((\log p-x_j)/r)\delta_{\log p},\\
+ C_j(\dd u)&=e^{u/2}G((u-x_j)/r)\dd u,\qquad E_j=P_j-C_j .
+\end{align*}
+The opportunity for a saving here is that the completing prime
+ranges over a logarithmic interval of length comparable to $r$.
+The following sections control the resulting error.
+
+\section*{4. A bound outside a very small frequency set}
+Use the Fourier convention $\widehat g(\xi)=\int g(u)e^{-i\xi u}\dd u$.
+Under RH, uniformly in $j$,
+\begin{equation}
+ |\widehat E_j(\xi)|\ll_C r+
+ r\sum_{\rho=1/2+i\gamma} (1+r^2(\gamma-\xi)^2)^{-1}.
+                                                        \label{eq:zeros}
+\end{equation}
+The sum counts multiplicities. Here are details. For a smooth compactly
+supported test $g$ on $(0,\infty)$, the von Mangoldt explicit formula
+gives
+\begin{align*}
+ \sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n)n^{-i\xi}
+ &=\int e^{u/2}g(u)e^{-i\xi u}\dd u
+ -\sum_\rho\widehat g(\xi-\gamma)\\
+ &\quad-\int\frac{e^{-u/2}}{e^{2u}-1}g(u)e^{-i\xi u}\dd u .
+\end{align*}
+This follows also by integrating the distributional explicit formula
+for $\psi(e^u)$ against the test, with the last term from trivial zeros.
+Apply it to $g(u)=G((u-x_j)/r)$. For prime squares the removed total
+is $O_C(r)$ by $\sum_{p\le z}(\log p)/p=\log z+O(1)$.
+Powers of exponent at least three have bounded total weight.
+Rapid Fourier decay gives \eqref{eq:zeros}. The usual unit-interval
+zero count yields $|\widehat E_j(\xi)|\ll_C r\log(2+|\xi|)$
+everywhere. In particular $|\widehat E_j|\ll_C L$ for
+$|\xi|\le e^{x_0}$.
+
+We next prove the existence of a set $\mathcal B$ in
+$e^{x_0}<|\xi|\le X$ with
+\begin{equation}
+ |\mathcal B|\le X\exp\{-c_1 A\log A\},\qquad
+ \sup_j|\widehat E_j(\xi)|\ll_C L
+ \quad (|\xi|\le X,\ \xi\notin\mathcal B)                \label{eq:bad}
+\end{equation}
+for some absolute $c_1>0$. Put $F(v)=(\sin v/v)^2$ with its
+continuous value at zero. Then
+$(1+v^2)^{-1}\ll F(v)+F(v+\pi/2)$, and $\widehat F$ is bounded
+and supported on $[-2,2]$. Apply the Guinand--Weil explicit formula
+to $h(u)=F(r(u-\xi))$, and likewise with $\xi$ translated by
+$-\pi/(2r)$. In this convention the zero sum is
+\begin{align*}
+ \sum_\gamma h(\gamma)
+ &= h(i/2)+h(-i/2)
+ +\frac1{2\pi}\int_{\mathbb R}h(u)
+  \big(\Re(\Gamma'/\Gamma)(1/4+iu/2)-\log\pi\big)\dd u\\
+ &\quad-\frac1{2\pi}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+      \big(\widehat h(\log n)+\widehat h(-\log n)\big).
+\end{align*}
+The entire test decays quadratically in every fixed horizontal strip.
+The pole terms are $O(e^r/(r^2\xi^2))=o(1)$ in the indicated range.
+The gamma term is $O(L/r)$ by the log growth of the digamma
+function. Prime powers of exponent at least two contribute $O(1)$
+using the square estimate above and the transform factor $1/r$.
+What remains is bounded in absolute value by a fixed constant times
+\[
+ \left|\sum_{p\le e^{2r}} b_p p^{-i\xi}\right|,
+ \qquad |b_p|\ll\frac{\log p}{r\sqrt p},\qquad
+ \sum_p|b_p|^2\ll1.
+\]
+The translated test just changes phases of coefficients.
+The last bound follows by partial summation.
+
+Put $k=\lfloor L/(3r)\rfloor\asymp A$. Raising the prime polynomial
+to the $k$-th power gives length at most $X^{2/3}$. Its squared
+coefficient norm is at most $k!(\sum|b_p|^2)^k$ by unique
+factorization and Cauchy--Schwarz over permutations. The mean-value
+theorem for Dirichlet polynomials bounds the integral of the
+$2k$-th power on $[-X,X]$ by $X(O(k))^k$. The measure where either
+polynomial exceeds $A$ in modulus is therefore at most
+$X\exp(-c_1 A\log A)$. This proves \eqref{eq:bad}.
+
+\section*{5. The product measure on exceptional frequencies}
+We need a pointwise estimate much weaker than square-root cancellation
+with logarithmic losses at the full length. Namely, uniformly for
+$e^{x_0}\le|\xi|\le X$,
+\begin{equation}
+ |\widehat D_j(\xi)|\le \exp(O_C(r\log L)).              \label{eq:crude}
+\end{equation}
+First apply the explicit formula of Section 4 to $g(u)=Q_j(u)/u$.
+For $e^{x_0}/2\le |\xi|\le 2X$ we obtain
+\[
+ \left|\sum_p Q_j(\log p)p^{-1/2-i\xi}\right|\ll L^2.
+\]
+Indeed $\widehat g(v)\ll (1+v^2)^{-1}$ by two integrations by parts,
+uniformly in $j$. The zeros contribute $O(L)$ by the unit-interval
+count. The pole integral is $O(e^{5x_j/2}|\xi|^{-4})=o(1)$ by four
+integrations by parts, and the trivial zeros and removed powers
+contribute $O(L)$ or less. For all frequencies we also have the
+trivial bound $O(e^{5x_j/2})$.
+
+Before inserting $w$, the transform in \eqref{eq:crude} is the product
+of the $(r-1)$-st power of this prime polynomial divided by
+$(r-1)!$ and $\sum_{a\le e^r}a^{-1/2-i\xi}$, whose modulus is
+$O(e^{r/2})$. Inserting $w$ by Fourier inversion averages translates
+of the product against a complex density of modulus
+$|\widehat w|/(2\pi)$. For translation by at most $|\xi|/2$ the
+claimed estimate follows from the preceding prime bound and
+$\|\widehat w\|_1\ll_C r$. For larger translations use the trivial
+bound on the product, $\exp((5/2+o(1))L)$, and the tail mass
+$\ll_C r\,40^{10r}(|\xi|/2)^{1-10r}=\exp(-(10+o(1))L)$
+or smaller. This proves \eqref{eq:crude}.
+\section*{6. Combining the offset scales}
+Take a nonnegative smooth kernel $K$ supported inside $(-1/2,-1/4)$
+with integral one. Put $\delta_j=1/(2T_j)$,
+$K_\delta(u)=K(u/\delta)/\delta$ and
+\[
+ Z_j=\frac{K_{\delta_j}*D_j*E_j}{\sqrt X W_j}.
+\]
+We prove
+\begin{equation}
+ \left\|\frac1J\sum_{j<J} Z_j\right\|_2^2=o(1).         \label{eq:l2}
+\end{equation}
+First, on the set $\mathcal B$ the squared Fourier norm of each
+$Z_j$ is uniformly $o(1)$ by \eqref{eq:bad}, \eqref{eq:crude},
+$|\widehat E_j|\ll_C rL$, and $W_j^{-1}\le\exp(O(A))$ by
+\eqref{eq:mass}. Indeed $A\asymp r\log L$ while the exponent in
+the measure estimate saves a constant times $A\log A$.
+
+For any $T>0$, the Dirichlet polynomial mean-value theorem gives
+\[
+ \int_{-T}^T|\widehat D_j(\xi)|^2\dd\xi
+ \ll (T+T_j e^{-r}) W_j
+\]
+since $c_{jd}^2\le c_{jd}$. For $|\xi|>X$ sum the estimate over
+dyadic shells $Y<|\xi|\le 2Y$ starting at $X$, multiplying by
+$O_C(r^2\log^2(2Y)(T_j/Y)^4/(X W_j^2))$. This gives
+$O_C(r^2 L^2 y_j^{-4}/W_j)=o(1)$ uniformly. The triangle inequality
+therefore handles these two discarded regions for the average.
+
+On the remaining set $\mathcal G=[-X,X]\setminus\mathcal B$,
+put $S_j=L^2/(y_j W_j)$. The last mean-value estimate and
+\eqref{eq:bad} give, for $0<T\le T_j$,
+\[
+ \int_{\mathcal G\cap[-T,T]}|\widehat Z_j|^2\dd\xi
+ \ll_C S_j(T/T_j+e^{-r}).
+\]
+Similarly for $T\ge T_j$, shell summation with the kernel decay gives
+\[
+ \int_{\mathcal G\setminus[-T,T]}|\widehat Z_j|^2\dd\xi
+ \ll_C S_j (T_j/T)^3 .
+\]
+In particular the total squared norm on $\mathcal G$ is $O_C(S_j)$.
+For $i\le j$ split at $T=\sqrt{T_i T_j}$. Below this point the
+low-frequency estimate for $i$ saves $O(e^{-(j-i)/2})$ since
+$j-i\le\sqrt r$. Above it the high-frequency estimate for $j$
+saves $O(e^{-3(j-i)/2})$. Cauchy--Schwarz on each part yields
+\[
+ \int_{\mathcal G}|\widehat Z_i\,\widehat Z_j|\dd\xi
+ \ll_C \sqrt{S_i S_j}\, e^{-|i-j|/4}.
+\]
+Summing the geometric bound and applying Plancherel gives
+\[
+ \left\|\frac1J\sum_{j<J} Z_j\right\|_2^2
+ \ll_C o(1)+\frac{\max_j S_j}{J}
+ \ll_C o(1)+\frac{L}{e^{f(r)}}=o(1),
+\]
+since $J\asymp\sqrt r$, $H(t_j)\asymp L/r^2$, and by
+\eqref{eq:margin}, \eqref{eq:mass}. This proves \eqref{eq:l2}.
+
+\section*{7. The integers detected}
+For $\log X\le u\le\log(2X+1)$ the continuous convolution
+$K_{\delta_j}*D_j*C_j$ at $u$ equals
+\[
+ e^{u/2}W_j\int K_{\delta_j}(v)e^{-v/2}\dd v
+ \ \ge\ \sqrt X W_j.
+\]
+Indeed throughout the integral
+$(u-v-x_j-\log d)/r\in[1,C+2]$ by the support of $w$.
+If all the discrete convolutions $K_{\delta_j}*D_j*P_j$
+vanish there, the modulus of the average in \eqref{eq:l2} is
+at least one. The set of such $u$ has measure $o(1)$. Each integer
+$n\in[X,2X]$ gives an interval $[\log n,\log(n+1))$ of length
+$\gg1/X$. Thus outside $o(X)$ starts, one of these convolutions
+is positive somewhere on the interval. As a result $n+k$ is divisible
+by a product of $r$ primes each at least $y_j$, repetitions allowed,
+where $y_j/9<k<0.6y_j$. This follows by bounding the detected integer
+between $e^{u+\delta_j/4}$ and $e^{u+\delta_j/2}$.
+
+We discard starts with a repeated prime in any such factorization.
+For one $j$ put $s=s_j$, $a_p=p^{-1-s}$ for $p\ge y_j$, and
+$z=r/I(t_j)$. We have $z=L^{O(1)}$ and
+$z\sum a_p=r+o(1)$ by Section 2. The sum of the tilted reciprocal
+weights of unordered multisets of $r$ primes having a repetition
+is at most
+\[
+ z^{-r}\prod_{p\ge y_j}(1-za_p)^{-1}
+           \sum_{p\ge y_j}(za_p)^2
+ \ll z^{-r}e^r z^2/y_j.
+\]
+Indeed, for each possible repeated prime factor remove two copies
+and majorize the remaining sum by the full generating product.
+Counting multiples up to $3X$ and summing over $k<y_j$, the fraction
+of these starts is therefore
+\[
+ \ll y_j(3X)^s z^{-r} e^r z^2/y_j
+ \ll e^{F_r(x_j)}\sqrt r\,z^2/y_j
+\]
+by Stirling's formula. Since $e^{f(r)}=L^{O(1)}$, even the sum over
+all $j$ is $o(1)$.
+
+We conclude $V_0(n)\ge v_0(n)\ge r=m-2$ outside $o(X)$ exceptions.
+By Section 2 the maximum for $V_0$ is below $m$, and every offset
+attaining it uses only first powers and exceeds
+$e^{0.6A}>\exp(L/(2B))$. At such an offset the two counts agree.
+This proves simultaneous equality and two-value concentration.
+\hfill$\square$
+\section*{8. Sharpness and location}
+For any fixed $\theta\in(0,1)$ and each large integer $a$, let $X_a$ be the first positive integer $X$ for which at least a fraction $\theta$ of the starts in $[X,2X]$ have $v_0(n)\ge a$. This exists by the theorem since $m(X)\to\infty$. Also $X_a\to\infty$, since each $v_0(n)$ is finite by the product bound of Section 2. Increasing $X$ by one changes a proportion by $O(1/X)$. Thus the proportion at the first crossing tends to $\theta$. Both sides of the cutoff must contain one of the two consecutive values. It follows that, along these scales, the proportions at $a-1$ and $a$ tend respectively to $1-\theta$ and $\theta$. In particular no single integer depending on $X$ can cover all but $o(X)$ starts uniformly in $X$.
+
+Moreover for $r=m-2$, all maximizing offsets for almost all starts satisfy
+\[
+ |\log k-x_r|\le C_0\sqrt{A\log L}
+\]
+for some absolute $C_0$, with $x_r$ the maximizer of Section 1. Indeed the small offsets are already excluded. In the other bins Section 2 yields $O(\exp(f(r)-c(x-x_r)^2/A))$ for the proportion with a witness. There are $O(A)$ bins and $f(r)=O(\log L)$. Choosing $C_0$ large and absorbing the bin rounding gives $o(1)$ after summation.
+\end{document}
+
+
+
