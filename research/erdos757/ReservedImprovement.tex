@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dist}{\operatorname{dist}}
+\title{A strict improvement from cubic neighborhoods\\in Erd\H{o}s problem 757}
+\author{AI-assisted working note}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+This note gives a computer-assisted deduction from the reweighted transversal
+bound documented in \href{https://github.com/caolvchong218/open-math-agents/tree/81819a9080a3e44996bd5886fb9557b4be845589/research/erdos757}{LowerWeights.md}. The underlying proof is due to \href{https://github.com/kyleglsn22-spec/Erdos757-palomar/tree/3497c97fb244f556808b18e3cc33e59bd25ef4c2}{Gilson}, building on Ma and Tang. Only the short-cycle lemma requires
+a new finite computation. The deduction and that computation are not Lean
+certificates.
+
+\section{Statement and input}
+
+Write $n,m,h,\tau$ for the numbers of vertices, edges, isolated edges and
+the minimum size of a vertex cover. An isolated edge meets no other edge.
+Throughout, vertices of degree zero are counted. Deletion removes specified
+vertices and all edges meeting them, keeping every other vertex.
+
+\begin{theorem}
+Let $H$ be a finite linear three-uniform hypergraph in which each subhypergraph
+on $k\ge2$ vertices has at most $k-2$ edges. Suppose that $H$ and each
+induced subhypergraph satisfy
+\begin{equation}\label{base}
+32\tau\le 8n+7m+h .
+\end{equation}
+Then
+\[
+\tau(H)\le \frac{52}{111} n(H).
+\]
+\end{theorem}
+
+In particular a finite real set in which every four points determine at least
+five positive differences has a Sidon subset of relative size at least
+$59/111=17/32+1/3552$. Here the hyperedges are three-term
+arithmetic progressions. We use the reduction and reweighted bound in
+\texttt{LowerSidon.lean} and \texttt{LowerStrong.lean}. The reduction gives
+linearity and excludes the exceptional configuration $F_7$. Distinct
+progressions have different middle points, and the two extreme points
+cannot be middle points. Thus hereditary sparsity holds, excluding any
+nonempty cubic subhypergraph. These hypotheses apply also to induced
+subhypergraphs, giving \eqref{base} even when vertices of degree zero are
+included. The four-point condition already rules out any collision of
+two distinct off-diagonal pair sums. Removing a cover therefore leaves
+a Sidon set.
+
+Put $P=17n+13m$ and $Q=16n+14m+2h$. Removing all isolated edges and
+their vertices leaves at most as many edges as vertices, so $2h\le n-m$
+and $Q\le P$. We start with $P$ and later switch to $Q$.
+For either potential, the gain of a deletion is the potential drop
+minus $64$ times the number of vertices added to the cover.
+
+\section{Patches}
+
+A vertex of degree three is cubic. Distance is measured in the graph
+joining vertices that share an edge. Distance to a set is the minimum
+distance to its vertices. A Berge cycle of length $r$ consists of distinct
+vertices $v_1,\dots,v_r$ and distinct edges $e_1,\dots,e_r$ with
+$v_i,v_{i+1}\in e_i$, cyclically. We refer to its listed vertices as
+core vertices. Triangles and squares mean Berge cycles of lengths three
+and four.
+
+Take disjoint sets $D,G$ of cubic vertices such that every edge incident
+to $G$ meets $D$. Delete $D\cup G$ and add $D$ to the cover. Let
+$d=|D|$, $g=|G|$, and let $\ell$ be $3d$ minus the number of edges
+meeting $D$. The $P$-gain and the total degree decrease on surviving
+vertices are respectively
+\begin{equation}\label{patch}
+p=17g-8d-13\ell,\qquad L=6d-3g-3\ell .
+\end{equation}
+Indeed the deleted edges carry $3(3d-\ell)$ incidences, of which
+$3(d+g)$ belong to deleted vertices.
+
+A square is called pure if the four edges have eight distinct vertices
+in their union. In any other square each core vertex belongs to the
+core of a triangle. Indeed none of the four third vertices can be core
+vertices, by linearity, and a third vertex cannot be shared by consecutive
+edges. A vertex shared by opposite edges forms a triangle with either
+of the intervening core pairs.
+
+\begin{lemma}[Computer-assisted short-cycle lemma]\label{tri}
+Assume maximum degree at most three and the linearity and sparsity
+hypotheses of the theorem. Mark any two distinct core vertices of a
+triangle or pure square. If all vertices within distance two of either
+marked vertex are cubic, there is a patch with $d\le6$ and $p\ge1$.
+It satisfies $d+g\le6p$ and $L\le9p$.
+\end{lemma}
+\begin{proof}
+The last two bounds follow by substituting $d=1,\ldots,6$,
+$\ell=0,\ldots,2d$, $g=0,\ldots,2d-\ell$ into \eqref{patch} and
+retaining triples with $p\ge1$. The range follows from $L\ge0$.
+Section~\ref{compute} gives the branching proof for existence.
+\end{proof}
+
+\section{First phase}
+
+Write $N=n(H)$ and $\Delta=N-m(H)\ge0$. Begin with credit
+$13\Delta=30N-P(H)$. While a vertex has degree $a\ge4$, add it to the
+cover and delete it. Its $P$-gain is $13a-47\ge5$. Let $B$ be the
+initial credit plus all these gains. At most $B/5$ vertices were
+deleted. In the remaining hypergraph all degrees are at most three.
+Call a vertex of degree less than three defective. Their number is
+at most the sum of the degree deficits
+\[
+3(n-m)=3\Delta+3\sum(a-1)\le 9B ,
+\]
+where the sum runs over the deletions.
+
+Apply Lemma~\ref{tri} and the following two reductions until none
+applies. If a degree-one vertex has a cubic neighbor, remove both,
+adding the neighbor to the cover. If a degree-two vertex has two
+nonadjacent cubic neighbors, one on each incident edge, remove
+all three, adding the neighbors to the cover. The $P$-gains are
+respectively $17\cdot2+13\cdot3-64=9$ and
+$17\cdot3+13\cdot6-128=1$. The total degree losses on surviving
+vertices are respectively $5$ and $10$, and the deleted defects have
+deficits two and one respectively. Thus the net increase in the total
+degree deficit is at most nine times the gain.
+
+Let $A$ be $B$ plus the gains since then. By the preceding estimates
+and Lemma~\ref{tri}, at most $6A$ vertices have been deleted and
+the total degree deficit is at most $9A$. Call the current hypergraph
+$J$, its isolated-edge count $h_0$, and switch from $P$ to $Q$
+with additional credit
+\[
+C=P(J)-Q(J)=n(J)-m(J)-2h_0\ge0 .
+\]
+In particular $C+2h_0\le3A$. Put aside the isolated edges and their
+vertices for the following neighborhood counts. The remaining
+defective vertices, called old defects, number $b\le3C$, since
+their total degree deficit is $3C$.
+
+\section{Counting the affected edges}
+
+For a vertex set $U$ define its cost to be
+\[
+F(U)=\sum_{e} f(|e\cap U|),\qquad
+(f(0),f(1),f(2),f(3))=(0,1,2,1).
+\]
+Equivalently, sum the degrees in $U$ and subtract twice the number
+of edges entirely in $U$. This cost cannot increase when vertices
+and their incident edges are deleted and labels on surviving
+vertices remain fixed.
+
+Work in $J$ outside the isolated edges. Let $U_0$ be the old defects,
+and $U_1,U_2$ the layers at distances exactly one and two from $U_0$.
+Write $u_i=|U_i|$, $U=U_0\cup U_1\cup U_2$. We claim
+\begin{equation}\label{layers}
+u_1+\tfrac73u_2\le (2+\tfrac73\cdot8)b.
+\end{equation}
+To see this, charge each layer vertex to an old defect along a shortest
+path. A degree-one defect has no cubic neighbor. For a degree-two
+defect let $k,l\in\{0,1,2\}$ count cubic neighbors on its two edges.
+It can account for at most $k+l$ vertices in the first layer and
+$4(k+l)-3kl$ in the second. Indeed in the absence of the degree-two
+reduction every cross pair of cubic neighbors shares an edge.
+These $kl$ edges are distinct by linearity. Each consumes two
+of the outward edge slots at the neighbors, and yields at most one
+new vertex instead of the four otherwise possible from those two
+slots. The maximum of
+$k+l+\tfrac73(4(k+l)-3kl)$ is attained at $(2,0)$ or $(0,2)$,
+giving \eqref{layers}.
+
+Every incidence at $U_0\cup U_1$, and at least one incidence per
+vertex of $U_2$, belongs to an edge entirely in $U$. An internal
+incidence costs $1/3$ when charging each internal edge equally to its
+vertices. All other incidences in $U$ cost one each. Therefore
+\[
+F(U)\le \tfrac23 b+u_1+\tfrac73u_2 .
+\]
+
+Using \eqref{layers} and $b\le3C$ gives $F(U)\le64C$.
+Give fixed bad labels to $U$ and to all vertices on isolated edges
+of $J$. Their total cost in $J$ and each subsequent induced subhypergraph
+is at most $64C+h_0$. Call a vertex outside the fixed labels exterior.
+Each triangle and each pure square in $J$ has at most one exterior
+core vertex by termination of the short-cycle reduction. Each
+nonpure square has at most two, by the triangles on the two
+intervening pairs. These restrictions hold in every subsequent
+hypergraph since all its edges were present in $J$.
+
+\section{Second phase}
+
+\paragraph{Defect reductions after the switch.}
+A new defect is
+a surviving vertex cubic in $J$ and now defective. Old defects
+may lose degree, but their full current distance-two neighborhoods
+remain in the fixed labels. Isolated components of $J$ stay unchanged.
+Exhaust the following two reductions before attempting the
+seven-vertex reduction of Lemma~\ref{other}. After that reduction,
+if successful, again exhaust both defect reductions. The procedure
+terminates when no further reduction is available. Call the final
+hypergraph $K$.
+
+First, delete a new degree-one defect and any cubic neighbor, adding
+the latter to the cover, provided at most four edges become newly
+isolated. This gains at least $16\cdot2+14\cdot3-64-2\cdot4=2$
+and increases the total deficit of new defects by at most $5-2=3$.
+When the first rule is exhausted any cubic neighbor of a new degree-one defect has
+all its five other neighbors defective. Indeed failure of the rule
+requires at least five new isolates from just five incidence losses
+on surviving vertices. Each loss must therefore occur at a
+degree-two vertex becoming degree one. In particular all required
+distance-two labels of new degree-one defects are provided already
+by fixed labels and closed neighborhoods of new defects. Indeed a
+path through a defective neighbor is accounted for by that neighbor,
+and a path through a cubic neighbor ends at a defect.
+
+Second, if a degree-two new defect $g$ has exterior cubic neighbors
+$x,y$ on respective incident edges, delete $g,x,y$, adding $x,y$
+to the cover, provided at most one edge becomes newly isolated.
+The two neighbors are nonadjacent, as an adjacency would give
+a triangle with two exterior core vertices or violate linearity.
+The gain is at least $16\cdot3+14\cdot6-64\cdot2-2=2$,
+and the new deficit increases by at most $10-1=9$.
+
+Call an exterior cubic neighbor of a new defect private if adjacent
+to no other new defect. No exterior vertex neighbors an old defect.
+We record two properties whenever both defect reductions are exhausted.
+
+\begin{enumerate}
+\item Any surviving common neighbor $w$ of $x,y$ in the proposed
+second reduction forces both $g,w$ to lie in $U_2$ in $J$.
+Indeed if, say, $x,w,g$ share an edge, the triangle on $w,g,y$
+forces $w,g$ into $U$. Otherwise the square $g,x,w,y$ has two
+exterior core vertices. It must be nonpure and can have at most
+two exterior cores. In either case $g,w$ have exterior neighbors
+and hence belong to $U_2$.
+
+\item If $x$ is private, then for any choice of $y$ as above
+there are at least two distinct degree-two new defects other
+than $g$ neighboring $y$, each incident to an edge consisting
+entirely of new defects. In particular $y$ cannot be private.
+
+Indeed failure of the proposed reduction gives at least two
+newly isolated edges. A cubic vertex $w$ on one would have
+to lose two edges. These must meet $x,y$ separately by linearity.
+Part 1 puts $w$ in $U_2$. As it is still cubic, all its incident
+edges in $J$ are still present. One meets $U_1$, and must be the
+edge becoming isolated, since the two removed edges meet the
+exterior. No old defect can belong to this edge, by distance
+from $x,y$. A new degree-one defect on it is also impossible, since
+its cubic neighbor $w$ has other cubic neighbors $x,y$, contrary
+to exhaustion of the first rule. Thus the member in $U_1$ would
+also have to lose an incident edge, impossible with exterior
+$x,y$. So all members of each newly isolated edge already had
+degree at most two, and by distance all are new defects. At least
+one on each edge must lose degree. Such a vertex had degree two
+and neighbors $y$ since $x$ is private. The isolates are disjoint.
+\end{enumerate}
+
+\paragraph{Labels for the seven-vertex reduction.}
+Initially label as bad all fixed vertices, new defects and their
+neighbors. By termination of the first defect reduction this
+already includes the distance-two layer of every degree-one defect.
+Some exterior cubic vertices will now be released from the bad labels.
+
+For each degree-two new defect $g$ with a private neighbor, all
+its private neighbors lie on one edge, the main edge, by part 2.
+Call its other edge the opposite edge. Do not release any of
+these neighbors if $g$ neighbors a degree-one defect. Otherwise
+apply the following rules.
+\begin{itemize}
+\item If the opposite edge contains a cubic vertex, release
+all private neighbors of $g$.
+\item If the opposite edge contains only defects, release
+private neighbors of $g$ only in pairs. In each such all-defect
+edge preserve at least one member whose neighbors are not
+released. If some member lacks a private pair, it already
+has this property. Otherwise retain one pair and release the
+other two.
+\end{itemize}
+In the second case all members of the opposite edge are new
+degree-two defects, since a private neighbor is exterior and
+old defects have distance at least three from it. A member
+with a private pair on its other edge cannot have a degree-one
+neighbor there. These prescriptions are consistent since a
+defect with a private neighbor has at most one edge of defects.
+
+All released vertices are exterior and cubic and have only
+one defective neighbor $g$. They have no degree-one vertex
+within distance two. Indeed a path via $g$ was excluded,
+and a path via a cubic vertex is impossible by the terminal
+first reduction (a cubic neighbor of a new degree-one vertex
+has no other cubic neighbor) and distance from old defects.
+
+Call all vertices without bad labels good.\par
+
+\begin{lemma}\label{other}
+Suppose $xyz$ is an edge of good vertices and each other edge
+at $x$ or $y$ contains at least one further good vertex. Then a patch
+of seven good vertices has $Q$-gain at least two and $L=24$.
+\end{lemma}
+\begin{proof}
+Take $G=\{x,y\}$. From each other edge at $x$ choose one good vertex,
+giving $x_1,x_2$, and similarly choose $y_1,y_2$ at $y$. Let
+\[
+D_x=\{z,x_1,x_2\},\quad D_y=\{z,y_1,y_2\},\quad D=D_x\cup D_y .
+\]
+The four choices are distinct by linearity and the triangle restriction.
+Within either triple no two members are adjacent, since that would
+give a triangle through its center. An adjacency between $x_i$ and
+$y_j$ would give a square through $x,y$, or a triangle if the joining
+edge were one of their respective edges at $x,y$. Every triangle obtained here would have at least two exterior core
+vertices, and every square at least three. Hence $\ell=0$.
+
+A surviving vertex has at most one neighbor in $D_x$. Otherwise two
+members of $D_x$ are joined to it by distinct edges, and also to $x$
+by distinct edges. This gives a square through $x$ if all four edges
+are distinct. A coincidence of a joining edge with the corresponding
+edge at $x$ gives a triangle through $x$ (two such coincidences violate
+linearity). These triangles have at least two exterior core vertices,
+and these squares at least three. The same holds for $D_y$.
+
+Any edge becoming isolated would be within distance two of
+$D$ at all its vertices, hence none of them had degree one.
+All three would have to lose an edge meeting the exterior set
+$D$. Any cubic member loses two such edges. It cannot be
+fixed, since then it lies in $U_2$ in $J$ and its third edge
+must meet $U_1$, where no loss is possible.
+
+If all three were cubic, each has two distinct neighbors in $D$
+by linearity, one among $x_1,x_2$ and one among $y_1,y_2$.
+Two of them share a neighbor among $x_1,x_2$. Their two joining
+edges are distinct by linearity and form a triangle with the
+edge becoming isolated. All three core vertices are exterior,
+which is impossible.
+
+Otherwise a degree-two member $g$ loses its main edge by
+adjacency to a released vertex in $D$. The new isolate
+must be its opposite edge. If all members are defective,
+one is protected by construction. Otherwise take an exterior
+cubic member $a$. By part 2 it neighbors two distinct degree-two
+new defects other than $g$, each incident to an edge consisting
+entirely of new defects. At least one such neighbor $v$ lies off the opposite edge,
+which already contains $g,a$. The edge joining $v,a$ cannot
+meet $D$. Indeed $v$ is defective and $a$ survives, while a
+third vertex in $D$ would be released as a private neighbor
+of $v$. But the other edge at $v$ is composed entirely of defects, and $a$
+is not private, so $v$ has no private pair. This contradicts
+the loss of both other incidences at $a$. 
+Thus the $Q$-gain is at least
+$16\cdot7+14\cdot15-64\cdot5=2$. The new deficit rises by
+at most 24, even when some new defects lose degree.
+\end{proof}
+
+\section{Cost of the additional labels in $K$}
+On each edge touching a new defect, charge one unit split equally
+among its new defects if it has no fixed label, and zero otherwise.
+Without any release such an edge is internal to the bad labels
+and costs one, so this bounds the increase there. A release on such
+an edge is possible only on the main edge of a unique new defect.
+Two releases again give cost one, and a single release gives cost
+two. For a single release add one unit to the direct charge to the
+defect. On all other edges the cost increase is bounded by the
+number of newly labeled exterior cubic vertices. For each unreleased
+exterior cubic neighbor $y$ of new defects, let $k_y$ count its
+incident edges meeting new defects. Charge $3-k_y$ equally to
+its neighboring new defects.
+
+On an edge with no private neighbor, these cubic contributions
+to a defect sum to at most one. Indeed each neighbor with $k_y\ge2$
+contributes at most $1/2$. A shared neighbor with $k_y=1$ is the
+only cubic vertex on the edge and contributes one.
+
+We claim the total charge is at most four times the total
+new deficit. A degree-one defect has charge at most one,
+since each exterior cubic neighbor has only defective
+neighbors by termination of the first rule, hence $k_y=3$.
+Its allowance is eight. A degree-two new defect without
+private neighbors costs at most four. For one with a private
+neighbor, any exterior cubic vertex $y$ on its opposite edge
+contributes at most $1/3$ by part 2, since $k_y\ge2$ and
+$y$ has at least three new defective neighbors.
+
+If a degree-two defect with a private neighbor is adjacent
+to a degree-one defect, the latter is new and its spare
+allowance pays for the excess. Indeed the charge is at most
+$5+1+2/3$, and a degree-one vertex has only two neighbors.
+If all three members of an edge of defects have private pairs
+and none has a degree-one neighbor, handle the group together.
+The direct charges there total at most one, and the three
+main edges cost at most $5+1+1$, totaling at most eight
+against an allowance of twelve. In all other cases with
+an opposite edge of defects, a private pair is released,
+or a single private neighbor is retained. In the latter
+case the main edge costs at most $1+2+1/2$, since any other
+exterior cubic neighbor on it has $k_y\ge2$. The opposite
+edge costs at most $1/3$.
+
+It remains to consider a released main edge when the opposite
+edge contains a cubic vertex. A released pair costs at most
+one on its main edge. A single release costs at most
+$1+1+1/2$. The opposite edge costs at most $1+2/3$,
+so the possible excess over four is at most $1/6$.
+Positive excess requires both opposite neighbors exterior
+cubic with positive charges, hence $k_y=2$ for both.
+Use one such $y$ to transfer this excess equally to two
+defects from part 2. With only one further incident edge
+at $y$ meeting new defects, and none other on the opposite
+edge, these two recipients share that further edge with $y$.
+Each of their other edges is composed entirely of new defects.
+Each recipient therefore costs at most $1/3+1/2+1/3$,
+cannot have a private neighbor, and can receive only via
+this $y$ from this single defect. This covers the excess
+and completes the charge bound.
+
+\section{Conclusion}
+
+Write $s,t,u$ for the numbers of seven-vertex, degree-one and
+degree-two reductions, respectively, in the second phase.
+The total degree deficit of new defects is at most $24s+3t+9u$.
+Hence the total cost of bad labels in $K$
+is at most $64C+h_0+4(24s+3t+9u)$.
+
+Let $m_i$ count edges in $K$ with $i$ bad vertices. Call a good
+vertex blocked if some incident edge has both its other vertices bad.
+Each edge with no bad vertices contains at least two blocked vertices
+by termination of Lemma~\ref{other}. Each blocked vertex lies in
+at most two such edges and has a witness edge counted by $m_2$.
+Distinct blocked vertices have distinct witnesses since each
+witness has only one good vertex. Thus $m_0\le m_2$, giving
+\[
+m(K)\le m_1+2m_2+m_3\le64C+h_0+4(24s+3t+9u).
+\]
+Counting the vertices and edges deleted in each reduction gives
+$n(K)-m(K)=C+2h_0+8s+t+3u$. Adding the deleted vertices and using
+$C+2h_0\le3A$,
+\begin{align*}
+N&\le6A+65C+3h_0+111s+15t+42u\\
+ &\le\tfrac{111}{2}(A+C+2s+2t+2u).
+\end{align*}
+Finally extend the accumulated cover by a minimum cover of $K$.
+Telescoping the gains and using $64\tau(K)\le Q(K)$ from
+\eqref{base} gives
+\[
+64\tau(H)\le30N-A-C-2s-2t-2u\le(30-2/111)N
+=\tfrac{64\cdot52}{111}N,
+\]
+as claimed.
+
+\section{Finite verification of Lemma~\ref{tri}}\label{compute}
+
+The companion file \texttt{ShortCycle.cpp} implements the following
+finite case split. At each node consider all embeddings of the listed
+triples in the target hypergraph, preserving the marked vertices.
+The list need not be induced. Start with a triangle $013,025,124$
+marked at $0,1$, or a pure square $014,125,236,307$ marked at $0,1$
+or $0,2$. These cover all marked pairs by symmetry.
+Discard nodes violating $m\le n-2$.
+
+Vertices on three listed triples are called closed. Other listed vertices
+are open. Vertices within distance two of the marked pair using listed triples
+are called near. Near vertices are cubic in the target.
+
+Try sets $D$ of at most six near vertices. Take $G$ to consist of all
+closed vertices outside $D$ whose incident edges all meet $D$.
+Compute a provisional loss by summing $\max(0,|f\cap D|-1)$ over
+listed triples $f$. A candidate meets the gain inequality using this
+loss. For any one candidate, if no unlisted triple meets two vertices
+of $D$, the loss is exact and the lemma holds. Otherwise such a
+triple contains an open pair in $D$ that shares no listed edge. Its
+third vertex is either open and adjacent to neither in the list, or
+new. Branch over these possibilities. The score in the verifier only
+selects the candidate.
+
+If no candidate is found, select an open near vertex. Cubicity demands
+at least one more incident edge. Branch over all possible such triples.
+Known endpoints must be open, and none of the three pairs may share
+a listed edge. Both further endpoints may be new. Label new vertices
+consecutively. Thus any target embedding not already resolved extends
+to some child. The verifier raises an exception on mask overflow or
+if it cannot select a required vertex. Its successful termination
+proves the assertion by induction from the leaves.
+
+\begin{verbatim}
+g++ -std=c++20 -O3 ShortCycle.cpp -o ShortCycle
+./ShortCycle
+201333 visits, 157593 patch leaves, 8495 sparsity leaves, 18 max edges
+383126 visits, 322898 patch leaves, 5103 sparsity leaves, 19 max edges
+481766 visits, 401033 patch leaves, 7818 sparsity leaves, 18 max edges
+\end{verbatim}
+An internal candidate node also resolves embeddings where no actual
+conflict occurs. The patch-leaf count only includes nodes with no
+possible conflicting triple.
+\end{document}
+

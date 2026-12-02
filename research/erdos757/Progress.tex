@@ -1,0 +1,72 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\parskip}{4pt}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\begin{document}
+\begin{center}
+{\Large\bfseries 从四个点的差到一个大的 Sidon 子集}\\[5pt]
+\href{https://www.erdosproblems.com/757}{Erdős 第 757 题}\quad 计算辅助下界 $59/111$
+\end{center}
+
+设有限实数集 $A$ 中任意四个不同的数都能给出至少五个不同的正差。我们想从 $A$ 中留下尽量多的数，使任意两个数的和都能唯一确定这对数。这里不计顺序，允许同一个数用两次。满足这种条件的集合叫作 Sidon 集。
+
+\head{四点条件已经排除了什么？}
+
+如果四个不同的数满足 $a+b=c+d$，按从小到大排列成 $x_1<x_2<x_3<x_4$，就有 $x_1+x_4=x_2+x_3$，从而
+\[
+ x_2-x_1=x_4-x_3,\qquad x_3-x_1=x_4-x_2.
+\]
+六个正差中出现两对重复，违反题设。于是唯一还需要排除的等式是 $x+z=2y$，其中 $x<y<z$。
+
+例如 $A=\{0,1,2,5\}$ 的正差恰好是 $1,2,3,4,5$。但 $0+2=1+1$，所以 $A$ 本身不是 Sidon 集。删去 $1$ 后，$\{0,2,5\}$ 就是。
+
+\head{每条等差数列至少删掉一个点}
+
+把 $A$ 的元素作为顶点，把每条三项等差数列的三个点作为一条超边。一个与每条边都有交点的顶点集叫作覆盖。记顶点数为 $n$，边数为 $m$，最小覆盖大小为 $\tau$。最大的 Sidon 子集恰好有 $n-\tau$ 个元素。
+
+两条不同的边不能共用中点，否则两对端点的和相同。最小和最大的点又都不能作中点。因此在任意 $k\ge2$ 个顶点上至多有 $k-2$ 条边。
+
+\head{两个下界分别有多大？}
+
+在\href{https://github.com/kyleglsn22-spec/Erdos757-palomar}{Gilson 的既有 Lean 证明}上调整权重，本次通过内核检查的下界是 $17/32$。进一步的计算辅助草稿给出
+\[
+ \tau\le\frac{52}{111}n,\qquad
+ n-\tau\ge\frac{59}{111}n
+ =\left(\frac{17}{32}+\frac1{3552}\right)n .
+\]
+例如 $n=3552$ 时，两项保证分别是至少保留 $1887$ 和 $1888$ 个点。最优常数仍未确定。
+
+\newpage
+\begin{center}{\Large\bfseries 多保留一个点的保证从哪里来？}\end{center}
+
+\head{先给顶点和边计分}
+
+记 $h$ 为孤立边数，即不与其他边相交的边数。已核验的基础不等式是
+\[
+ 32\tau\le8n+7m+h.
+\]
+删去孤立边及其顶点后，边数仍不超过顶点数，所以 $m-h\le n-3h$。代入上式即得 $\tau\le15n/32$。
+
+要再改进，草稿分两阶段使用分数 $P=17n+13m$ 和 $Q=16n+14m+2h$。每次先挑一些点放进覆盖，删去被它们覆盖的边，再删去不再需要的点。若这次选了 $d$ 个点，便把分数的下降量减去 $64d$，称为这次的收益。因为 $Q\le P$，从 $P$ 切换到 $Q$ 也有非负收益。
+
+度数是经过一个顶点的边数。第一阶段先处理度数至少四的点，再利用三度顶点组成的短圈和其他局部结构。第二阶段处理一度、二度顶点和七个顶点组成的结构。最后若再无可用的删法，草稿证明剩余边数能由低度顶点附近的边数控制。
+
+设初始顶点数为 $N$，把初始余量 $30N-P$、切换收益及各次收益的下界相加，记为 $G$。关键的两项估计是
+\[
+ N\le \frac{111}{2}G,\qquad 64\tau\le30N-G.
+\]
+消去 $G$ 就得到 $\tau\le52N/111$。
+
+\head{为什么只能把 $17/32$ 称为 Lean 已验证？}
+
+\texttt{LowerSidon.lean} 中关于 $17/32$ 的定理已编译，只用到 Lean 的三项标准公理。
+
+$59/111$ 另外依赖一个短圈引理。\texttt{ShortCycle.cpp} 枚举三种初始情形的所有必要分支。用同一份源码重新编译运行，三次访问的节点数分别为 $201333$、$383126$、$481766$，与记录一致。
+
+\textbf{目前缺少两个环节。} Lean 没有检查这份枚举是否覆盖所有情形，也没有检查如何从短圈引理和两阶段的计数推出上述两项估计。复现节点数只说明程序运行结果一致。完整推导见 \texttt{ReservedImprovement.tex}，属于尚未经独立同行评审的 AI 辅助研究草稿。
+\end{document}
+
+
