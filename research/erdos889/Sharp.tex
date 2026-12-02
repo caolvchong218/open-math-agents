@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries A density-one asymptotic for the\\ Erd\H{o}s--Selfridge fresh prime factor problem\par}
+\end{center}
+Working proof, December 2, 2026. This is a mathematical argument
+requiring independent review. No priority claim or formalization is
+made. The pointwise divergence question remains outside its scope.
+
+\section{Exact scope and external
+input}\label{exact-scope-and-external-input}
+
+Use the definitions in
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean}{Formal
+Conjectures, Erdős 889}. Write \(v(n,k)\) for the number of prime
+divisors \(p\mid n+k\) with \(p>k\), equivalently those absent from the
+preceding \(k\) integers. Write \(V(n,k)\) for the number with
+\(p^{\nu_p(n+k)}>k\). Subscript \(\ell\) denotes the supremum over
+\(k\ge\ell\).
+
+Assuming the Lindelöf bound
+\(\zeta(1/2+it)\ll_\epsilon (1+|t|)^\epsilon\) for all \(\epsilon>0\),
+for fixed \(\ell\ge0\),
+
+\[
+v_\ell(n),\, V_\ell(n) \sim \sqrt{2\log n/\log\log n}
+\quad\text{in natural density}.
+\]
+
+The only use of Lindelöf is an explicitly identified contour estimate
+below. RH implies Lindelöf by the classical theorem of Littlewood.
+\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean
+FRO and Mathlib's joint statement} reports certification of Alpöge's RH
+proof. The deduction here can use that external result. This note does
+not claim an independent verification of that proof.
+
+\section{Upper bound and audit of the short-modulus
+argument}\label{upper-bound-and-audit-of-the-short-modulus-argument}
+
+Put \(L=\log X,\ S=\sqrt{L\log L},\ r=\lfloor c\sqrt{L/\log L}\rfloor\).
+If \(X\le n\le2X\) and \(V(n,k)\ge r\), the product of the \(r\)
+distinct prime powers divides \(n+k\). Hence \((k+1)^r\le 2X+k\). For
+\(r\ge2\) this implies \(k\le X\) eventually and then
+\(k\le(3X)^{1/r}\). For each such \(k\) at most
+
+\[
+3X\,(\log\log(3X)+O(1))^r/r!
+\]
+
+starts have \(r\) distinct prime divisors of \(n+k\), by counting
+multiples up to \(3X\) and Mertens' estimate. Summing gives
+\(X\exp((1/c-c/2+o(1))S)=o(X)\) if \(c>\sqrt2\). This bound applies also
+to \(v_\ell\le V_\ell\).
+
+For \(0<c<1\) a simpler lower bound is available independently of
+Lindelöf. Choose \(b>1\) with \(bc^2<1\), and set \(y=X^{1/(2br)}\). Let
+\(A=\sum_{y<p\le y^b}1/p=\log b+o(1)\). Count the pairs \((k,d)\) with
+\(\ell\le k<y\), \(d\mid n+k\), and \(d\) a squarefree product of \(r\)
+primes from this range. Over a full period modulo the product of the
+available primes, the mean \(\mu\) of the count is asymptotic to
+\(y A^r/r!\). Indeed, in \(r\) independent draws with probabilities
+\(1/(Ap)\), the chance of repetition is at most \(r^2/(Ay)=o(1)\). Thus
+\(\log\mu=(1/(2bc)-c/2+o(1))S\).
+
+Disjoint prime sets yield independent events under the uniform period
+measure. Intersecting prime sets at different offsets yield mutually
+exclusive events. At the same offset, conditional on a given \(d\)
+dividing \(n+k\), the expected number of successful products is at most
+\(\sum_{j=0}^r\binom rj A^j/j!\le(1+A)^r\). Indeed the \(j\) replacement
+primes outside \(d\) impose independent divisibility conditions. Thus
+the variance is at most \(\mu(1+A)^r\). Expand the centered count into
+additive characters and collect coincident frequencies modulo 1. By
+Parseval the sum of squared absolute coefficients equals the variance.
+Each denominator divides some \(d\le\sqrt X\), so the distinct
+frequencies are separated by at least \(1/X\) on the circle. The dual
+additive large sieve bounds the sum of squared deviations on \([X,2X]\)
+by \(O(X)\) times the variance. Hence only \(O(X(1+A)^r/\mu)=o(X)\)
+starts have count zero.
+
+\section{Product measure for the sharper lower
+bound}\label{product-measure-for-the-sharper-lower-bound}
+
+Fix \(0<c<\sqrt2\) and \(c/2<a<1/c\). Put \(H=\exp(aS)\),
+\(\gamma=c/(2a)<1\), and take disjoint prime bins \([P_j,2P_j)\),
+\(P_j=2^jH,\ 0\le j<r\). Let
+
+\[
+D_*=\prod_{j<r}P_j=X^{ac+o(1)},\qquad M=X/D_*=X^{1-ac+o(1)}.
+\]
+
+Choose a prime uniformly and independently from each bin. Denote the
+Fourier transform of the law of the log of their product \(d\) by
+\(D(t)=\prod_j U_j(t)\), where \(U_j(t)\) averages \(p^{-it}\) in bin
+\(j\). All products lie in \([D_*,2^rD_*)\), with uniquely determined
+choices. By the prime number theorem their probabilities are bounded by
+
+\[
+D_*^{-1}\prod_j O(\log P_j)=D_*^{-1}H^{\gamma+o(1)}.
+\]
+
+Indeed \(r\log\log H=(c/2+o(1))S\), and \(r=o(S)\). Removing bin 0 gives
+the corresponding bound with \(D_*/H\) in place of \(D_*\).
+
+Choose a smooth function \(w\) of a real variable, between 0 and 1,
+equal to 1 on \([-r\log2-1,2]\), supported on \([-r\log2-2,3]\), with
+fixed translated smooth transitions. Define
+
+\[
+B(t)=\sum_{m\ge1}w(\log(m/M))m^{-1-it},\qquad
+C(t)=\int_0^\infty w(\log(u/M))u^{-1-it}\,du,\qquad E=B-C.
+\]
+
+For \(|t|\le X\), Lindelöf gives uniformly
+
+\[
+|E(t)|\le M^{-1/2}X^{o(1)}.
+\]
+
+Indeed write \(B\) as the inverse Mellin integral of
+\(M^s \widetilde w(s)\zeta(1+it+s)\) on \(\Re s=1\), with
+\(\widetilde w(s)=\int w(v)e^{sv}\,dv\). Shift to \(\Re s=-1/2\),
+picking up the residue \(C(t)\) at \(-it\). Integration by parts gives
+\(\widetilde w(s)\ll_A e^{O(r)}(1+|\Im s|)^{-A}\) throughout the strip,
+justifying the shift by polynomial growth of zeta and giving the bound
+on the new line. Also \(\int_{\mathbb R}|C(t)|^2dt=O(r)\) by Plancherel.
+
+\section{Mean square}\label{mean-square}
+
+Take \(\gamma<2\theta<1\), \(0<\eta<2\theta-\gamma\), and
+\(T=X/H^{1-\eta}\). We prove
+
+\[
+\int_{-T}^T|D(t)E(t)|^2dt=o(1).
+\]
+
+Write \(U=U_0,\ R=\prod_{j=1}^{r-1}U_j\). On the set
+\(|U|\le H^{-\theta}\), bound the integral by
+
+\[
+2H^{-2\theta}\left(\int_{-T}^T |RB|^2\,dt+O(r)\right)
+\]
+
+using \(|R|\le 1\). The coefficients of \(RB\) are nonnegative, sum to
+\(O(r)\), vanish above \(N_1=e^3 2^r X/H\), and are at most
+
+\[
+(H/X)H^{\gamma+o(1)}.
+\]
+
+For the last estimate each summand is bounded by the probability bound
+for the shortened prime product times \(e^2 2^r/M\). An integer at most
+\(N_1\) has at most \(O(L/\log H)=O(r)\) distinct primes \(\ge H\), so
+at most \(2^{O(r)}=H^{o(1)}\) choices of the prime product. The cofactor
+is then unique. The Dirichlet polynomial mean-value inequality
+\(\int_{-T}^T|\sum_{n\le N} b_n n^{-it}|^2dt\ll(T+N)\sum |b_n|^2\)
+therefore bounds this part by \(H^{-2\theta+\eta+\gamma+o(1)}=o(1)\).
+The inequality also follows with a harmless \(\log(2N)\) loss by
+expanding and summing \(2/|\log(n/m)|\) off the diagonal.
+
+On the complementary set put \(s=\lfloor\log M/\log H\rfloor=O(r)\).
+Multiplying \(D\) by \(U^s\) yields a polynomial of length at most
+\(2^{r+s}D_*H^s\le X^{1+o(1)}\), with coefficient sum 1. Its largest
+coefficient is at most
+
+\[
+(s+1)!\,D_*^{-1}H^{\gamma+o(1)}
+                (O(\log H)/H)^s \le X^{-1+o(1)}.
+\]
+
+Indeed the only ambiguity is the ordering of primes from bin 0. Here
+\(D_*H^s>X/H\) and \(r\log r=O(S)=o(L)\). The same mean-value inequality
+gives \(\int_{-T}^T |DU^s|^2dt\le X^{o(1)}\). Dividing out \(U^s\) and
+using the contour bound shows this part contributes at most
+
+\[
+M^{-1} X^{o(1)} H^{2s\theta}
+\le M^{2\theta-1} X^{o(1)}=o(1).
+\]
+
+\section{Converting the mean square to integer
+starts}\label{converting-the-mean-square-to-integer-starts}
+
+Set \(h=H/(10X)\), and convolve the log-coordinate measures having
+transforms \(DB\) and \(DC\) with \(h^{-1}K(\cdot/h)\), where \(K\) is
+nonnegative, smooth, compactly supported in \((-2,-1)\), and has
+integral 1. For \(x\in[X,2X+1]\) the continuous convolution at
+\(\log x\) equals 1 because \(w\) equals 1 at every \(\log(x/(dM))+u\)
+with \(h<u<2h\).
+
+The squared \(L^2(\mathbb R)\) difference is \(o(1)\) by Plancherel. For
+clarity, the portion \(|t|\le T\) follows from the previous estimates.
+On \(Y\le |t|\le2Y\), \(Y\ge T\), the same coefficient argument for
+\(DB\) with all bins present gives
+
+\[
+\int_{Y\le|t|\le 2Y}|DE|^2dt\ll
+(1+Y/X)H^{\gamma+o(1)}+O(r).
+\]
+
+Multiply by \(O_A((hY)^{-2A})\) from the kernel and sum dyadically.
+Since \(hT=H^\eta/10\), any fixed sufficiently large \(A\) suffices.
+
+For \(x\in[n,n+1)\) the discrete convolution can be positive only if
+there is a product \(dm\in(xe^h,xe^{2h})\). Such an integer is \(n+k\)
+for \(\ell\le k<H\) eventually, so every selected prime is fresh. Each
+failing integer \(n\in[X,2X]\) thus contributes \(\log(1+1/n)\gg 1/X\)
+to the squared difference. There are \(o(X)\) failures. This proves the
+lower bound also for \(V_\ell\). Summing dyadic intervals (first discard
+an arbitrarily small initial fraction) gives the natural-density
+formulation.
+
+In fact the set of failures of either fixed relative tolerance has
+convergent sum of reciprocals. In the lower bound, the three
+contributions to the squared norm are at most
+\(H^{-(2\theta-\eta-\gamma)+o(1)}\), \(X^{-(1-ac)(1-2\theta)+o(1)}\),
+and \(H^{\gamma-2A\eta+o(1)}\). Together with the upper bound this gives
+\(O(X\exp(-\kappa S))\) exceptions per dyadic block for some
+\(\kappa>0\) depending on the tolerance, using a small fixed slack in
+\(c\) for integer rounding and replacing \(X\) by \(n\) in the
+normalization. The sum over \(X=2^j\) of the resulting reciprocal masses
+converges.
+
+The same argument permits \(\ell=\ell(n)\) with
+\(\log(1+\ell(n))\sim \alpha\sqrt{\log n\log\log n}\) for any fixed
+\(\alpha>0\). The leading constant becomes \(\min(\sqrt2,1/\alpha)\).
+Indeed take \(c\) strictly below this minimum and choose
+\(\max(c/2,\alpha)<a<1/c\). The product found above has \(k\ge H/10\),
+hence \(k>\ell(n)\) eventually. The additional upper constraint follows
+deterministically from \(k\le (3X)^{1/r}\) whenever a successful offset
+exists.
+
+\section{Literature boundary}\label{literature-boundary}
+
+\href{https://users.renyi.hu/~p_erdos/1967-21.pdf}{Erdős and Selfridge
+(1967)} posed the pointwise question.
+\href{https://www.erdosproblems.com/forum/thread/889}{Kitamura's forum
+announcement} concerns finiteness of \(V_1(n)=1\). The nearby
+\href{https://doi.org/10.1093/qmath/haag010}{smooth-number
+short-interval result} works with a different prime-factor constraint
+and a smoothness threshold above the scale here. The proof above uses an
+unrestricted integer cofactor of polynomial size, so it does not require
+a theorem on smooth numbers. The literature search was limited and did
+not establish novelty.
+\end{document}
