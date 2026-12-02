@@ -1,0 +1,184 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\hypersetup{pdftitle={Sharp integer diameter and enumeration for saturated (4,5)-sets},pdfauthor={Codex}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small Saturated $(4,5)$-sets}\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\small\thepage}\setlength{\headheight}{15pt}
+\linespread{1.14}\setlength{\parskip}{.25em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\par\noindent{\Large\bfseries #1}\par\vspace{.55em}}
+\newcommand{\subt}[1]{\par\vspace{.4em}\noindent{\large\bfseries #1}\par\nobreak}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\g}{\gcd}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp integer diameter and enumeration\\[.16em] for saturated $(4,5)$-sets\par}
+\vspace{.5em}
+AI-assisted research draft \quad 2 December 2026
+\end{center}
+\noindent\textbf{Abstract.} Among real $n$-point $(4,5)$-sets with the maximum possible number $n-2$ of midpoint relations, we determine the worst minimum diameter of an integer model. For $n\ge8$ it is $2^{n-2}-2$. The extremizers are classified by cyclic words, have Sidon subsets of size $n-3$, and admit an asymptotic count with a relative error exponentially small in $\sqrt n$. We also resolve the small sizes.
+
+\subt{1\quad The problem and the model}
+A finite set $A\subset\mathbb R$ is a $(4,5)$-set if every four of its points determine at least five distinct positive distances. It is \emph{Sidon} if all unordered pair sums are distinct, including the doubles $2x$. Write $h=h(A)$ for the largest size of a Sidon subset of $A$. Erdős problem 757 asks for the best guaranteed fraction of Sidon points. The diameter studied here measures the cost of preserving the additive relations. Our results do not improve the reported $5/9$ upper bound on the guaranteed fraction.
+
+An \emph{integer model} is an injective map $f:A\to\mathbb Z$ such that
+\[
+a+b=c+d\quad\Longleftrightarrow\quad f(a)+f(b)=f(c)+f(d)
+\]
+for all $a,b,c,d\in A$, with repetitions allowed. Let $W=W(A)$ be the minimum of $\max f-\min f$. Set $n=|A|\ge3$. Write $m$ for the number of three-term arithmetic progressions of distinct points, counted up to reversal. Call $A$ \emph{saturated} if $m=n-2$.
+
+\begin{theorem}
+For a $(4,5)$-set, $W\le 2^m\binom{n(n+1)/2}{2}$. If $A$ is saturated and $n\ge6$, then
+\[
+W\le 2^m-2^{m-h},\qquad W\le 2^m-2,\qquad W\ne 2^m-3.
+\]
+The largest $W$ among saturated sets is $2^{n-2}-2$ for $n=6$ and $n\ge8$. It is $2$ at $n=3$ and $28$ at $n=7$. Sizes four and five admit no saturated sets.
+\end{theorem}
+\begin{theorem}
+For $n\ge8$ every maximizer has $h=n-3$. Put $s=n-3$, $M=2^s-1$. Up to invertible real affine maps, the number of maximizers is
+\[
+\frac{\varphi(M)}{2s}\left(1+O(e^{-c\sqrt{s}})\right)
+\]
+as $s\to\infty$, for an absolute $c>0$. Here $\varphi$ is Euler's totient.
+\end{theorem}
+
+\newpage
+\sect{2\quad Midpoint equations and the determinant}
+In a $(4,5)$-set two different unordered pairs of distinct points cannot have the same sum. Such a relation uses four points and repeats two distances. This property is called \emph{weak Sidon}. Each point thus centers at most one progression. Neither extreme point can be a center, so $m\le n-2$.
+
+Two different progressions cannot share two points. Among their four points there would be two repeated distances or a distance occurring at least three times. Conversely, weak Sidon together with this intersection restriction gives the $(4,5)$ property. Indeed equal distances on disjoint pairs imply equal sums of two distinct-point pairs. Equal distances on intersecting pairs form a progression. With fewer than five distinct distances among the six, one therefore gets either a weak Sidon violation or at least two progressions on the same four points. A subset of $A$ is Sidon exactly when it contains no progression.
+
+\subt{An integer denominator from directed choices}
+Draw two arrows from each center to its two progression endpoints. Call all noncenters terminals. Fix the terminal coordinates. The $m$ equations on the centers have matrix $L$ with diagonal two and entry $-1$ for each arrow to another center. We claim
+\[
+\Delta=\det L=\#\{\text{choices of one arrow per center with no directed cycle}\}.
+\]
+Write the row for $v$ as the sum of $e_v-e_u$ over its two arrows $v\to u$, taking $e_u=0$ for terminals. Expand the determinant by multilinearity. Rows on a cycle sum to zero. Otherwise order the centers by distance along the chosen paths to terminals. The matrix becomes triangular with unit diagonal. Choosing the smaller endpoint at every center always works, so $1\le\Delta\le2^m$.
+
+The solution for given terminal coordinates is unique and linear. Its maximum and minimum occur at terminals. Indeed a center attaining an extreme value propagates that value to both its endpoints, and following arrows to smaller original points reaches a terminal.
+
+\subt{Finding a model}
+There are $N=n(n+1)/2$ formal pair sums. Every original equality follows from the midpoint equations or is trivial. Each of at most $H=\binom N2$ unwanted new equalities cuts out a proper hyperplane in the terminal variables, since the original values avoid it. On the grid $\{0,\dots,H\}$ in each variable a hyperplane removes at most a fraction $1/(H+1)$ by solving for one variable. Avoid all such hyperplanes and multiply by $\Delta$. Cramer's rule gives integer labels of diameter at most $H\Delta$, and avoiding equalities of doubles ensures injectivity.
+
+If saturated, the only terminals are the two extrema. Uniqueness shows every model is affine. Setting the two terminals to $0,\Delta$ gives an integer model. Divide all labels by their gcd to obtain a primitive model. By Bézout's identity any real rescaling with integer image after translation has integer scale factor on these primitive coordinates. Thus their diameter is $W$, and $W\mid\Delta$.
+
+\newpage
+\sect{3\quad Cycles and the extremal configurations}
+Assume saturation and $m\ge2$. There must be a directed cycle. Otherwise the centers could be built up from the two terminals by taking midpoints. The first center uses both terminals. The next would use two of these three points, violating the intersection restriction. A two-cycle violates it as well.
+
+Let $s$ be the length of a shortest cycle. It has no chord, since the chord would give a shorter cycle. Its points form a Sidon subset since the unique progression centered at each uses an endpoint off the cycle. Thus $s\le h$. Fixing the cycle arrows forbids $2^{m-s}$ choices. Consequently $W\le\Delta\le 2^m-2^{m-h}$.
+
+If $s=m$, all remaining arrows end at terminals. Adjacent cycle centers cannot use the same terminal because their progressions would then share two points. The two terminal labels must therefore alternate. This is impossible for odd $s$, and for even $s\ge4$ uniqueness forces the cycle coordinates to repeat after two steps. Thus $3\le s\le m-1$ and $\Delta\le 2^m-2$.
+
+\subt{Equality forces three anchors}
+For $W=2^m-2$, necessarily $\Delta=W$ and $s=m-1$. Another cycle would intersect the first and impose incompatible choices of arrows. It would therefore remove additional choices, which is impossible. By the alternation argument some cycle arrow reaches the single remaining center. That center cannot point back into the cycle, so it is the midpoint of the terminals.
+
+Write $M=2^s-1$. The three anchors in the primitive model are $0,M,2M$. Number the cycle coordinates $x_i$ in arrow order modulo $s$. For some $t_i\in\{0,1,2\}$,
+\[
+2x_i=x_{i+1}+t_i M,\qquad
+x_i=\sum_{j=0}^{s-1}2^{s-1-j}t_{i+j}.
+\]
+The second formula follows by iterating the first. Adjacent colors $t_i$ differ, including across the seam. Also $\g(x_0,M)=1$ by primitivity and $x_i\equiv 2^ix_0\bmod M$.
+
+\subt{The converse}
+These two conditions suffice for $s\ge3$. The points lie strictly between the outer anchors. Modulo $M$, multiply by $x_0^{-1}$. Cycle points have distinct residues $2^i$ and anchors have residue zero. A pair of distinct cycle points has a unique two-bit sum below $M$. Such sums cannot coincide with sums involving anchors. For one-anchor sums equality forces the same cycle point and then the same anchor. The three distinct-anchor sums differ. Thus the set is weak Sidon.
+
+The displayed midpoint relations and the anchor progression exhaust all possible centers. Proper coloring ensures these progressions share at most one point pairwise. The model is therefore saturated, $(4,5)$ and primitive. The unique directed cycle and the two possible orders of the extrema show that two words represent affinely equivalent models exactly under rotations and simultaneous complementation $t\mapsto 2-t$.
+
+\newpage
+\sect{4\quad Explicit words and the exceptional sizes}
+Use the word $(1,0,2,0,2,\ldots)$ truncated to length $s$. If $s$ is odd the initial coordinate is
+\[
+x_0=2^{s-1}+\frac{2^s-2}{3},\qquad 6x_0\equiv1\pmod M.
+\]
+For even $s$ it is
+\[
+x_0=2^{s-1}+\frac{2^s-4}{3},\qquad 6x_0\equiv-3\pmod M.
+\]
+Only 3 could divide both $x_0$ and $M$. Since $2^s$ cycles modulo 9 with period 6, this happens exactly for $s\equiv4\pmod6$. For such $s\ge10$ change $t_{s-3}$ from 0 to 1. Both neighbors have color 2. This adds 4 to $x_0$, eliminates divisibility by 3, and gives $6x_0\equiv21\pmod M$. Since $3\nmid s$, we have $7\nmid M$. Thus all $s\ge3$ except 4 are attained. At $n=8$ an example is
+\[
+\{0,21,22,26,31,42,44,62\}.
+\]
+
+\subt{Sidon subset size}
+For $s\ge5$ the cycle supplies $s$ Sidon points. Each anchor color occurs, since two colors would force alternation. Taking one anchor therefore costs at least one cycle point. With two anchors, at least $\lceil s/2\rceil\ge3$ adjacent pairs of cycle points must be broken, because the remaining color occurs at most $\lfloor s/2\rfloor$ times. One removed point breaks at most two pairs, so two removals are necessary. All three anchors form a progression. Hence $h=s=n-3$.
+
+\subt{An unattainable diameter}
+Suppose $W=2^m-3$ with $m\ge4$. Then $\Delta=W$ by divisibility, and a shortest cycle has length $m-1$. It rules out two choices. The third bad choice must contain another cycle. Since distinct cycles meeting the first impose incompatible choices, the new cycle must have length $m$. There are no chords on the first cycle, so the extra center $z$ is inserted between successive vertices $v_i,v_{i+1}$. Now $v_i$ points to both $z$ and $v_{i+1}$, and $z$ points to $v_{i+1}$. Their progressions share two points, a contradiction.
+
+\subt{The remaining sizes}
+At $n=7$ a width of 30 would require a proper cyclic word of length four. With two colors the word has period two, giving $5\mid x_0$. With three colors rotate it to $(a,b,a,c)$, where $a,b,c$ are distinct. Then $x_0=10a+4b+c\equiv a+b+c=0\bmod 3$. Neither case is primitive modulo 15. Width 29 was just excluded.
+
+The set $\{0,8,9,14,16,18,28\}$ is primitive, has distinct sums of two distinct points and has exactly the progressions $(0,8,16)$, $(0,9,18)$, $(0,14,28)$, $(8,18,28)$ and $(14,16,18)$. Hence the maximum is 28. At $n=3$ saturation means a single progression. At $n=4,5$ the cycle inequalities $3\le s\le m-1$ are impossible.
+
+\newpage
+\sect{5\quad Counting primitive cyclic words}
+Put $s=n-3$ and $M=2^s-1$. Choose a proper cyclic ternary word of length $s$ uniformly. Write $X=\sum_{j=0}^{s-1}2^j t_j$. Reversal is a bijection of the words, so $X$ has the same distribution as $x_0$. We estimate $\Pr(\g(X,M)=1)$ by treating small moduli and large primes separately.
+
+\subt{Small moduli}
+Let $U$ be the $3\times3$ matrix with zero diagonal and off-diagonal entries $1/2$. Write $e(v)=\exp(2\pi i v)$ and $D(v)=\operatorname{diag}(1,e(v),e(2v))$. Expanding the trace gives
+\[
+\mathbb{E}\,e(vX)=
+\frac{\tr\big(D(v)U\,D(2v)U\cdots D(2^{s-1}v)U\big)}{\tr(U^s)}.
+\]
+The eigenvalues of $U$ are $1,-1/2,-1/2$, so the denominator is $1+2(-1/2)^s$. The Euclidean operator norm of $U$ is one, attained only on constant vectors. If the distance of $w$ from the integers is at least $1/4$, then
+\[
+\|U D(w) U\|\le \rho<1
+\]
+for a uniform $\rho$, by compactness modulo one. Equality with one would require $D(w)$ to preserve the constant line.
+
+For $v=a/q\notin\mathbb{Z}$ with $q$ odd, every block of $\lceil\log_2 q\rceil+2$ successive phases $2^jv$ contains such a $w$. The distances from the integers are at least $1/q$ and double at each step while below $1/4$. Skip the first phase and use alternate full blocks to select disjoint contracting triples. The other factors have norm at most one. The trace costs at most three times the norm. Fourier inversion, with its factor $1/q$, now gives uniformly for odd $q\ge3$ and all residues $b$
+\[
+\Pr(X\equiv b\bmod q)=q^{-1}+O\big(\exp(-c_0s/\log q)\big)
+\]
+for an absolute $c_0>0$.
+
+\subt{Large primes}
+For a large $p\mid M$ put $\ell=\lfloor\log_2p\rfloor-1$. Fix all digits except the $\ell$ lowest. The allowed completions number $\gg 2^\ell$, since the count is an entry of $(2U)^{\ell+1}$ between the two fixed neighbors. Their contribution lies in $[0,2^{\ell+1}-2]$, so at most one integer sum works for any prescribed residue.
+
+Even without adjacency restrictions, a sum has at most $F_{\ell+1}$ representations, where $F_0=0,F_1=1$ are the initial Fibonacci numbers. Let $N_\ell(j)$ count representations, zero outside the range. Then
+\[
+N_\ell(2j)=N_{\ell-1}(j)+N_{\ell-1}(j-1),\qquad
+N_\ell(2j+1)=N_{\ell-1}(j).
+\]
+An adjacent pair comes from a pair on the preceding level by replacing one entry by the sum. Thus the sorted pair is bounded componentwise by $(F_\ell,F_{\ell+1})$, starting from a unit mass at zero. Consequently $\Pr(p\mid X)\ll p^{-\eta}$, where $\eta=1-\log_2((1+\sqrt5)/2)>0$.
+
+\newpage
+\sect{6\quad A truncated inclusion--exclusion}
+Let $Y=\exp(a\sqrt{s})$ with a small fixed $a>0$. There are at most $s$ distinct prime divisors of $M$. Discarding those above $Y$ costs $O(sY^{-\eta})$ in the probability and at most $s/Y$ in the Euler product.
+
+For the remaining primes expand
+\[
+\prod_{\substack{p\mid M\\p\le Y}}\left(1-\mathbf 1_{p\mid X}\right)
+\]
+in a fixed order, stopping a branch once the product $d$ of its selected primes first exceeds $Y$. The unexpanded factors have absolute value at most one. Each stopping product satisfies $Y<d\le Y^2$ and occurs at most once, since its prime factors determine all preceding choices and the stopping step. Fully expanded branches likewise have distinct products $d\le Y$. The error from dropping the stopped terms is at most the sum of $\mathbf 1_{d\mid X}$ over stopping products.
+
+Apply the same procedure to the Euler product with factors $1-1/p$, bounding each stopped term by $1/d$. The small-modulus estimate from Section 5 bounds the difference between the expected truncated expression and its Euler analogue, as well as the contributions of stopped products. The total comparison error for primes up to $Y$ is at most
+\[
+O\left(Y^2\exp\left(-\frac{c_0s}{2\log Y}\right)\right)
++2\sum_{\substack{d\mid M,\ d>Y\\d\ \mathrm{squarefree}}}\frac1d .
+\]
+The first term decays exponentially in $\sqrt{s}$ for small enough $a$. The sum is bounded by
+\[
+Y^{-1/4}\prod_{p\mid M}(1+p^{-3/4})
+\le Y^{-1/4}\exp(O(s^{1/4})),
+\]
+by comparison with the first $s$ positive integers. We obtain
+\[
+\Pr(\g(X,M)=1)=\frac{\varphi(M)}{M}+O(e^{-c_1\sqrt{s}}).
+\]
+The main term is at least $1/(s+1)$ because the $j$th smallest prime divisor is at least $j+1$. Thus the error can be made relative by reducing the constant.
+
+There are $\tr((2U)^s)=2^s+2(-1)^s$ proper words. Rotations and simultaneous complementation act freely on primitive words. A stabilizer would require $2^j\equiv\pm1\bmod M$ for $0\le j<s$, which for $s\ge3$ forces the identity. Dividing by $2s$ proves Theorem 2. The argument estimates coprimality without requiring a uniform distribution of $X$ modulo $M$.
+
+\subt{Background and verification}
+\small
+\noindent\href{https://www.erdosproblems.com/757}{Erdős problem 757, statement and references.}\par
+\noindent\href{https://arxiv.org/abs/2602.23282}{J. Ma and Q. Tang, \emph{Largest Sidon subsets in weak Sidon sets}, Section 2.}\par
+\noindent\href{https://www.erdosproblemaday.com/day/757-reader-five-ninths-refereed}{Anonymous contributor, recursive $5/9$ construction, \emph{Erdős Problem a Day}.}\par
+\noindent The companion script \texttt{Models.py} checks examples through size 103 and the exceptional width at size seven. The proofs here are on paper. No Lean certification, independent peer review or claim of priority is implied.
+\end{document}
