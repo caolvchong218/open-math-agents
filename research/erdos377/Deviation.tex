@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large Missing prime factors of central binomial coefficients}\\[4pt]
+{\large A logarithmic cutoff and the frequency of large deviations}\\[6pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+Let $\B(n)$ be the primes not dividing $\binom{2n}{n}$, and write
+\[
+ f(n)=\sum_{\substack{p\le n\\p\in\B(n)}}\frac1p,\qquad
+ \gamma_0=\sum_{k\ge2}2^{-k}\log k.
+\]
+Erd\H{o}s, Graham, Ruzsa and Straus \cite{egrs} proved concentration
+in density at $\gamma_0$ and asked whether $f$ is uniformly bounded.
+Sander \cite{sander} treated fixed digit ranges using exponential
+sums and obtained a pointwise asymptotic with an extra
+$\log p$ weight. Tao \cite{tao} suggested using digits near the most
+significant end. Mori \cite{mori} used these digits, an upper bound
+sieve and derivative estimates to obtain $f(n)\le5\log\log\log n+O(1)$,
+and noted that any coefficient above three is attainable.
+We adapt that strategy with a derivative order determined by the
+length of each progression. A separate geometric counting argument
+uses three integers at a time to handle the small primes.
+
+\begin{theorem}\label{cut}
+As $n$ tends to infinity through all integers,
+\[
+ f(n)=\gamma_0+\sum_{\substack{p\le\log n\\p\in\B(n)}}\frac1p+o(1).
+\]
+In particular $f(n)\le\log\log\log n+O(1)$ and
+$\liminf f(n)=\gamma_0$.
+\end{theorem}
+\begin{theorem}\label{sparse}
+For every $\beta>0$, outside $O_\beta(X^\beta)$ integers $1\le n\le X$,
+simultaneously for all $Y\ge2$,
+\[
+ \sum_{\substack{Y<p\le\log X\\p\in\B(n)}}\frac1p
+ \ll_\beta \frac{\log^6(2Y)}Y .
+\]
+\end{theorem}
+\begin{theorem}\label{dev}
+Let $\D_\eta(X)=\#\{n\le X:f(n)>\gamma_0+\eta\}$.
+For every fixed $\eta>0$ there is $c_\eta>0$ with
+$\D_\eta(X)\ll_\eta X^{1-c_\eta}$.
+As $\eta\downarrow0$, the limsup and liminf in $X$ of
+$\log(1+\D_\eta(X))/\log X$ each have the expansion
+$1-(\log 2+o(1))/\log(1/\eta)$.
+For all sufficiently small $\eta>0$, put $v=\log(1/\eta)$ and
+let $p_0$ be the largest prime strictly below $1/\eta$.
+If $[\eta-e^{-v^2},\eta]$ contains no prime reciprocal, then
+\[
+ \D_\eta(X)=\#\{n\le X:p_0\in\B(n)\}
+       +O_\eta(X^{d_{p_0}-c'_\eta})\asymp_\eta X^{d_{p_0}},
+\]
+where $d_p=\log((p+1)/2)/\log p$ and $c'_\eta>0$.
+\end{theorem}
+Uniform boundedness in \href{https://www.erdosproblems.com/377}
+{Erd\H{o}s problem 377} remains unresolved here.
+This draft has not been peer reviewed or formally verified.
+
+\section{A derivative estimate on the actual summation scale}
+Write $e(t)=\exp(2\pi i t)$. We give details to control growing
+orders of differentiation. All sums below are over integers.
+\begin{lemma}\label{diff}
+On an interval of length at most $M$, suppose for some integer
+$r\ge2$ that $F$ is $C^r$ and
+\[
+ M^{-1.6}\le |F^{(r)}|\le M^{-0.4},\qquad
+ \sup |F^{(r)}|\le C\inf |F^{(r)}|.
+\]
+For $M$ large and $r\le\log\log M$ the sum of $e(F)$ on any
+subinterval is $\ll_C M\exp(-c\log M/(r2^r))$ with absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Use $r-2$ successive van der Corput differencings with shifts from
+$1$ to $H=\lfloor M^{1/(10r)}\rfloor$. At each step the square
+of the absolute sum divided by $M^2$ is at most a constant times
+$H^{-1}$ plus a constant times the maximum of the absolute
+differenced sums divided by $M$. This follows by averaging translates
+of the zero-extended sequence and applying Cauchy--Schwarz.
+All surviving domains are intervals. The last second derivative
+is the integral of $F^{(r)}$ over the box of shifts, evaluated
+at the argument plus the sum of the integration variables.
+It has constant sign, ratio at most $C$, and magnitude between
+$M^{-1.6}$ and $M^{-0.3}$. The classical second derivative test
+$\ll_C M\sqrt{\lambda}+1/\sqrt{\lambda}$ with $\lambda$ its
+minimum magnitude gives a normalized bound $O_C(M^{-0.15})$.
+Taking square roots back up the recursion costs a bounded factor,
+since the sum of the successive halved exponents is bounded.
+\end{proof}
+We also use the fixed-order consequence for phases whose derivatives
+of each fixed order $r\ge2$ have size $\asymp_r T M^{-r}$, where
+$M^\epsilon\le T\le M^K$ for fixed $\epsilon,K>0$.
+The normalized sum has a power saving depending on the fixed
+parameters and comparison constants. For $T\ge M^{1/2}$ choose
+the nearest integer to $1+\log T/\log M$ (at least two).
+For smaller $T$ use the second derivative test directly.
+
+\section{The ranges with many digits}
+By Kummer's theorem, $p\in\B(n)$ exactly when
+$\{n/p^j\}<1/2$ for every integer $j\ge1$. Fix $\delta>0$.
+Use dyadic intervals $[P,2P)$ meeting
+$( (\log n)^{1+\delta}, n^{1/K}]$, for a fixed large integer $K$.
+Subdivide the intersection by $k=\lfloor\log n/\log p\rfloor$
+and then into intervals of length at most $P/k$.
+Throughout, $k\asymp k_*=\log n/\log P$, and the number of
+pieces is $O(k_*)$ by adding one rounding error per distinct $k$.
+There is a fixed $0<\sigma<1/10$, depending on $\delta$, such
+that $P/k\ge P^{4\sigma}$ for large $n$.
+
+On one piece $I$ use the $J=\min(k-1,\lfloor a\log\log P\rfloor)$
+conditions with $j=k-1,\ldots,k-J$, where $a>0$ will be small
+depending on $\sigma$. Choose a fixed nonnegative trigonometric
+polynomial $W\ge1$ on $[0,1/2]$ modulo one with mean $w<1$.
+This follows by uniformly approximating a continuous majorant
+and adding a small constant. Put $G(t)=\prod_{i=1}^J W(n/t^{k-i})$.
+For $1\le d\le P^{2\sigma}$ set $M=P/(dk)\ge P^{2\sigma}$.
+We claim
+\begin{equation}\label{prog}
+ \sum_{dl\in I}G(dl)
+ =w^J |I|/d+O_\delta\big(M\exp(-\sqrt{\log P})\big).
+\end{equation}
+
+For a nonconstant Fourier term let $i$ be the greatest index
+with nonzero coefficient $h_i$ in the phase
+$F(l)=\sum_{j\le i}h_j n/(dl)^{k-j}$. The $h_j$ are bounded
+integers. Fix $t_0\in I$ and put $T=n/t_0^{k-i}$, so
+$P^i\le T\le(2P)^{i+1}$. Take $r$ nearest to
+$1+\log T/\log M$. Then $r\ge2$ and $r\ll_\sigma i+1$.
+For any $dl=t\in I$, the absolute $r$-th derivative of the
+last term equals
+\[
+ |h_i|(k-i)(k-i+1)\cdots(k-i+r-1)\,
+      (d/t)^r n/t^{k-i}.
+\]
+It is $TM^{-r}\exp(O_\sigma(r\log(2J)))$ in the two-sided
+sense. Indeed $(k-i)/k\ge1/(J+1)$ and $r/k\ll_\sigma1$.
+Its variation ratio is bounded in terms of $\sigma$, since
+$(1+1/k)^{k+r}\ll_\sigma1$. The other derivatives sum to
+$o(1)$ times this one, by the factor $P^{j-i}$ and a possible
+loss $\exp(O_\sigma(r\log(2J)))=P^{o(1)}$.
+Hence Lemma \ref{diff} applies with $M^{-1.5}\le TM^{-r}\le M^{-0.5}$.
+Choose $a$ so small that $r\le(\log\log P)/4$ for large $P$.
+The saving absorbs the total absolute Fourier coefficient sum
+$\| \widehat W\|_1^J$ and the rounding error, proving \eqref{prog}.
+
+For clarity, use the Selberg square
+$(\sum_{d\mid t,\, d\le z}\lambda_d)^2$ with $z=P^\sigma$,
+$\lambda_1=1$, supported on squarefree $d$. It equals one at
+the primes in $I$. Take
+\[
+ S=\sum_{b\le z}\mu^2(b)/\varphi(b),\qquad
+ \lambda_d=\frac{\mu(d)d}{S}\sum_{\substack{b\le z\\d\mid b}}
+                     \frac{\mu^2(b)}{\varphi(b)} .
+\]
+Then $|\lambda_d|\le d/\varphi(d)\ll\log(2z)$, $S\gg\log z$
+by the positive density of squarefree integers, and
+$\sum_{d,e}\lambda_d\lambda_e/[d,e]=1/S$.
+Indeed expanding $(d,e)=\sum_{b\mid(d,e)}\varphi(b)$ diagonalizes
+the sum, with $\sum_{b\mid d}\lambda_d/d=\mu(b)/(\varphi(b)S)$
+for squarefree $b\le z$ by inversion. Here $[d,e]$ is the lcm.
+Also $\sum_{d,e\le z}1/[d,e]\ll\log^3(2z)$ by grouping by gcd.
+Multiply the square by $G$, use \eqref{prog} and sum over pieces.
+The missing reciprocal mass in the dyadic range is
+\[
+ \ll_\delta \frac{\exp(-c k_*)+(\log P)^{-c_\delta}}{\log P}
+          +\exp(-\tfrac12\sqrt{\log P})
+\]
+for some $c,c_\delta>0$. The last two contributions sum to $o(1)$
+over dyadic $P$. The first sums to $O_\delta(e^{-c'K})$ by
+grouping $\log P$ in successive halved ranges starting at
+$(\log n)/K$. This proves a vanishing tail as $K\to\infty$
+after $n\to\infty$.
+
+\section{The fixed digit ranges}
+We include the argument for the reciprocal weights, following
+the fixed-range principle in Sander \cite{sander}.
+For each fixed $k\ge1$ we show that the mass on
+$(n^{1/(k+1)},n^{1/k}]$ tends to
+$2^{-k}\log((k+1)/k)$. First restrict to
+$n^{1/(k+1)+\epsilon}<p<n^{1/k-\epsilon}$
+for sufficiently small fixed $\epsilon>0$.
+Now $p^{k+1}>2n$ so only the first $k$ conditions matter.
+On each dyadic interval meeting this range we prove cancellation
+for every fixed nonzero integer frequency vector $(h_1,\ldots,h_k)$.
+Put $F(t)=\sum_{j=1}^k h_j n/t^j$ and let $i$ be the least
+index with $h_i\ne0$. For $T=n/P^i$ we have
+$P^\xi\le T\le P^{k+2}$ for some fixed $0<\xi<1/10$.
+For any subinterval $I\subset[P,2P]$ we claim
+\[
+ \sum_{t\in I}\Lambda(t)e(F(t))\ll P^{1-c}
+\]
+for $c>0$ depending on the fixed parameters.
+
+Here are details of the standard bilinear reduction. Write $*$ for
+Dirichlet convolution and use subscripts for restrictions to
+indices at most or greater than $U=P^{1/5}$. Vaughan's identity is
+\[
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le U}*1
+ +(\mu_{>U}*1)*\Lambda_{>U},
+\]
+by $\log=1*\Lambda$. In the two middle terms sum over the last
+variable $l$, with $dl\in I$, $d\le U^2$. The derivatives of
+$F(dl)$ of fixed orders $r\ge2$ have magnitude
+$\asymp_r T(P/d)^{-r}$, by dominance of the $i$-th term.
+The consequence of Lemma \ref{diff} gives a uniform power saving,
+also with a log weight by partial summation. The outer coefficients
+are $P^{o(1)}$ by the divisor bound.
+
+For the last term use dyadic blocks $l\asymp M$, $d\asymp D$,
+$MD\asymp P$, both lengths $\gg U$. Coefficients on both sides
+are $P^{o(1)}$. By Cauchy--Schwarz in $l$, the squared sum is
+at most $MP^{o(1)}$ times the sum over $d,d'$ of the absolute
+sums in $l$ with phase $F(dl)-F(d'l)$, on the intersection
+of the required intervals. Pairs with $|d-d'|\le DP^{-\xi/2}$
+number $O(D^2P^{-\xi/2}+D)$ and cost at most $O(M)$ each.
+Otherwise derivatives of fixed orders $r\ge2$ have magnitude
+$\asymp_r (T|d-d'|/D)M^{-r}$, by the mean value theorem applied
+to $d^{-j}$ for each $j$. Again the first nonzero term dominates.
+The same fixed-order test gives a power saving. This proves the
+claim after summing the blocks.
+
+Remove higher prime powers at cost $O(\sqrt P\log^2 P)$, then
+partially sum with weight $1/(t\log t)$. Summing dyadically gives
+$o(1)$ for every nonzero frequency. The constant frequency gives
+the total reciprocal mass by Mertens' theorem. Thus the vectors
+$(\{n/p^j\})_{1\le j\le k}$ with normalized reciprocal weights
+converge to uniform measure on the torus by the Fourier criterion.
+The box of interest has boundary of measure zero. The discarded
+end ranges have mass $O_k(\epsilon)+o(1)$ by Mertens. Letting
+$\epsilon\downarrow0$ proves the assertion.
+
+Sum over $k<K$ and apply Section 2. Since
+$\sum_{k\ge1}2^{-k}\log((k+1)/k)=\gamma_0$, the mass above
+$(\log n)^{1+\delta}$ tends to $\gamma_0$ for every fixed
+$\delta>0$. Between $\log n$ and this cutoff the total prime
+mass is $\log(1+\delta)+o(1)$. Let $\delta\downarrow0$.
+This proves Theorem \ref{cut}, using Mertens for the upper bound
+and concentration in density \cite{egrs} for the liminf.
+
+\section{Many missing primes force sparsity of the integers}
+We now prove Theorem \ref{sparse} independently of the cutoff
+argument. Set $L=\log X$. Consider dyadic $[P,2P)$, $P\le L$,
+and write $b=\log P$. If at least $C b^6$ primes in it are
+missing for an integer, we can select $s=\lfloor b^2\rfloor$
+of them with logarithms in an interval of length $1/b$ and
+mutual distances between the primes at least $b^3$.
+Indeed partition the log interval in $O(b)$ parts and greedily
+thin a largest part, discarding at most $2b^3+1$ integers per
+selection. Here $C$ is a sufficiently large absolute constant
+and we assume $P$ large. The number of possible selections is
+at most $(2P)^s=\exp(O((\log L)^3))=X^{o(1)}$.
+
+Fix one such set $\mathcal P$. We show that few integers $n\le X$
+can satisfy $\mathcal P\subset\B(n)$. All limits as $P\to\infty$
+in this section are uniform in $L\ge P$ and the selection.
+
+\begin{lemma}\label{cover}
+For fixed $0<h<1/10$, the intervals $[j\log p,j\log p+h]$,
+$p\in\mathcal P$, $j\ge1$, cover $[0,L]$ except for length
+$o_h(L)$.
+\end{lemma}
+\begin{proof}
+Let $Z$ count the intervals containing a uniform point in $[0,L]$.
+Then $\mathbb E Z=(1+o(1))sh/b$. For distinct logarithms
+$A>B$ let $a=A-B$, so $b^3/(2P)\le a\le1/b$.
+The length covered by both families is at most
+\[
+ \sum_{j=1}^{J} w(ja),\qquad J=\lfloor L/A\rfloor,\qquad
+ w(t)=\sum_{l\in\mathbb Z}(h-|t-lB|)_+ .
+\]
+This follows by intersecting each interval of the first family
+with the second and using $jA\equiv ja\bmod B$.
+The periodic function $w$ has integral $h^2$ and variation $2h$
+per period. Comparing the sum with $a^{-1}\int_0^{Ja}w(t)\dd t$
+costs at most the total variation on $[0,Ja]$. Thus the sum is
+\[
+ \frac{Jh^2}B+O\left(\frac{h^2}a+h(1+Ja/B)\right)
+ =(1+o_h(1))\frac{Lh^2}{AB}.
+\]
+Indeed $AB/(La)\ll1/b$ and $a/h=o_h(1)$.
+The diagonal in $\mathbb E Z^2$ equals $\mathbb E Z$, which
+tends to infinity. The pair bound therefore gives
+$\operatorname{Var}(Z)=o_h((\mathbb E Z)^2)$, proving the lemma.
+\end{proof}
+
+Call an integer admissible if all primes of $\mathcal P$ are
+missing. For any available modulus $m=p^j$ their residues lie
+in $[0,m/2)$. If three of them in increasing order have gaps
+$d,D-d$ and $D<m<2D$, their circular gaps modulo $m$ are
+$d,D-d,m-D$. At least one gap must exceed $m/2$. Hence
+\begin{equation}\label{geometry}
+ \min(d,D-d)<D-m/2 .
+\end{equation}
+
+Fix a large $R>1$ and put $h=e^{-R}/10$. Use scales $e^{kR}$,
+$0\le k\le\lceil L/R\rceil$. For the descent from $k+1$ to $k$
+call the step good if for every $e^{kR}<D\le e^{(k+1)R}$
+there is an available $2De^{-3h}\le m<2D$. All but
+$o_R(L)$ steps are good. Indeed a failure leaves
+$(\log(2D)-2h,\log(2D))$ uncovered in Lemma \ref{cover}.
+These witness intervals for distinct steps have bounded overlap
+and only $O(1)$ can extend beyond $[0,L]$.
+
+Starting with $[1,X]$, cover the admissible integers recursively.
+In a parent interval of length at most $e^{(k+1)R}$ let $D$ be
+the distance between the extreme admissible integers, skipping
+empty parents. If $D\le e^{kR}$ one child suffices. Otherwise
+on a good step use \eqref{geometry} with those two extremes.
+Every point lies within $3hD<e^{kR}$ of one of them, so two
+children suffice. On other steps use at most $\lceil e^R\rceil+1$
+children of length $e^{kR}$. The number of integers is at most
+\[
+ 2\exp\big(L(\log 2)/R+o_R(L)\big),
+\]
+since a final unit interval contains at most two.
+
+Choose $R$ large depending on $\beta$, then take $P\ge P_0(\beta)$
+so the last bound is $O(X^{\beta/2})$. Union over selections
+and dyadic ranges costs $X^{o(1)}$. Outside the resulting
+exceptional set, the missing count is $O_\beta(\log^6(2P))$
+on every such range, extending trivially to smaller $P$.
+Summing the reciprocal weights over $P>Y/2$ proves
+Theorem \ref{sparse}.
+
+\section{Deviation exponents}
+For a fixed odd prime $p$ put
+\[
+ d_p=\frac{\log((p+1)/2)}{\log p}
+     =1-\frac{\log2-\log(1+1/p)}{\log p}.
+\]
+The number of $n\le X$ with $p\in\B(n)$ is $\asymp_p X^{d_p}$,
+by counting digits from $0$ to $(p-1)/2$ below the two adjacent
+powers of $p$ bracketing $X$. The prime two never misses for
+positive $n$. The numbers $d_p$ increase with $p$, as
+$\log(2p/(p+1))=\int_1^p\dd t/(t(t+1))>\log p/(p+1)$.
+
+Use Theorem \ref{sparse} with $\beta=1/2$. For fixed $\eta>0$
+take $Y$ large enough that the tail there is below $\eta/3$.
+Apart from $O(X^{1/2})$ exceptions and boundedly many small $n$,
+Theorem \ref{cut} implies that a deviation requires some missing
+prime $p\le Y$. A finite union bound proves the power saving.
+For small $\eta$ put $v=\log(1/\eta)$ and take $Y=e^v v^7$.
+This gives an upper exponent at most $1-(\log2+o(1))/v$.
+Conversely $p_0\sim1/\eta$ by the prime number theorem.
+Every sufficiently large $n$ missing $p_0$ gives a deviation
+by Theorem \ref{cut}, since $1/p_0>\eta$. This proves the
+matching lower estimate in the iterated limits.
+
+We give an elementary two-prime estimate for the exact exponent.
+Fix distinct odd primes $p,q$ and a parameter $R$ with
+$1<R<\frac12\min(\log p,\log q)$. Write $a=\log p$, $b=\log q$.
+For $L=\log X$ list all the positive multiples of $a,b$ up to
+$L-R$. Delete a multiple of $b$ whenever it is within $R$
+of a multiple of $a$. Irrationality of $b/a$ and equidistribution
+of its multiples modulo one show that the remaining count $s$
+satisfies
+\[
+ s/L=1/a+1/b-2R/(ab)+o_{p,q,R}(1).
+\]
+All retained scales differ by at least $R$. Their exponentials
+in decreasing order $m_1,\ldots,m_s$ are moduli for which the
+integers missing both primes lie in intervals of length $m_i/2$
+starting at multiples of $m_i$.
+
+The first step takes at most $X/m_1+2$ intervals. Each interval
+at step $i$ meets at most $m_i/(2m_{i+1})+2$ at the next step.
+Each last interval contains at most $m_s/2+1$ integers.
+Multiplying and using the separation, also at both ends, gives
+at most $X2^{-s}(1+4e^{-R})^{s+1}$ integers. Thus the upper
+exponent for the pair is at most
+\[
+ 1-\big(\log2-\log(1+4e^{-R})\big)
+       \left(1/a+1/b-2R/(ab)\right)
+\]
+when $R$ is large enough.
+
+\newpage
+\subsection*{The dominant prime}
+Now assume the separation condition of Theorem \ref{dev}.
+Missing a prime strictly below $p_0$ gives a smaller upper
+exponent than $d_{p_0}$. Consider deviations with no missing
+prime $\le p_0$. Outside the previous exceptions there is a
+missing $1/\eta<p\le Y$. Put $z=\eta-1/p>e^{-v^2}$.
+A distinct missing prime $1/\eta<q\le z^{-2}$ is necessary,
+since Theorem \ref{sparse} bounds the tail after $z^{-2}$ by
+$o(z)$ as $\eta\downarrow0$, and the cutoff error is below
+$z/3$ for sufficiently large $n$ with $\eta$ fixed.
+
+Take $R=\sqrt v$ in the pair estimate. If $p>(1+1/v)e^v$,
+then $z\ge\eta/(1+v)$, so $b\le 2v+O(\log v)$.
+Since $a\le v+7\log v$, the upper exponent is at most
+$1-(3/2+o(1))(\log2)/v<d_{p_0}$. Otherwise
+$a=\log p_0+o(1)$ by the prime number theorem, and $b\le2v^2$.
+Hence
+\[
+ 1/a+(1-2R/a)/b
+ \ge 1/\log p_0+(1/2+o(1))/v^2.
+\]
+The factor $\log2-\log(1+4e^{-R})$ differs from $\log2$ by
+$o(1/v)$. Again the upper exponent is strictly below $d_{p_0}$.
+The number of pairs is finite for fixed $\eta$, and every
+sufficiently large integer missing $p_0$ counts. This proves
+Theorem \ref{dev}.
+
+\paragraph{Scope.}
+The exponent formula does not cover the narrow intervals around
+the prime reciprocals. The cutoff error is qualitative. Even for
+an arbitrarily small fixed $\beta>0$, the $O_\beta(X^\beta)$
+exception in Theorem \ref{sparse} leaves room for unbounded values.
+
+\begin{thebibliography}{9}
+\bibitem{egrs} P. Erd\H{o}s, R. L. Graham, I. Z. Ruzsa and E. G. Straus,
+On the prime factors of $\binom{2n}{n}$,
+\emph{Math. Comp.} 29 (1975), 83--92.
+\bibitem{sander} J. W. Sander,
+\href{https://doi.org/10.1017/S0305004100075927}{On primes not dividing binomial
+coefficients}, \emph{Math. Proc. Cambridge Philos. Soc.} 113
+(1993), 225--232.
+\bibitem{tao} T. Tao,
+\href{https://www.erdosproblems.com/forum/thread/377}{comment
+on Erd\H{o}s problem 377}, 29 August 2025.
+\bibitem{mori} R. Mori,
+\href{https://doi.org/10.5281/zenodo.24242760}{Almost all primes up
+to $n$, in the logarithmic sense, divide the central binomial
+coefficient}, preprint, version 2, November 2026, especially
+Lemma 7 and Remarks 8--9.
+\end{thebibliography}
+\end{document}
