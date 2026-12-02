@@ -1,0 +1,207 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 埃尔德什问题 539}
+\fancyhead[R]{\small 中文导读}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{\par\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\subtopic}[1]{\par\medskip\noindent\textbf{#1}\par}
+\begin{document}
+\topic{一、把公因子约掉，还能剩下多少种数？}
+
+给你 $n$ 个互不相同的正整数。任取其中两个数 $a,b$，把分数
+$a/b$ 约到最简，记下分子。把所有有序对都试过，至少能记下多少种
+不同的分子？这就是\href{https://www.erdosproblems.com/539}{埃尔德什问题 539}。
+这里允许 $a=b$，所以总会有分子 $1$。
+
+\subtopic{先算一个完整的例子}
+取 $A=\{12,18,36\}$。表里每格填的是 $a/\gcd(a,b)$，也就是约分后的分子。
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc}
+\toprule
+$a\backslash b$ & $12$ & $18$ & $36$\\
+\midrule
+$12$ & $1$ & $2$ & $1$\\
+$18$ & $3$ & $1$ & $1$\\
+$36$ & $3$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+九个有序对只产生 $\{1,2,3\}$。定义
+\[
+ Q(A)=\{a/\gcd(a,b):a,b\in A\},\qquad
+ h(n)=\min_{\substack{A\subset\mathbb Z_{>0}\\ |A|=n}}|Q(A)|.
+\]
+这个例子给出 $h(3)\le3$。想证明下界，就得找一个对\emph{每种}
+选法都有效的计数办法。
+
+\subtopic{为什么会想到平方根？}
+固定 $b\in A$。给定约分后的分子 $u$ 和分母 $v$，就能还原
+$a=bu/v$。而 $v$ 恰好是把 $a,b$ 对调后得到的分子，所以
+$u,v$ 都在 $Q(A)$ 里。若 $q=|Q(A)|$，能编码的 $a$ 至多有 $q^2$ 个。
+因此 $n\le q^2$，也就有 $h(n)\ge\sqrt n$。
+
+\subtopic{新的结论精确到了哪一步？}
+记 $\log$ 为自然对数。对充分大的 $n$，Lean 已核验
+\[
+ \sqrt n\,e^{\sqrt{\log n}/9}
+ \ \le\ h(n)\ \le\
+ \sqrt n\,e^{(9/4)\sqrt{\log n}} .
+\]
+更强的纸面估计见第四页。重要的是，$\log(h(n)/\sqrt n)$
+的上下界都与 $\sqrt{\log n}$ 成正比。要看清这个额外因子
+从哪里来，我们先把约分写成几何运算。
+
+\newpage
+\topic{二、约分就是向量相减，再把负坐标改成零}
+
+把集合中出现过的质数依次记作 $p_1,\ldots,p_d$。用指数向量
+$x=(x_1,\ldots,x_d)$ 表示整数 $a=p_1^{x_1}\cdots p_d^{x_d}$。
+同样用 $y$ 表示 $b$。最大公因子在第 $i$ 个质数上的指数是
+$\min(x_i,y_i)$，约分后的分子在该处的指数就是
+\[
+ x_i-\min(x_i,y_i)=\max(x_i-y_i,0).
+\]
+把这个运算记作 $(x-y)_+$。若 $F$ 是指数向量组成的点集，则
+\[
+ D(F)=\{(x-y)_+:x,y\in F\},\qquad |D(F)|=|Q(A)|.
+\]
+
+\subtopic{同一个差，两个方向各保留一部分}
+按质数 $2,3$ 排列，$12$ 和 $18$ 对应 $x=(2,1)$、$y=(1,2)$。
+两次约分给出
+\[
+ (x-y)_+=(1,0)\longleftrightarrow 2,\qquad
+ (y-x)_+=(0,1)\longleftrightarrow 3 .
+\]
+两者相减，恰好还原 $x-y=(1,-1)$。因此普通差集
+$F-F=\{x-y:x,y\in F\}$ 的大小至多是 $|D(F)|^2$。
+
+\subtopic{为什么要在同一个点上看两个方向？}
+固定一个点 $z$，称为锚点。让 $x$ 遍历 $F$，分别数
+$(x-z)_+$ 和 $(z-x)_+$ 有多少种，记为 $T_+(z)$ 和 $T_-(z)$。
+在一维点集 $\{1,\ldots,9\}$ 上，有
+\[
+\begin{array}{c|ccc}
+ z & 1 & 5 & 9\\ \hline
+ T_+(z)&9&5&1\\
+ T_-(z)&1&5&9
+\end{array}
+\]
+两端各有一个方向表现很好。中点的优势是两个方向都能区分
+不少点。于是引入
+\[
+ R(F)=\max_{z\in F}\sqrt{T_+(z)T_-(z)},\qquad
+ S(F)=\max_{z\in F}\min\{T_+(z),T_-(z)\}.
+\]
+二者都不超过 $|D(F)|$。其中 $R$ 容许一个方向弥补另一个方向，
+适合控制维数增大时的损失。$S$ 则保证同一个锚点在每个方向
+都有足够多的取值，适合求固定维数的精确阶。
+
+\newpage
+\topic{三、固定维数时，指数是怎样算出来的？}
+
+记 $h_d(n)$ 为 $\mathbb R^d$ 中 $n$ 个点所能产生的最小正部差集大小。
+固定 $d$ 时，得到 $h_d(n)=\Theta_d(n^{\beta_d})$。
+下标 $d$ 表示上下界中的常数可以依赖维数。指数满足
+\[
+ \beta_1=1,\qquad
+ \beta_d=\min_{\substack{a+b=d\\a,b\ge1}}
+ \frac{\beta_a+\beta_b}{1+\beta_a+\beta_b}.
+\]
+
+\subtopic{先看下界里分母的那个 $1$}
+写 $s=S(F)$。至少半数锚点在同一方向的计数不超过 $s$，
+对调方向后可以设为正向。在这些点中，能找到两个端点，
+使以它们为对角顶点的坐标盒子装下至少 $c_d n$ 个点。
+这是一个单独的计数引理，其中 $c_d>0$ 只取决于 $d$。
+
+按哪个端点的坐标更小，把坐标分成两组。在第一组，从第一个
+端点取正向差就能读出盒内点的坐标。在第二组，从另一个端点
+做同样的事。因此写盒内点为 $(u,v)$ 时，$u,v$ 各至多有 $s$ 种。
+若一组为空，直接有 $s\ge c_d n$。
+
+固定 $u$ 后可选的 $v$ 称为一条纤维。略去只依赖维数的常数，
+平均每条纤维至少有 $n/s$ 个点。保留较大的纤维，并在各条中
+挑出双向计数都大的锚点。由归纳，至少半数点合格，否则在
+不合格的那一半上再用归纳就会矛盾。于是有一个共同的 $v_*$，
+它在至少常数倍 $n/s$ 条纤维中合格。
+
+在相应的 $u$ 中再选好锚点 $u_*$。每种第一组差向量都能配上
+许多第二组差向量，而且始终使用同一个锚点 $(u_*,v_*)$。
+两组计数相乘，令 $B=\beta_a+\beta_b$，便得到
+\[
+ s\ \ge\ c'_d(n/s)^B
+ \quad\Longrightarrow\quad s^{1+B}\ge c'_d n^B .
+\]
+
+\subtopic{为什么可以达到这个指数？}
+取两个各有 $k$ 个点的低维例子，将它们的笛卡尔积复制约
+$k^{B-1}$ 层。每升一层，第一组坐标大幅增加，第二组大幅减少。
+跨层取正部差时只有一组能留下来。控制好普通差集后，总点数
+约为 $k^{1+B}$，正部差至多为常数倍 $k^B$。选择使指数最小的
+拆分，便得到匹配的上界。
+
+\newpage
+\topic{四、质数个数没有上限，怎样控制维数？}
+
+\subtopic{固定维数的进展}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ccc}
+\toprule
+维数 & 已发表的下界 & 本次上下界的共同阶\\
+\midrule
+$2$ & $(n/2)^{2/3}$ & $n^{2/3}$\\
+$3$ & $n^{3/5}/6$ & $n^{5/8}$\\
+$4$ & $c\,n^{6/11}/(\log n)^{2/11}$ & $n^{4/7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\href{https://doi.org/10.1017/S0963548308009139}{Holzman、Lev 和 Pinchasi（2008）}
+列出了 Granville 和 Roesler 的二维结果，并证明了表中的三维和四维下界。
+例如三维只能拆成 $1+2$，所以新指数是
+$(1+2/3)/(1+1+2/3)=5/8$。
+
+\subtopic{平方根对数从哪来？}
+原整数问题允许用任意多个质数。第三页的常数随维数恶化得太快，
+所以需要重新用 $R(F)$ 做归纳，控制每次拆分的损失。
+
+设 $q=|D(F)|$，$K=q^2/n$。第二页说明 $|F-F|\le Kn$。
+把各坐标上排列不整齐的取值压成连续整数，再利用奇偶性计数，
+可得一个投影定理。只保留至多 $\log_2(2K)$ 个原坐标，仍能区分
+至少 $n/(16K^3)$ 个点。删坐标不会增加正部差的种数。
+
+令 $t=\log K$。维数降到 $d=O(t+1)$ 后，几何下界的指数至少为
+\[
+ \frac d{2d-1}=\frac12+\frac1{4d-2}.
+\]
+取对数后，额外收益约为 $(\log n)/d$，损失至多为
+$O\bigl(t+d+(\log\log n)^2\bigr)$。
+当 $t$ 远小于 $\sqrt{\log n}$ 时，收益压过损失，和
+$\log q=(\log n+t)/2$ 矛盾。这就定量加强了
+\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{Kitamura}
+用弱多项式 Freiman--Ruzsa 定理所得的 $h(n)/\sqrt n\to\infty$。
+上界沿用并优化了
+\href{https://arxiv.org/pdf/2607.09474}{ProofCouncil 的分层构造}。
+
+\subtopic{核验到了哪一步？}
+写 $H_n=\log(h(n)/\sqrt n)/\sqrt{\log n}$。
+Lean 已核验充分大的 $n$ 满足 $1/9\le H_n\le9/4$，
+也核验了固定维数的精确阶。英文补充证明进一步得到
+\[
+ 3/16<\liminf H_n\le\limsup H_n<0.765 .
+\]
+这组更强的常数尚未形式化。$H_n$ 是否收敛，以及 $h(n)$ 本身
+精确到常数倍的渐近式，仍未由此确定。本文为 AI 辅助研究导读，
+形式核验不代表经过同行评审或确认首创。
+\end{document}
+
+

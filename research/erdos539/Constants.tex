@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\Large Explicit constants for Erd\H{o}s problem 539}\\[5pt]
+AI-assisted research draft \quad 2 December 2026
+\end{center}
+For a finite set $A$ of positive integers, count the distinct values
+$a/\gcd(a,b)$ over all ordered pairs in $A$. Write $h(n)$ for the
+minimum count when $|A|=n$. Put
+\[
+ H_n=\frac{\log(h(n)/\sqrt n)}{\sqrt{\log n}}\quad(n\ge2).
+\]
+Throughout, $\log$ denotes the natural logarithm unless explicitly
+specified otherwise.
+
+\begin{theorem}
+Writing $C_*=\sqrt{3\log 2}/2$ and
+$C_0=\sqrt{\log 2\,\log_2(45/2)/(8(1+\log_2 5)^2)}$, we have
+\[
+ \frac{3}{16}<C_0\le\liminf H_n\le C_*,
+ \qquad \limsup H_n\le\frac{3}{2\sqrt2}C_*<0.765 .
+\]
+\end{theorem}
+
+\paragraph{Scope.}
+These constants are proved here on paper. The separate Lean
+certificates verify $1/9\le H_n\le9/4$ eventually and the sharp orders
+in each fixed dimension. The stronger constants above have not
+been formally verified or independently peer-reviewed. The proof
+does not decide whether $H_n$ converges or give an asymptotic
+formula for $h(n)$ up to a constant factor.
+
+\paragraph{Context.}
+The geometric problem was studied by Granville and Roesler and by
+\href{https://doi.org/10.1017/S0963548308009139}{Holzman, Lev and Pinchasi}.
+\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{Kitamura}
+deduced $h(n)/\sqrt n\to\infty$ using weak polynomial Freiman--Ruzsa.
+Our projection argument uses elementary compression and counting.
+The upper construction adapts
+\href{https://arxiv.org/pdf/2607.09474}{ProofCouncil, Appendix A}.
+
+\paragraph{The geometric formulation.}
+Map the integers of $A$ to their prime-exponent vectors $F$.
+The cofactor count is $q=|D(F)|$ where
+$D(F)=\{(x-y)_+:x,y\in F\}$ and the positive part is taken
+coordinatewise. Conversely, any finite integer vector set can be
+translated to nonnegative coordinates and used as exponents.
+Since $x-y=(x-y)_+-(y-x)_+$, we have $|F-F|\le q^2$.
+Write $\pi_S$ for projection onto coordinates in $S$.
+Such projections commute with taking positive parts.
+
+\section{An elementary projection principle}
+\begin{lemma}\label{proj}
+Let $F\subset\mathbb R^m$ be finite with $n=|F|>0$ and
+$|F-F|\le Kn$. Put $r=\lfloor\log_2(2K)\rfloor$.
+There is a set $T$ of at most $r$ coordinates with
+$|\pi_T F|\ge n/(16K^3)$.
+Alternatively, for each real $w>0$, one can take a set of
+$d\le r$ coordinates with
+\[
+ |\pi_T F|\ \ge\ \frac{n}{4K}\cdot\frac{w^d}{(2+w)^{2r-d}} .
+\]
+\end{lemma}
+\begin{proof}
+Compress a finite set in coordinate $i$ by replacing its values
+above each fixed choice of the other coordinates by $0,\ldots,k-1$,
+where $k$ is the size of that fiber. Empty fibers stay empty.
+This preserves cardinality and cannot increase any projection size.
+Indeed projections omitting $i$ are unchanged. For projections
+retaining $i$, fix the other retained coordinates. The projected
+fiber was a union of several fibers and is now an initial segment
+of length the maximum of their sizes.
+
+If two sets $E,H$ are compressed in the same coordinate, the size
+of $E+H$ cannot increase. Fix the remaining coordinates of a sum.
+Each compatible pair of nonempty fibers of sizes $k,l$ contributed
+at least $k+l-1$ different values, by the elementary one-dimensional
+sumset inequality. After compression it contributes exactly the
+initial segment of that length. Their union has length the maximum
+of these lengths.
+
+Apply all coordinate compressions, once each, simultaneously to $F$
+and $-F$. At each stage the two resulting sets differ only by sign
+reversal in the coordinates yet to be compressed. This follows
+inductively since reflection preserves the lengths of corresponding
+fibers. Also, compression in a new direction preserves initial
+segments in every earlier direction. Decreasing an already compressed
+coordinate to a nonnegative integer can only enlarge the original
+fiber in the new direction, hence can only enlarge its compressed
+initial segment. The common final set $X$ is consequently a downset
+in $\mathbb Z_{\ge0}^m$, meaning it contains all nonnegative integer
+vectors coordinatewise below any of its members. We have
+\[
+ |X|=n,\qquad |X+X|\le Kn,\qquad |\pi_S X|\le|\pi_S F|
+ \quad\text{for every }S .
+\]
+
+Each $x\in X$ yields the sums $2x-\mathbf1_S$ with
+$S\subseteq\operatorname{supp}(x)$, since $x-\mathbf1_S\in X$.
+Rounding each halved coordinate up recovers $x$ and then $S$.
+Thus $\sum_{x\in X}2^{|\operatorname{supp}(x)|}\le Kn$.
+At least $n/2$ points have support size at most $r$. Call their set
+$Y$. By averaging over $X+X$ some $z$ has at least $n/(4K)$
+representations $z=y+y'$ with $y,y'\in Y$. The first summand
+determines the second. The support of $z$ is the union of their
+supports, hence has size $u\le2r$.
+
+Partition these representations by the support of $y$.
+There are at most $2^{2r}\le4K^2$ classes. In a largest class the
+common support $T$ distinguishes all first summands, proving the
+first claim.
+
+For the alternative bound, classify each coordinate in the
+support of $z$ according as $y_i=0$, $y_i=z_i$, or $0<y_i<z_i$.
+Assign weights $1,1,w$ to the three states and multiply across
+coordinates. All potential patterns have total weight $(2+w)^u$.
+Some pattern with $d$ interior coordinates therefore receives at
+least $n w^d/(4K(2+w)^u)$ representations. Their first summands
+are distinguished on those interior coordinates alone. Both summands
+are nonzero there, so $u+d\le2r$ and $d\le r$.
+In both arguments the projection inequality transfers the bound
+back to $F$.
+\end{proof}
+
+
+\section{Using all sums for each pair of supports}
+We can gain a factor $2^d$ in the second bound of Lemma~\ref{proj}.
+\begin{lemma}
+For finite nonempty $B,C\subset\mathbb Z^d$,
+\[
+ |B+C+\{-1,0\}^d|\ge2^d\sqrt{|B||C|}.
+\]
+\end{lemma}
+\begin{proof}
+This follows from Brunn--Minkowski applied to unions of unit cubes.
+Here is an elementary proof by induction. Dimension zero is immediate.
+Let $b_i,c_j$ be the cardinalities of the fibers of $B,C$ over
+their first coordinate. Let $h_k$ be the corresponding fiber sizes
+for the enlarged sumset, divided by $2^{d-1}$. Induction gives
+$h_{i+j},h_{i+j-1}\ge\sqrt{b_i c_j}$.
+
+Partition $[0,1]$ in increasing index order into pieces of lengths
+$b_i/|B|$, omitting zero sizes. Map each piece affinely and
+increasingly to $[i-1,i]$. Similarly use lengths $c_j/|C|$ and
+intervals $[j-1,j]$ for a second map. Endpoints can be ignored.
+On a common refinement piece of length $\delta$ with indices $i,j$,
+the sum of the two maps ranges over an interval of length
+$\delta(|B|/b_i+|C|/c_j)$ contained in $[i+j-2,i+j]$.
+The function taking value $h_k$ on $[k-1,k)$ is at least
+$\sqrt{b_i c_j}$ almost everywhere on this image interval,
+so its integral there is at least $2\delta\sqrt{|B||C|}$.
+The images have disjoint interiors by monotonicity. Summing gives
+$\sum h_k\ge2\sqrt{|B||C|}$ as required.
+\end{proof}
+
+As in Lemma~\ref{proj}, let $F$ have $n$ points and
+$|F-F|\le Kn$. Let $X$ be the compressed downset, $r=\lfloor
+\log_2(2K)\rfloor$, and let $Y$ be the subset with supports
+of size at most $r$. It has size at least $n/2$.
+Write $Y_S$ for the points with support exactly $S$, and
+$Z_U$ for the points of $X+X$ with support exactly $U$.
+
+Consider a pair of supports $S,T$ occurring in $Y$. Set
+$U=S\cup T$, $I=S\cap T$, $d=|I|$, and $M_I=|\pi_I X|$.
+We claim
+\begin{equation}\label{pair}
+ |Y_S||Y_T|\le 2^{-d} M_I |Z_U|.
+\end{equation}
+Fix the coordinates of a point of $Y_S$ on $S\setminus T$
+and of a point of $Y_T$ on $T\setminus S$. The possible
+remaining tuples on $I$ form sets $B,C$ with positive coordinates.
+Each element of $B+C+\{-1,0\}^d$ extends to an element of
+$Z_U$, since subtracting at most one per coordinate from the
+first summand keeps it in $X$ and the second summand stays
+positive on $I$. The count is at least
+$2^d\sqrt{|B||C|}\ge 2^d|B||C|/M_I$.
+Distinct fixed tuples give disjoint sets of sums since their
+coordinates occur in just one summand. Summing gives \eqref{pair}.
+
+For $w>0$, assign weight $w^{|I|}/(2+w)^{|U|}$ to the pair
+$(S,T)$. For fixed union $U$ the total weight is at most one,
+since each coordinate is in the first support, the second, or
+both, giving weights $1,1,w$. Since $\sum_U|Z_U|\le Kn$ and
+$\sum_{S,T}|Y_S||Y_T|\ge n^2/4$, some occurring pair satisfies
+\[
+ |Y_S||Y_T|\ge
+ \frac{n}{4K}\,\frac{w^{|I|}}{(2+w)^{|U|}} |Z_U|.
+\]
+Use \eqref{pair}, $|U|+d\le2r$ and projection monotonicity to get
+\[
+ |\pi_I F|\ge \frac{n}{4K}\frac{(2w)^d}{(2+w)^{2r-d}}.
+\]
+
+
+\section{Anchor products with tied coordinates}
+For a nonempty set $F$ of $n$ points in $\mathbb R^d$ and $z\in F$,
+let $T_\pm(F,z)$ count the labels $(\pm(x-z))_+$ as $x$ runs over $F$.
+Put $R(F,z)=\sqrt{T_+(F,z)T_-(F,z)}$ and
+$R(F)=\max_{z\in F}R(F,z)\le|D(F)|$.
+
+In this section all logarithms are to base two. Put
+$D=\frac12\log(4/3)$ and $e_d=d/(2d-1)$. We prove by induction that
+\[
+\log R(F)\ge e_d\log n-E_d(n),\qquad
+E_d(n)=Dd+20\log^2(4d)+20\log(4d)\log(4+\log n).
+\]
+The median proves the result in dimension one.
+Reflect if necessary and keep at least $n/2$ points
+with $T_+\ge T_-$. At least half of the ordered pairs in this subset
+have at most as many strictly positive as strictly negative
+coordinates in their difference. Thus some anchor $z$ has at least
+$n/4$ such partners. Keep a class $H$ of at least $n/(4(d+1)^2)$
+partners with fixed numbers $a,b$ of strictly positive and strictly
+negative coordinates, respectively. Write $t=d-a-b$, $l=\lfloor t/2\rfloor$,
+$m=t-l$, $c=a+l$, $f=b+m$. Put $P=T_+(F,z)$, $Q=T_-(F,z)$.
+If $a=0$, negative labels distinguish all members of $H$, so
+$R(F)\ge Q\ge |H|$, as required. Otherwise $1\le c\le f<d$.
+
+For each $c$-element subset $I$ of the coordinates let $H_I$
+contain those partners whose strict positive support is contained in
+$I$ and whose strict negative support is disjoint from it. Then
+\[
+\sum_I |H_I|=\binom{t}{l}|H|.
+\]
+Let $P_I,Q_I$ count the positive and negative labels on $H_I$
+relative to $z$. Distinct projections on $I$ give distinct positive
+labels, and likewise for the complementary projection and negative
+labels. A positive label fixes its $a$ strictly positive coordinates,
+leaving at most $\binom{d-a}{l}$ possibilities for $I$. A negative
+label leaves at most $\binom{d-b}{m}$ choices for the complement. Thus
+\[
+\sum_I P_I\le\binom{d-a}{l}P,\qquad
+\sum_I Q_I\le\binom{d-b}{m}Q.
+\]
+
+Write $\alpha=e_c$, $\gamma=e_f$, $S=\alpha+\gamma$, $p=\gamma/S$.
+We have $p\le1/2$. H\"older's inequality gives
+\[
+\sum_I P_I^p Q_I^{1-p}
+\le \binom{d-a}{l}^p \binom{d-b}{m}^{1-p}P^p Q^{1-p}.
+\]
+The binomial expansion at $1/3$ gives
+$\binom{h}{j}\le (4/3)^h3^j$ and the largest binomial coefficient
+of order $t$ is at least $2^t/(t+1)$. Since $a\le b$ and $p\le1/2$,
+\begin{align*}
+\frac{\binom{d-a}{l}^p\binom{d-b}{m}^{1-p}}{\binom{t}{l}}
+&\le (4/3)^{(d+t)/2}3^{(t+1)/2}(t+1)2^{-t}\\
+&=\sqrt3(t+1)2^{Dd}.
+\end{align*}
+Also $P^pQ^{1-p}\le\sqrt{PQ}\le R(F)$. Comparing the two sums,
+some nonempty cell of size $N=|H_I|$ satisfies
+\[
+\frac{N}{P_I^pQ_I^{1-p}}\ge
+\frac{n}{4\sqrt3(d+1)^3\,2^{Dd} R(F)}.
+\]
+
+Write cell points as $(u,v)$ in the two coordinate blocks.
+Discard fibers $V_u=\{v:(u,v)\in H_I\}$ smaller than $N/(2P_I)$,
+losing at most half the points. In each surviving fiber, at
+least half of its points $v$ satisfy
+\[
+ R(V_u,v)\ge M:=2^{-E_f(n)}(N/(4P_I))^\gamma.
+\]
+Indeed otherwise apply induction to the subset of failing points.
+Counts can only increase upon enlarging that subset, and the
+error bound is nondecreasing in its size. By averaging over at
+most $Q_I$ choices of $v$, there is one $v_*$ satisfying this bound
+in at least $N/(4Q_I)$ fibers. Group them by
+$\lfloor\log T_+(V_u,v_*)\rfloor$ and retain the largest class
+$U$ of first coordinates, of size at least $N/(4Q_I(1+\log n))$.
+If its index is $j$, the two counts in each fiber are at least
+$2^j$ and $M^2/2^{j+1}$ respectively.
+
+Choose $u_*$ attaining $R(U)$. The point $(u_*,v_*)$ belongs
+to $F$. For each distinct positive label in the first block
+choose a realizing $u$ and vary the second block in its fiber,
+giving at least $2^j$ different labels. Repeat with the other
+sign and its bound. Taking the geometric mean and applying
+induction to $U$ gives
+\[
+R(F)\ge 2^{-E_c(n)-E_f(n)-1/2}
+\left(\frac{N}{4Q_I(1+\log n)}\right)^{\alpha}
+\left(\frac{N}{4P_I}\right)^\gamma .
+\]
+Substituting the cell bound, the loss in the estimate for
+$(1+S)\log R(F)$ relative to $S\log n$ is at most
+\[
+ E_c(n)+E_f(n)+\tfrac12+\alpha\log(1+\log n)
+ +S\bigl(Dd+\log(16\sqrt3)+3\log(d+1)\bigr).
+\]
+This is at most $(1+S)E_d(n)$. Indeed $1<S\le2$ and the
+linear terms agree. By concavity of $\log^2(4x)$ and $\log(4x)$
+on $x\ge1$, each sum over $c,f$ is at most twice its value at
+$d/2$. Thus the squared logarithms supply at least
+$40(2\log(4d)-1)$ in spare credit, and the mixed terms at least
+$40\log(4+\log n)$. Since $S/(1+S)\ge e_d$ by convexity of $e_d$,
+the induction closes.
+
+
+\section{The lower constant}
+Return to natural logarithms. Let $L=\log n$,
+$u=\log(q/\sqrt n)$ and $K=e^{2u}$. It suffices to consider
+sequences with $u=O(\sqrt L)$. Apply Section 2 with weight
+$w=3$, and put $A=\log_2 5$, $B=\log_2 6$.
+The projection has dimension $d\le r\le1+2u/\log 2$ and
+size $N$ with
+\[
+ L-\log N\le(2+4A)u-(A+B)d\log 2+O(1).
+\]
+In particular $N>1$ and $d\ge1$ for large $n$.
+Since $e_d=1/2+1/(4d-2)$ and projections do not increase $q$,
+Section 3 gives
+\[
+ u\ge(\log N-L)/2+(\log N)/(4d)-Dd\log 2-O((\log L)^2),
+ \qquad D=\tfrac12\log_2(4/3).
+\]
+Multiply by $4d$, use $\log N=L-O(\sqrt L)$ and substitute the
+bound on $L-\log N$. Maximizing the quadratic in $d$ gives
+\begin{align*}
+ L&\le 8(1+A)ud-2(A+B-2D)d^2\log 2+o(L)\\
+  &\le \frac{8(1+A)^2}{(A+B-2D)\log 2}\,u^2+o(L).
+\end{align*}
+This proves the lower estimate, since $A+B-2D=\log_2(45/2)$.
+Allowing zero in the integer problem costs at most one point and
+does not affect the limit bounds.
+
+\section{Optimizing the layered upper construction}
+For a finite integer vector set $F$, let $N=|F|$ and use upper
+counters $r\ge |F-F|$ and $q\ge |\{(x-y)_+:x,y\in F\}|$.
+Translate the coordinates to nonnegative integers and use them as
+prime exponents to obtain $h(N)\le q$.
+
+Start at depth $s=0$ with the two-dimensional strip
+\[
+F_0=\{(i,t-i):0\le i<m^2,\ 0\le t<m,\ i,t\in\mathbb Z\}
+\]
+for integer $m\ge1$. Use $N_0=m^3$, $r_0=4m^3$, $q_0=4m^2$.
+Indeed the ordinary difference coordinates are determined by
+the two parameter differences. The positive differences off the
+axes have coordinate sum less than $m$. Those on the axes
+have respective lengths at most $m^2-1$ and $m^2+m-2$.
+
+At depth $s$ take $J_s=2\cdot4^s m$ copies of $F_s\times F_s$.
+Translate copy $j$ by $(jM\mathbf1,-jM\mathbf1)$, for
+$0\le j<J_s$ and integer $M$ exceeding all coordinate diameters
+of $F_s$. The copies are disjoint. For distinct levels the
+positive part retains exactly one block. Each level gap contributes
+at most $r_s$ labels for each of its two signs. Thus the next
+positive count is at most $q_s^2+2J_s r_s$. Ordinary differences
+have at most $(2J_s-1)r_s^2$ possibilities. Use
+\[
+N_{s+1}=J_s N_s^2,\qquad
+r_{s+1}=2J_s r_s^2,\qquad q_{s+1}=2q_s^2 .
+\]
+These counters are valid because $q_s^2/r_s=2J_s=4^{s+1}m$
+holds initially and the ratio quadruples at each step. The
+choice of $J_s$ minimizes $(q_s^2+2J_s r_s)^2/(2J_s r_s^2)$
+over positive real level counts, by the arithmetic--geometric
+mean inequality.
+
+At dimension $d=2^{s+1}$ the recurrences give
+\[
+\frac{r_s}{N_s}=2^{3d/2-1},\qquad
+\frac{q_s^2}{r_s}=d^2 m,\qquad
+N_s=2^{3d/2-2s-3}m^{2d-1}.
+\]
+The last exponent of two starts at zero and satisfies
+$v_{s+1}=2v_s+2s+1$.
+
+Choose a power of two $d$ nearest in logarithmic distance to
+$d_*=\sqrt{L/(3\log 2)}$. For sufficiently large $n$ write
+$d=2^{s+1}$ and put
+\[
+m_0=(n\,2^{-3d/2+2s+3})^{1/(2d-1)},\qquad m=\lceil m_0\rceil .
+\]
+Then $\log m_0=L/(2d)+O(1)$ and
+$0\le\log(N_s/n)\le (2d-1)/m_0=o(1)$.
+Trim the example to $n$ points. Its count is at most $q_s$, so
+\begin{align*}
+\log(h(n)/\sqrt n)
+ &\le \tfrac34 d\log 2+\tfrac{L}{4d}+\log d+O(1)\\
+ &= C_* \sqrt L\,\frac{\rho+\rho^{-1}}{2}
+       +\tfrac12\log L+O(1),\qquad \rho=d/d_* .
+\end{align*}
+Now $1/\sqrt2\le \rho\le\sqrt2$, proving the asserted upper bound on the limit superior.
+Along $n=2^{3d^2}$ with $d$ running through powers of two,
+$\rho=1$, giving the upper bound on the limit inferior.
+\end{document}
+
+

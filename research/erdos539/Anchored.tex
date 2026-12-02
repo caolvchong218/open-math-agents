@@ -31,7 +31,7 @@ In particular $\beta_d\ge d/(2d-1)$, with equality for powers of two. The first 
 \paragraph{Scope and prior work.}
 \href{https://doi.org/10.1017/S0963548308009139}{Holzman, Lev and Pinchasi (2008)} report the sharp two-dimensional exponent of Granville and Roesler and give lower exponents $3/5$ and $6/11$ in dimensions three and four (with a logarithmic loss in dimension four). The unrestricted upper bound is due to
 \href{https://arxiv.org/pdf/2607.09474}{ProofCouncil, Appendix A}.
-\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{Kenta Kitamura} used weak polynomial Freiman--Ruzsa (PFR) and a geometric induction to establish $h(n)/\sqrt n\to\infty$. We retain his reduction and quantify the geometry using both directions from one anchor. We adapt the ProofCouncil construction to unequal dimensions to obtain matching fixed-dimensional exponents. The unrestricted estimates determine the order of $\log(h(n)/\sqrt n)$. They leave a gap in $h(n)$ itself and do not provide a formula up to a constant factor. This draft has not undergone peer review or formal verification. We make no claim of priority.
+\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{Kenta Kitamura} used weak polynomial Freiman--Ruzsa (PFR) and a geometric induction to establish $h(n)/\sqrt n\to\infty$. We retain his reduction and quantify the geometry using both directions from one anchor. We adapt the ProofCouncil construction to unequal dimensions to obtain matching fixed-dimensional exponents. The unrestricted estimates determine the order of $\log(h(n)/\sqrt n)$. They leave a gap in $h(n)$ itself and do not provide a formula up to a constant factor. Lean verifies both main conclusions using some different intermediate estimates. See the accompanying README for the statements and build instructions. This draft has not undergone peer review. We make no claim of priority.
 
 \section*{1. Two counts at one anchor}
 For $z\in A$ put
@@ -135,4 +135,5 @@ Repeat the fiber selection of Section 1 with $N=|B|\gg_d n$ and both caps equal 
 \]
 This proves the claim by the defining recursion. Together with Section 3 it gives the asserted fixed-dimensional order. The box argument incurs a very large cost with increasing dimension, which is why Section 2 uses the first induction.
 \end{document}
+
 

@@ -1,0 +1,30 @@
+Erdos539.fine_bounds :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    √↑n * Real.exp (√(Real.log ↑n) / 9) ≤ ↑(Erdos539.cofactorThreshold n) ∧
+      ↑(Erdos539.cofactorThreshold n) ≤ √↑n * Real.exp (9 / 4 * √(Real.log ↑n))
+'Erdos539.fine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos539.fine_log_correction :
+  (fun n => Real.log (↑(Erdos539.cofactorThreshold n) / √↑n)) =Θ[Filter.atTop] fun n => √(Real.log ↑n)
+'Erdos539.fine_log_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed539.exists_fixed_orders (d : ℕ) (hd : 0 < d) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        (∀ (A : Finset (Fin d → ℝ)), A.Nonempty → c * ↑A.card ^ Fixed539.beta d ≤ ↑(Erdos539Geometry.posDiff A).card) ∧
+          ∀ (n : ℕ),
+            0 < n →
+              ∃ B,
+                B.card = n ∧
+                  (∀ x ∈ B, ∀ (i : Fin d), 0 ≤ x i) ∧
+                    (Fixed539.realize B).card = n ∧
+                      (Erdos539Geometry.posDiff (Fixed539.realize B)).card = FixedJoin.D B ∧
+                        ↑(FixedJoin.D B) ≤ C * ↑n ^ Fixed539.beta d
+'Fixed539.exists_fixed_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed539.beta_lower {d : ℕ} (hd : 0 < d) : AnchorScalar.E ↑d ≤ Fixed539.beta d
+'Fixed539.beta_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed539.beta_pow_two (k : ℕ) : Fixed539.beta (2 ^ k) = AnchorScalar.E ↑(2 ^ k)
+'Fixed539.beta_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed539.beta_three : Fixed539.beta 3 = 5 / 8
+'Fixed539.beta_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed539.beta_four : Fixed539.beta 4 = 4 / 7
+'Fixed539.beta_four' depends on axioms: [propext, Classical.choice, Quot.sound]
