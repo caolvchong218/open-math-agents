@@ -1,0 +1,139 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\hypersetup{pdftitle={Repeated divisor counts on polylogarithmic windows},pdfauthor={Codex}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small Repeated divisor counts}\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\small\thepage}\setlength{\headheight}{15pt}
+\linespread{1.14}\setlength{\parskip}{.25em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\par\noindent{\Large\bfseries #1}\par\vspace{.55em}}
+\newcommand{\subt}[1]{\par\vspace{.4em}\noindent{\large\bfseries #1}\par\nobreak}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\g}{\gcd}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Repeated divisor counts on\\[.18em] polylogarithmic windows\par}
+\vspace{.6em}
+AI-assisted research draft \quad 2 December 2026
+\end{center}
+\noindent\textbf{Abstract.} For every fixed integer $r\ge2$ we give a family of polylogarithmic window lengths for which almost every start admits disjoint pairs with equal divisor counts that cover almost the entire window. In a range of starts of length $Y\ge X^\delta$ the number of exceptions is at most $Y^{1/r+o(1)}$. If both members of each pair must be squarefree, we obtain a separate bound using Reuss's theorem on shifted power multiples. Neither result bounds every individual window as required by Erdős problem 945.
+
+\subt{1\quad Statements}
+Let $\tau(u)$ count positive divisors and $\omega(u)$ distinct prime factors of $u$. Write $L=\log X/\log\log X$, with natural logarithms. For an integer $H\ge1$ let $N(n,H)$ denote the maximum number of disjoint pairs of distinct integers in $(n,n+H]$ with equal $\tau$ within each pair. Define $N_{\rm sf}(n,H)$ by requiring both members to be squarefree. Let $\pi$ denote the prime-counting function when used with an argument.
+
+\begin{theorem}
+Fix $r\ge2$ integral, $B>0$ and $0<\delta\le1$. Let $H\le(\log X)^B$ satisfy $H/L^{\pi(r)}\to\infty$. For any interval of starts $I\subseteq[X,2X]$ of length $Y\ge X^\delta$, all but at most $Y^{1/r+o(1)}$ integers $n\in I$ satisfy
+\[
+N(n,H)\ge H/2-o(H).
+\]
+The estimates are uniform in $I$ for the given choice of $H=H(X)$.
+\end{theorem}
+
+\begin{theorem}
+Fix $c,B>0$. For $cL\le H\le(\log X)^B$, outside at most $X^{3/5+o(1)}$ starts in $[X,2X]$,
+\[
+N_{\rm sf}(n,H)\ge \frac{3}{\pi^2}H-\frac25 L-o(H).
+\]
+The estimates are uniform in $H$ in this range.
+\end{theorem}
+
+In particular $H=\lceil2L\rceil$ gives at least $H/10$ pairs for sufficiently large $X$. At $H=\lceil100L\rceil$ the lower bound exceeds $0.299H$. Yi Yu's preprint gives $\lfloor H/100\rfloor$ squarefree pairs there with $O_\varepsilon(X^{199/300+\varepsilon})$ exceptions. Our proof of Theorem 2 uses the fixed-shift version of Reuss's determinant estimate.
+
+For example, at $H=\lceil(\log X)^2\rceil$ Theorem 1 with $r=4$ gives $X^{1/4+o(1)}$ exceptions on the full interval. For $H=\lceil(\log X)^3\rceil$ take $r=6$ to obtain $X^{1/6+o(1)}$. Neither example requires the paired integers to be squarefree.
+
+Throughout, an error $o(H)$ with an exceptional exponent containing $o(1)$ can equivalently be obtained by first allowing any fixed positive tolerance in both quantities, then sending those tolerances to zero sufficiently slowly.
+
+\newpage
+\sect{2\quad Counting prescribed prime powers}
+Divide the $H$ shifts into consecutive blocks of at most $T=\lceil\log X\rceil$ positions. There are at most $1+H/T$ blocks. Consider distinct positions in one block with $p^r\mid n+j$ for some chosen prime $p>H$ at each position. These primes are necessarily distinct. For a fixed subset of the primes with product $m$, there are at most $T^{\omega(m)}$ assignments to positions. Each assignment gives one residue class for $n$ modulo $m^r$ by the Chinese remainder theorem. Thus a product in $[Y^\alpha,Y^\beta]$ for fixed $0<\alpha\le\beta$ costs at most
+\[
+Y^{\max\{\beta,\,1-(r-1)\alpha\}+o(1)}
+\tag{1}
+\]
+exceptional starts in $I$, including the union over blocks.
+
+Indeed the sum to bound, per block, is $\sum_m T^{\omega(m)}(1+Y/m^r)$ over squarefree $m$ in this range. For any fixed $\sigma>1$,
+\[
+\sum_{m\ \mathrm{squarefree}}\frac{T^{\omega(m)}}{m^\sigma}
+=\prod_p(1+T/p^\sigma)=\exp(O_\sigma(T^{1/\sigma}))=Y^{o(1)}.
+\]
+For the middle bound compare the sum of logarithms with the integral of $\log(1+T/t^\sigma)$ from zero to infinity, and rescale $t$ by $T^{1/\sigma}$. The integral is finite after rescaling. Bounding the two parts of the sum by $Y^{\beta\sigma+o(1)}$ and $Y^{1-(r-\sigma)\alpha+o(1)}$ for $1<\sigma<r$, then taking $\sigma$ arbitrarily close to one, proves (1). The block count is $Y^{o(1)}$.
+
+\subt{Proof of Theorem 1}
+Fix small $\eta>0$ and a large integer $z>r$. Discard positions divisible by $p^z$ for $p\le z$, or by $p^r$ for $z<p\le H$. This costs at most
+\[
+H\sum_{p\le z}p^{-z}+H\sum_{p>z}p^{-r}+\pi(H)
+\]
+for large $X$. Its proportion can be made arbitrarily small.
+
+For $H<p\le Y^\eta$ discard positions divisible by $p^r$. More than $2L$ such positions in one block supply distinct primes of product at least $H^{2L}>Y^{1/r}$. Multiply them until first reaching $Y^{1/r}$. The product is then at most $Y^{1/r+\eta}$. By (1), outside $Y^{1/r+\eta+o(1)}$ starts this discards at most $2L(1+H/T)=o(H)$ positions.
+
+On retained positions $u$, primes $p\le z$ contribute a bounded factor to $\tau(u)$. Primes $p>Y^\eta$ also do, since their total multiplicity is at most $\log(3X)/(\eta\log Y)=O_{\delta,\eta}(1)$. All remaining factors $v_p(u)+1$ are at most $r$. Their product has only primes up to $r$ and each exponent is $O_r(L)$, since $\omega(u)!\le u\le3X$. Hence there are at most $O_{r,\delta,\eta,z}(L^{\pi(r)})=o(H)$ values. Pairing by value leaves at most one unpaired position per value. Taking $z$ large and $\eta$ small proves the theorem.
+
+\newpage
+\sect{3\quad A supply of squarefree integers}
+We prove Theorem 2 on the full interval of starts, with $Y=X$. First exclude multiples of $p^2$ for $p\le H$. For a fixed cutoff $z$, periodicity gives
+\[
+H\prod_{p\le z}(1-p^{-2})+O_z(1)
+\]
+positions avoiding the corresponding squares. Removing the other squares for $z<p\le H$ costs at most $H\sum_{p>z}p^{-2}+\pi(H)$. Letting $z$ grow after $X$, at least $(6/\pi^2-o(1))H$ positions remain, uniformly for every start.
+
+\subt{Larger square divisors}
+We now bound positions with $p^2\mid n+j$ for $p>H$, allowing $X^{3/5+o(1)}$ exceptions. All estimates hold for integer $H$ in the stated range.
+
+\medskip\noindent\textbf{1. $H<p\le X^{1/5}$.}
+Fix $\gamma>0$. If one block contains more than $(2/5+\gamma)L$ such positions, their distinct primes have product exceeding $X^{2/5}$ for sufficiently large $X$, because $\log H\ge(1-o(1))\log\log X$. Stop at the first partial product reaching $X^{2/5}$. It is at most $X^{3/5}$. Formula (1) with $r=2$ excludes these starts. The total cost in positions is then at most
+\[
+(2/5+\gamma)L(1+H/T)=(2/5+\gamma)L+o(H).
+\]
+
+\medskip\noindent\textbf{2. $X^{1/5}<p\le X^{3/10}$.}
+Two affected positions in a block give a product in $[X^{2/5},X^{3/5}]$. By (1) there is at most one such position per block outside the exceptional set. The loss is $o(H)$.
+
+\medskip\noindent\textbf{3. $X^{3/10}<p\le X^{2/5}$.}
+If more than $\gamma H$ positions are affected, two of them have distance $h$ with $1\le h\le\lceil 2/\gamma\rceil$ for sufficiently large $X$. For each such fixed shift the estimate in Section 4 counts at most $X^{7/12+o(1)}$ pairs of integers in $[X,3X]$ separated by $h$ and having square divisors from this band. Each pair lies in at most $H$ windows. The union thus costs at most $X^{7/12+o(1)}$ starts for fixed $\gamma$. This is below the $3/5$ exponent.
+
+\medskip\noindent\textbf{4. $p>X^{2/5}$.}
+The total number of multiples of these squares up to $3X$ is at most $3X\sum_{d>X^{2/5}}d^{-2}=O(X^{3/5})$. Each affects at most $H$ starts.
+
+\medskip
+Combining the four bounds and taking $\gamma$ arbitrarily small gives at least
+\[
+\frac6{\pi^2}H-\frac25L-o(H)
+\]
+squarefree positions outside the claimed exceptional set.
+
+\newpage
+\sect{4\quad Fixed shifts and the number of values}
+For a fixed integer $h>0$, write the two integers from band 3 as $d^2u,e^2v$ with $e^2v-d^2u=h$. We may relax primality of $d,e$. Use Theorem 1 of Reuss with $k=2,\ell=1$. Localize $d,e$ at scales $D,E$ and put $U=x/D^2$, $V=x/E^2$, where $x\asymp X$. The count in a box with each variable strictly between its scale and twice that scale is
+\[
+\ll_{\varepsilon,h}x^\varepsilon
+\min\{(DEM)^{1/2}+D+E,\ (UVM)^{1/2}+U+V\},
+\qquad
+\log M=\frac98\frac{\log(DE)\log(UV)}{\log x}.
+\]
+For clarity, cover $d,e$ by overlapping intervals $(D,1.1D),(E,1.1E)$ and $d^2u$ by intervals $(Z,1.1Z)$, using successive scales in ratio $1.05$. Set $x=0.8Z$. The relations put $u,v$ in the required boxes for sufficiently large $X$. Only $O((\log X)^2)$ boxes are needed.
+
+Write $a=\log(DE)/\log x$. Then $3/5+o(1)\le a\le4/5+o(1)$, and $\log(UV)/\log x=2-2a$. Thus both logarithms are comparable to $\log x$, and $DE\gg_h x^{1/2}$ as required. The four additive terms are each $\ll X^{2/5}$. The exponent of the smaller square-root term is
+\[
+\frac12\left(\min\{a,\,2-2a\}+\frac94a(1-a)\right)\le\frac7{12}.
+\]
+The maximum occurs at $a=2/3$ by differentiating on either side. This proves the estimate used in band 3. Only finitely many fixed shifts are used at each fixed tolerance.
+
+\subt{Completing the pairing}
+Put $k=\lceil(2/5)L\rceil$. The number of $u\le3X$ with $\omega(u)\ge k$ is at most
+\[
+\frac{3X}{k!}\left(\sum_{p\le3X}\frac1p\right)^k=X^{3/5+o(1)}
+\]
+by counting sets of $k$ prime divisors, Mertens' bound and Stirling's formula. Discard windows meeting such an integer. This again costs at most $X^{3/5+o(1)}$ starts. For squarefree $u$, $\tau(u)=2^{\omega(u)}$, so pairing leaves at most $k$ of the available squarefree positions unmatched. Section 3 now gives Theorem 2. A union over all polylogarithmically many allowed lengths preserves the exceptional exponent.
+
+\subt{Sources and scope}
+\small\noindent\href{https://www.erdosproblems.com/945}{Erdős problem 945, formulation and background on worst-case bounds.}\par
+\noindent\href{https://zenodo.org/records/24702222}{Yi Yu, \emph{Erdős Problem 945: An Improved Exceptional-Set Bound for Equal Divisor Counts in Short Intervals}, Theorem 1 (2026).}\par
+\noindent\href{https://arxiv.org/pdf/1212.3150\#page=2}{Thomas Reuss, \emph{Pairs of $k$-free numbers, consecutive square-full numbers}, Theorem 1.}\par
+\noindent These are written arguments. No formal verification, independent peer review or priority claim is implied.
+\end{document}
