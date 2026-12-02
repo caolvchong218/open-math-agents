@@ -26,3 +26,10 @@ explicit. ExplicitBound.md (Chinese) gives coefficient 4 for all
 n≥2. LogBound.md (English) gives 0.7615 for sufficiently large n.
 These coefficient bounds are not included in the Lean certificate.
 AI-assisted drafts, no priority claim or peer review.
+
+Conditional16.lean verifies a separate, intermediate explicit bound
+with ceiling coefficient 16 for all n≥2, conditional on a subgroup
+bound of Lamzouri, Li and Soundararajan. This does not import or
+verify Dirichlet GRH. This file includes adapted Apache 2.0 code
+credited in its header (see also LICENSE.txt).
+
