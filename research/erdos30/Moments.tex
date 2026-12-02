@@ -1,0 +1,164 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\Large How many Poisson moments force a sparse window?}\\[5pt]
+An application to the bounded-error variant of Erd\H{o}s problem 30\\[4pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+
+For $C>0$ and $d\ge1$ let $A(C,d)$ be the largest integer $a$
+for which a probability distribution supported on integers at least
+$a$ matches the first $d$ moments of a Poisson variable $X$ of mean
+$C$. It exists since $0$ is feasible and $a\le C$. Ordinary and
+factorial moments are equivalent here by a triangular basis change.
+
+\begin{theorem}
+Let $r=\lfloor(d-1)/2\rfloor$ and $B=(\sqrt C-\sqrt r)^2$.
+If $r<C$, every integer $0\le a<B$ is feasible with finite
+support. As $C\to\infty$ with $r/C$ in a compact subinterval
+of $(0,1)$,
+\[
+ A(C,d)-B\asymp C^{1/3}.
+\]
+Both comparison constants are positive and may depend on the subinterval.
+\end{theorem}
+
+Consequently the critical number of moments for forcing a value
+below $C/2$ is $(3-2\sqrt2)C+\Theta(C^{1/3})$. The lower bound on
+$A$ is for integer distributions, so simply knowing that window
+counts are integers cannot improve the leading coefficient.
+
+\section*{Integer support and the lower bound}
+Take inner products under the law of $X$. Define the orthonormal
+Charlier polynomials $P_j$ by
+\[
+ e^{-\sqrt C t}(1+t/\sqrt C)^x
+   =\sum_{j\ge0}P_j(x)\frac{t^j}{\sqrt{j!}} .
+\]
+Indeed the expectation of the product of two generating functions
+at $t,s$ is $e^{ts}$. Write $SQ(x)=Q(x+1)$.
+Coefficient comparison gives
+$(S-I)P_j=\sqrt{j/C}\,P_{j-1}$ for $j\ge1$.
+Thus on degrees at most $r$ the forward difference has norm
+$u=\sqrt{r/C}<1$, and $\|S^{-1}\|\le(1-u)^{-1}$.
+Using $\E[Xf(X)]=C\E[f(X+1)]$, for $0\le a<B$ and every
+nonzero real $Q$ of degree at most $r$ we have
+\begin{align*}
+ \E[(X-a)Q(X)Q(X-1)]
+ &= C\langle SQ,Q\rangle-a\langle Q,S^{-1}Q\rangle\\
+ &\ge \big(C(1-u)-a/(1-u)\big)\|Q\|^2>0 .
+\end{align*}
+
+Consider the closed cone of real polynomials of degree at most $d$
+nonnegative at all integers $x\ge a$. Its extreme rays of degree
+$j$ have $j$ distinct integer zeros there. Otherwise choose a
+polynomial of degree at most $j$ vanishing at all those zeros
+and not proportional to the original one. The ratio to the
+original is bounded on the remaining integers, so perturbing
+in both directions contradicts extremality.
+
+The leading coefficient is positive. Pairing zeros in decreasing
+order, each pair must be consecutive to avoid a negative value.
+An unpaired last zero must be $a$. Hence up to positive scale the
+polynomial is $Q(x)Q(x-1)$ or $(x-a)Q(x)Q(x-1)$, where $Q$
+has integer roots. The even-degree case is nonnegative at every
+integer and has positive expectation. The odd-degree case has
+$\deg Q\le r$ and was treated above. The cone has a compact
+base given by setting the sum of the values at $a,\ldots,a+d$
+equal to one, by interpolation. Thus every nonzero cone member
+has strictly positive expectation.
+
+For sufficiently large integer $b$, the Poisson moment vector
+is in the convex hull of $(x,\ldots,x^d)$ for $x=a,\ldots,b$.
+Otherwise separation gives polynomials of coefficient norm one,
+nonnegative at these integers, with negative expectation.
+Passing to a subsequence as $b\to\infty$ contradicts strict
+positivity. This proves the finite support claim.
+
+\newpage
+\section*{A positive correction of order $C^{1/3}$}
+For $Q=\sum v_jP_j$ of norm one and degree at most $r$ write
+$w_j=|v_j|$ and $w_{r+1}=0$. Then $\langle SQ,Q\rangle\ge1-u+uE$,
+where
+\[
+ E=1-\sum_{j=1}^r\sqrt{j/r}\,w_{j-1}w_j
+ \ \ge\ \tfrac12\sum_{j=1}^{r+1}(w_{j-1}-w_j)^2.
+\]
+Set $l=\lfloor C^{1/3}\rfloor$. If the last $l$ coordinates
+carry at least half the squared norm, telescoping from $w_{r+1}=0$
+and Cauchy--Schwarz give $1/2\le2l^2 E$. Otherwise use
+$2w_{j-1}w_j\le w_{j-1}^2+w_j^2$ in the definition of $E$
+to get $E\ge(1-\sqrt{(r-l+1)/r})/2$. Thus in the stated regime
+$\langle SQ,Q\rangle\ge t=1-u+c C^{-2/3}$ for $c>0$.
+Cauchy--Schwarz gives $\|S^{-1}\|\le1/t$. The same positivity
+argument now works for $a<Ct^2$, giving the asserted lower bound.
+
+\section*{A polynomial witness for the upper bound}
+Any matching distribution supported above or at $a$ requires
+$\E[(X-a)Q(X)^2]\ge0$ for all $\deg Q\le r$. For
+$Q=\sum_{j=0}^r v_jP_j$ the ratio $\E[XQ^2]/\E[Q^2]$ is
+\[
+ C\|SQ\|^2/\|Q\|^2
+ =\frac{\sum_{j=0}^r(C+j)v_j^2+
+           2\sum_{j=1}^r\sqrt{Cj}\,v_{j-1}v_j}
+         {\sum_{j=0}^r v_j^2}.
+\]
+Use the last $l=\lfloor C^{1/3}\rfloor$ coordinates, setting
+$v_{r-l+i}=(-1)^i\sin(\pi i/(l+1))$ for $1\le i\le l$ and
+the rest zero. Adjacent products are nonpositive and their sum
+is $-\cos(\pi/(l+1))\sum v_j^2$ by the sine addition formula.
+Thus the ratio is at most
+\[
+ C+r-2\sqrt{C(r-l)}\cos\big(\pi/(l+1)\big)
+ =B+O(l+C/l^2).
+\]
+This proves the theorem. The critical order follows by monotonicity
+in $d$ and the nonzero slope of $B$ in $r$ near $B=C/2$.
+For fixed $C,d,a$ any strictly negative
+expectation of the witness persists under moment convergence.
+
+\section*{What this implies for Sidon sets}
+Let $h(N)$ denote the largest size of a Sidon subset of
+$\{1,\ldots,N\}$. For a prime power $q$ a Singer difference
+set has $q+1$ elements modulo $m=q^2+q+1$ and is Sidon there.
+Take a uniformly random unit dilation and a uniformly random
+cyclic window of $\lfloor Cq\rfloor$ consecutive residues.
+If the window contains $Z$ elements, deleting them and opening
+the complementary arc gives
+\[
+ h(m-\lfloor Cq\rfloor)-\sqrt{m-\lfloor Cq\rfloor}
+ \ \ge\ \tfrac12(C+1)-Z+o_{q\to\infty}(1)
+\]
+for fixed $C$. This uses the gap strategy discussed by Green
+and the Poisson reduction recorded by Fugsukjit.
+
+For any sufficiently small fixed $\epsilon>0$, it would suffice
+that for unbounded fixed values of $C$ the moments through
+$\lceil(3-2\sqrt2+\epsilon)C\rceil$ converge to those of $X$
+along some $q\to\infty$. Indeed the ratio above is then strictly
+below $(1/2-c_\epsilon)C$ for some $c_\epsilon>0$ and large $C$.
+By the witness, some window has $Z<(1/2-c_\epsilon)C$,
+giving unbounded positive excess. Conversely at
+$d=\lfloor(3-2\sqrt2-\epsilon)C\rfloor$ even exact Poisson
+moments permit finite integer support entirely above $C/2$.
+This converse concerns information from a single count distribution.
+It imposes no compatibility between different windows or lengths.
+
+\paragraph{Scope and sources.}
+We do not prove Poisson moment convergence, exhibit the required
+windows, or resolve either version of
+\href{https://www.erdosproblems.com/30}{problem 30}.
+See \href{https://doi.org/10.5281/zenodo.23945308}{V. Fugsukjit,
+version 6, Proposition 2} for the conditional reduction and earlier
+references. The integer moment cone and Poisson quadrature have
+established antecedents in
+\href{https://arxiv.org/abs/1504.02989}{Infusino, Kuna, Lebowitz
+and Speer} and
+\href{https://doi.org/10.1007/s10915-021-01582-0}{Ait-Haddou}.
+Priority for the moment estimate has not been established.
+\end{document}
