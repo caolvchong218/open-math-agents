@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Limits of three cyclic constructions for the\\ Erd\H os--Kr\"uckeberg problem}
+\date{Research draft \quad December 2026}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an infinite integer Sidon set, consider its elements below $N$ whose residues lie in one affine Singer, Bose--Chowla or Ruzsa set of modulus $M$. When $M\to\infty$ and $M=o(N^2)$, their number is at most $(0.735+o(1))\sqrt N$. Restricting the elements to one interval of length $M$ improves the constant to the sharp $1/\sqrt{2}$. Both conclusions allow arbitrary deletions. We average collisions with many fixed elements of the infinite set, obtaining a fractional inequality for the limiting density. Only the numerical bound $0.735$ uses a finite certificate.
+\end{abstract}
+
+\section{Scope and statement}
+
+An integer set is Sidon if each sum of two elements, with repetitions allowed, determines its unordered pair. Problem 329 asks about the supremum, over such $A\subseteq\N$, of $\limsup_{N\to\infty}|A\cap[1,N]|/\sqrt N$ \cite{problem}. The known lower and upper bounds are $1/\sqrt2$ and $1$. We follow the research log of Cinna Davis with GPT-6.2 Astra \cite{davis}, which describes a recurrence obstruction to exact embeddings and a $7/8$ bound for translated classical blocks with deletions. Our argument strengthens the method by counting pairs of collisions sharing one element.
+
+Write $K=\F_q$. Each of the following groups $G(K)$ is cyclic of order $M$ and carries a set $D$.
+\begin{itemize}
+\item Singer. In $\F_{q^3}^{\times}/K^\times$ take the classes of nonzero elements of trace zero.
+\item Bose--Chowla. In $\F_{q^2}^{\times}$ take $\vartheta+K$ with $\vartheta\notin K$.
+\item Ruzsa. For $q=p$ prime, in $K^\times\times(K,+)$ take $(x,x)$ for $x\in K^\times$.
+\end{itemize}
+Use any affine bijection $\phi(n)=H g^n$ from $\Z/M\Z$ to $G(K)$, with $g$ a generator. Here products in the last coordinate of the Ruzsa group mean addition. Thus $\phi$ preserves all balanced relations among indices. Put $S=\phi^{-1}(D)$ and $s=|S|$. In the three cases respectively, $s=q+1,q,q-1$ and $M=q^2+q+1,q^2-1,q(q-1)$. In particular $s\sim\sqrt M$.
+
+\begin{theorem}\label{main}
+Fix a Sidon set $A\subseteq\N$. Take any sequence of the above data with $M\to\infty$, and integers $N$ satisfying $M=o(N^2)$. Put
+\[
+B=\{n\in A\cap[1,N]: n\bmod M\in S\}.
+\]
+For arbitrary real intervals $I$ of length at most $M$,
+\[
+\limsup\frac{|B\cap I|}{\sqrt N}\le\frac1{\sqrt2},
+\qquad
+\limsup\frac{|B|}{\sqrt N}\le \frac{147}{200}.
+\]
+The second bound can be replaced by $\sqrt{2/3}$ without computation.
+\end{theorem}
+
+In particular, adjoining $o(\sqrt N)$ other elements to such a description of a prefix cannot yield normalized size tending to $1$. The theorem gives no upper bound below $1$ for general integer Sidon sets. It also leaves open moduli of order $N^2$ or larger. The interval restriction in the first bound matters because representatives of different residues can be placed in different periods.
+
+\section{The limiting inequality}
+
+Work along a subsequence on which the ratio of interest converges to a positive limit. Then $A$ grows faster along some cutoffs than any fixed power of $\log N$. Take further subsequences so that the family is fixed and $N/M\to L\in[0,\infty]$. The case $L=0$ is ruled out at the end of Section 3, so suppose $L>0$. If a residue occurs $r_j$ times in $B$, then
+\[
+\sum_j\binom{r_j}2\le N/M
+\]
+by uniqueness of positive differences that are multiples of $M$. Thus $|B|\le s+\sqrt{2sN/M}$ by Cauchy--Schwarz applied to $(r_j-1)_+$. This rules out $L=\infty$, and for finite $L$ all but $O(1)$ elements have distinct residues. We may discard repetitions.
+
+Let $C$ be either the resulting $B$ or its intersection with $I$. Pass to a weak limit of $s^{-1}\sum_{n\in C}\delta_{n/M}$. The indices in $S$, divided by $M$, are asymptotically uniform on $\T=\R/\Z$ (also proved below). The limit therefore has a density $f$, supported on $[0,L]$, with
+\[
+0\le f,\qquad \sum_{j\in\Z} f(x+j)\le1\quad\text{for almost every }x.
+\]
+We claim that
+\begin{equation}\label{ineq}
+ f(u)+f(v)+f(u+v)\le 2\quad\text{for almost every }(u,v)\in\R^2.
+\end{equation}
+The rest of this section reduces the claim to a modular counting lemma. All indices of modular variables are divided by $M$ when used as torus coordinates.
+
+\begin{lemma}\label{mix}
+After passage to a subsequence, there exist arbitrarily many distinct fixed $a\in A$ eventually outside $S$ modulo $M$ with the following properties. Consider the ordered triples $x,y,z\in S$ satisfying $x+y=z+a$ modulo $M$.
+\begin{enumerate}
+\item The counting measure on $(x,y)$ divided by $s$ converges to Haar probability on $\T^2$.
+\item For two distinct selected $a,b$, count pairs of triples, one for each index, sharing their first entry $x$. The measure on $(x,y_a,y_b)$ divided by $s$ converges to Haar probability on $\T^3$.
+\item When the shared entry is $z$, the same assertion holds for $(z,x_a,x_b)$.
+\end{enumerate}
+\end{lemma}
+
+To see the consequence, let $W(u,v)\ge0$ be continuous with compact support in a small rectangle such that $u,v,u+v$ each stay strictly between two consecutive integers. Lift the coordinates of each triple to the indicated unit intervals. If $W\ne0$, the chosen lift of $z$ equals $u+v-a/M$ for all sufficiently large $M$. At most two of the three lifted indices can belong to $C$, counting multiplicities, since $a\in A$ is outside $S$ and $A$ is Sidon.
+
+For a fixed shared first entry, let $F_a(x)$ be the sum of $W$ over triples with that entry. The target marginal is $F(x)=\int W(u,v)\,dv$ with $u$ the specified lift of $x/M$. Both functions are bounded independently of $a,M$ since each first entry determines at most one triple by modular difference uniqueness. For the last entry there are at most two triples by sum uniqueness, and the target marginal is $F(z)=\int W(u,w-u)\,du$ with $w$ the specified lift of $z/M$. These functions of the shared torus coordinate are continuous, extended by zero as necessary. The same reasoning applies to the second entry by symmetry.
+
+For each role, averaging over $k$ selected indices gives
+\[
+\limsup_{M\to\infty}\frac1s\sum_{\xi\in S}
+ \left|\frac1k\sum_a F_a(\xi)-F(\xi)\right|^2\ll_W \frac1k .
+\]
+Indeed the cross terms with $a\ne b$ tend to zero after centering, by the lemma and uniformity of $S$. In the last role the displacement $a/M$ tends to zero. The diagonal terms are bounded. Consequently the average incidence can be replaced by its target marginal even when multiplied by the indicator of membership of the specified lift in $C$, with limiting error $O_W(k^{-1/2})$. Sum the three role estimates, use the limit defining $f$, and send $k\to\infty$. This gives
+\[
+ \iint W(u,v)\big(f(u)+f(v)+f(u+v)\big)\,du\,dv
+ \le 2\iint W(u,v)\,du\,dv .
+\]
+Such rectangles cover the plane except for a null set of lines, proving \eqref{ineq}.
+
+\section{The geometry behind Lemma \ref{mix}}
+
+We give details over an algebraic closure $\overline K$, using multiplicative coordinates on algebraic tori. In the Singer case $G$ is the restriction of scalars of the multiplicative group from $\F_{q^3}$, modulo scalar multiplication. Its split coordinates are the first two conjugate coordinates divided by the third. The condition of trace zero says their sum is $-1$. In the Bose--Chowla case use the two conjugate coordinates in the restriction of scalars from $\F_{q^2}$. Their difference is $\vartheta-\vartheta^q$. Thus in both cases, after multiplying the two coordinates by fixed nonzero scalars, the curve defining $D$ becomes
+\[
+d(x)=(x,1-x),\qquad x\ne 0,1 .
+\]
+In the Ruzsa case the curve is $d(x)=(x,x)$ with $x\ne0$. We use the same coordinate changes throughout, including for the points $\phi(a)=(P,Q)$. All equations considered are balanced, so these scalings cancel. We use lower-case $x,y,z$ here for curve parameters rather than cyclic indices. The equations on these parameters for $d(x)d(y)=d(z)\phi(a)$ become
+\begin{equation}\label{eq}
+ xy=Pz,\qquad x+y=c+ez,\qquad
+ (c,e)=
+ \begin{cases}
+ (1-Q,P+Q)&\text{in the torus cases},\\
+ (Q,1)&\text{in the Ruzsa case}.
+ \end{cases}
+\end{equation}
+These coordinates also prove modular sum uniqueness: the product of the two group elements determines $xy$ and $x+y$.
+
+\subsection{Generic choices from fixed old elements}
+We justify imposing finitely many nonvanishing polynomial conditions on each successive $(P,Q)$, with coefficients allowed to depend on the previously selected points. These conditions must define nonempty open subsets of the split group in the limiting field described next.
+
+Take the subring of the product of the fields $\overline K$ generated over $\Z$ by the sequences of the two starting coordinates of $\phi(0)$ and the two step coordinates of $g$ (before any coordinate scaling of $g$). Starting coordinates include the fixed coordinate scalings. By diagonal extraction each of the countably many ring elements is either eventually zero or eventually nonzero. The eventually zero elements form a prime ideal. Work in the fraction field of the quotient, and, if needed, its algebraic closure. Thus every nonzero polynomial evaluation involving these data over the quotient fraction field persists along the extracted sequence after clearing denominators.
+
+In the torus cases the limiting two step coordinates $\lambda,\mu$ are multiplicatively independent. In the Bose--Chowla case $\lambda^j\mu^k=1$ in the finite model means $q^2-1\mid j+kq$. In the Singer case it means $q^2+q+1\mid (q+1)j+qk$, by writing the conjugate ratios as powers of a representative of $g$ and factoring out $1-q$. Neither can hold eventually for a fixed $(j,k)\ne(0,0)$. The Ruzsa limit has characteristic zero, an infinite-order multiplicative step and a nonzero additive step.
+
+Every nonzero polynomial evaluated along the limiting orbit of $\phi(n)$ gives a linear recurrence sequence. In the torus cases it is a sum of exponentials with distinct bases whose ratios have infinite order. In the Ruzsa case it is a sum of such exponentials with polynomial coefficients in $n$, at least one nonzero. Its restriction to any infinite arithmetic progression remains nonzero as a sequence, by the Vandermonde determinant or, in characteristic zero, independence of exponential polynomials (apply powers of the shift minus each unwanted base). By Skolem--Mahler--Lech in characteristic zero and Derksen's Corollary 1.11 in positive characteristic \cite{derksen}, the zero set has at most polylogarithmic growth. Consequently $A$ cannot be covered by finitely many such zero sets and finitely many points. This allows successive choices of arbitrarily many fixed $a\in A$ satisfying the open conditions below. Conditions involving branch points can be expressed by resultants over the quotient fraction field.
+
+\subsection{Three parameter curves}
+
+Require $ce\ne0$, $P\ne ce$ and $\phi(a)\notin D$. Equation \eqref{eq} gives
+\[
+y=Y_a(x)=\frac{P(c-x)}{P-ex},\qquad z=xY_a(x)/P.
+\]
+Thus for fixed $x$ the first two counts in Lemma \ref{mix} are on an open rational curve. Require that the finite preimages under $Y_a$ of $0,\infty$ (and $1$ for a torus) avoid $0,1$ and the corresponding preimages for all earlier $a$. They are $c,P/e$ and, for a torus, $P$. Each varies nontrivially with $(P,Q)$, and the map is invertible. These are proper exclusions.
+
+For shared $z$ we take the fiber product of two double covers, each with equation
+\[
+ X^2-(c+ez)X+Pz=0.
+\]
+Off characteristic two the branch points are the two distinct finite roots of $(c+ez)^2-4Pz$, since $P(P-ce)\ne0$. In characteristic two the degree-two map $x\mapsto z$ is separable, with a single branch point $z=c/e$ where the two roots coincide. Over infinity there are two simple poles of the map. Require all branch points to avoid $0,1$ and those for earlier choices. To see that each exclusion is proper, fix any finite $z_0$ and substitute it into the discriminant. The result is a nonzero polynomial in $P,Q$ even in characteristic two. Hence the quadratic function fields over $\overline K(z)$ are distinct and linearly disjoint. The fiber product is geometrically irreducible. Its smooth projective model has bounded genus, for instance by eliminating $z$ to get a curve of bidegree $(2,2)$ in the two $X$ parameters. Only boundedly many points are removed in passing to the open curves of valid triples, or in excluding branch points. This description over $\overline K$ suffices because the original group equations and their smooth open curves are defined over $K$.
+
+\subsection{Fourier coefficients}
+
+Here we recall the character-sum input in some detail. For the character taking $g$ to $\exp(2\pi i/M)$, the Lang isogeny of $G$ gives a rank-one character sheaf whose trace is this character, up to choosing the inverse convention. Indeed the covering $t\mapsto \mathrm{Frob}_q(t)t^{-1}$ has deck group $G(K)$, and Frobenius acts above a rational point by that point. The affine shift in $\phi$ only changes Fourier coefficients by a constant of absolute value one.
+
+On a split torus over $\overline K$ the Lang map is a monomial isogeny of degree $M$ prime to the characteristic. Hence the character sheaf is a product of Kummer sheaves in the two coordinates. This also follows by diagonalizing the integral exponent matrix by unimodular row and column operations. For each fixed frequency $k\ne0$ at least one of the two Kummer characters in the $k$th power is nontrivial for large $q$, since the covering is geometrically connected and the character has order $M/\gcd(M,k)$. In the Ruzsa model there is one Kummer character of order $(p-1)/\gcd(p-1,k)$ and one additive Artin--Schreier character. Scaling the coordinates by constants does not affect geometric Kummer monodromy.
+
+We use the standard Weil bound for a geometrically nontrivial rank-one finite-order character sheaf on a smooth geometrically connected open curve. With bounded genus, number of punctures and total Swan conductor, its trace sum is $O(\sqrt q)$. Indeed compactly supported cohomology in degrees zero and two vanishes, the Euler characteristic formula bounds the dimension in degree one, and Deligne's weight bound and the trace formula give the estimate \cite{deligne}. Our Kummer factors are tame. The additive factors in the Ruzsa case have bounded Swan conductor by the bounded pole orders of their rational functions. All coordinate maps here have bounded degrees. For the trivial sheaf the count is $q+O(\sqrt q)$ by the curve point bound.
+
+For clarity, geometric nontriviality of each nonzero fixed Fourier mode follows by the following local tests. A simple zero of a coordinate with nontrivial Kummer character gives nontrivial tame monodromy if all other coordinates are units there. Artin--Schreier factors cannot cancel this prime-to-characteristic monodromy.
+\begin{itemize}
+\item On $D$ itself test $x=0$ or $1$ according to which coordinate carries a nontrivial Kummer character. This proves uniformity of $S$.
+\item With shared $x$, a nonzero frequency of $Y_a(x)$ is detected at its private preimage of $0$ or $1$. All coordinates for the other partner and the shared variable are units there. If only the shared frequency is nonzero, use the test on $D$. This covers both one and two triples.
+\item With shared $z$, suppose the frequency of $x_a$ is nonzero. Above $z=0$ the roots for $a$ are $0,c$, both unramified, and the vanishing root has a simple zero by $xy=Pz$. Above $z=1$ in a torus the roots are $1,P$, and $1-x$ has a simple zero on the appropriate branch by $(1-x)(1-y)=Q(1-z)$. Use the point $0$ or $1$ corresponding to a nontrivial character. Compare the two points obtained by interchanging the roots for $a$ while fixing the root for $b$. All four branch combinations occur locally since both covers are unramified there. The shared and $b$ factors have identical local monodromy at the two points, while the $a$ factors differ by a nontrivial character. Thus the tensor product cannot be geometrically trivial. The argument for $b$ is identical. If only the frequency of $z$ is nonzero, the simple zeros of its coordinates persist under the unramified pullback.
+\end{itemize}
+Consequently all nonconstant fixed Fourier coefficients tend to zero after division by $s$, and the constant coefficients tend to one. Fourier approximation proves Lemma \ref{mix}.
+
+\subsection{Moduli larger than the cutoff}
+We now dispose of the case $L=0$ using $M=o(N^2)$. Along $N/M\to0$ the matched count is then $o(\sqrt N)$ even without the infinite set condition. For every nonzero frequency modulo $M$ the Fourier sum on $S$ has absolute value $O(\sqrt q)$ uniformly. Indeed, its squared modulus equals $s$ plus the sum of the character over all realized nonzero differences. At most $M-1-s(s-1)=O(q)$ nonzero differences are missing and the full nonzero character sum is $-1$. Put $H=\lfloor M/(4N)\rfloor$. The function
+\[
+ H^{-2}\left|\sum_{j=0}^{H-1}\exp(2\pi i j x/M)\right|^2
+\]
+is at least $1/2$ for $1\le x\le N$ by projection onto the bisector of the first quadrant. Its Fourier coefficients are nonnegative with sum one and constant coefficient $1/H$. Summing over $S$ gives $|B|\ll s/H+\sqrt q\ll N/\sqrt M+M^{1/4}=o(\sqrt N)$.
+
+\section{Integrating the density inequality}
+
+Use the representative of $f$ given by its Lebesgue values. Inequality \eqref{ineq} holds whenever $u,v,u+v$ are all Lebesgue points. Indeed average over small independent uniform perturbations of $u,v$. The sum perturbation has triangular density bounded by the reciprocal of the width of either perturbation. Thus all three averages tend to the specified values. In particular we may use singular couplings provided each individual variable has an absolutely continuous law.
+
+Three centered uniform laws on intervals of the same width can be coupled with $X+Y=Z$. For width one, take $X$ uniform on $[-1/2,1/2]$, and $Y$ its translate by $1/2$ modulo this interval. Each half of the interval maps linearly under $X\mapsto X+Y$ onto the full interval. By translating, we can also couple three intervals of equal width whenever the first two centers sum to the third.
+
+For the centered coupling of width $2L$, the three absolute values are individually uniform on $[0,L]$ and one is the sum of the other two. Hence \eqref{ineq} gives $\int f\le 2L/3$. Combined with $\int f\le1$ and $s/\sqrt N\to1/\sqrt L$, this proves the bound
+\[
+\min\left\{\frac{2\sqrt L}{3},\frac1{\sqrt L}\right\}\le\sqrt{2/3}.
+\]
+
+\subsection{One interval}
+
+The support of $f$ is now contained in some interval $[td,(1+t)d]\subseteq[0,L]$ of width $d\le1$, by taking a limit of the scaled intervals intersected with the cutoff range. We may suppose $d>0$, $t\ge0$. Put $g(x)=f(dx)$. We need only prove $\int g\le\sqrt{(1+t)/2}$, since $d/\sqrt L\le1/\sqrt{1+t}$. For $t\ge1$ use $\int g\le1$. For $0\le t\le 1/8$ use the absolute-value coupling to get $2(1+t)/3\le\sqrt{(1+t)/2}$.
+
+For $1/8<t<1$ set
+\[
+m=\min\{2(1+t)/7,\,2(1-t)/5\},\qquad r=\max\{t,m/2\}.
+\]
+Use three intervals of width $m$ starting at $r$, $r+m$ and $2r+3m/2$. They have disjoint interiors, lie in $[t,1+t]$ since $2r+5m/2\le1+t$, and their centers admit the coupling. Their total integral of $g$ is at most $2m$. Thus $\int g\le1-m$. For the first expression for $m$ the desired inequality already holds at $t=1/8$ and improves thereafter. For the second it follows by squaring, since $(3+2t)^2/25\le (1+t)/2$ on $[0,1]$.
+
+Sharpness follows by the classical separated-block construction. Given a finite Sidon prefix with maximum $H$, take representatives of $S$ in $[0,M)$ and remove at most $H$ points to eliminate all positive differences at most $H$. Translate by $M+2H+1$. Internal differences of the new points are larger than all old internal differences and smaller than all mixed differences. Two different mixed differences cannot coincide since that would give a common internal difference. Iterate with $M/H^2\to\infty$, starting with a singleton. The translated sets are subsets of affine cyclic blocks, and at the right endpoints the new points alone give normalized size tending to $1/\sqrt2$.
+
+\subsection{Several periods}
+
+Here is the finite check for $C_*=147/200$. Without the check, all earlier results stand. It suffices to treat
+\[
+ (3C_*/2)^2<L<C_*^{-2}.
+\]
+For integers $0<m\le n$ and $L\le (n+1/2)/m$, let $v_i$ be the average of $f$ on the interval of width $1/m$ centered at $i/m$, for $0\le i\le n$. Use zero outside the support. Thus $\sum v_i=m\int f$. The equal-width coupling and the period constraint give the following inequalities, in the order used in the certificate.
+\begin{align*}
+v_i+v_j+v_{i+j}&\le2 &&(0\le i\le j,\ i+j\le n),\\
+v_i+v_{i+m}&\le1 &&(0\le i\le n-m),\\
+v_i&\le1 &&(0\le i\le n).
+\end{align*}
+Within each line the indices are in lexicographic order, and repeated variables are counted with multiplicity.
+
+The accompanying file \texttt{lifts.txt} contains 68 lists $[m,n,W]$. Each pair $[k,w]$ in $W$ assigns nonnegative integer weight $w$ to inequality $k$, numbering from zero. Write $R$ for the weighted sum of right sides and $a_i$ for the resulting coefficient of $v_i$. With $S_0=10^8$ put
+\[
+ T=R+\sum_i(S_0-a_i)_+ .
+\]
+Since $0\le v_i\le1$, this certifies $\int f\le T/(mS_0)$. The corresponding interval of valid $L$ for the claimed normalized bound is
+\[
+\left[\left(\frac{T}{C_*mS_0}\right)^2,\ \frac{n+1/2}{m}\right].
+\]
+The script \texttt{verify.py} uses only the Python standard library. Starting from $C_*^{-2}$, it checks that each interval contains the current endpoint and replaces it by the left endpoint. The last endpoint is at most $(3C_*/2)^2$. Running \texttt{python verify.py} in the directory of the certificate checks every inequality weight and all coverage comparisons in exact arithmetic. The optional script \texttt{generate.py} uses numerical linear programming to discover weights. Its output needs no numerical tolerance in verification. This finishes Theorem \ref{main}.
+
+\subsection{A limitation of the method}
+The limiting inequalities alone cannot reach $1/\sqrt2$ for arbitrary lifts. For example put $L=17/10$ and
+\[
+ f(x)=\min\{a+(1-a)x,\ 2-2a-(1-a)x\},\quad 0\le x\le L,
+ \qquad a=1/12,
+\]
+using zero elsewhere. This takes values in $[0,1]$. The first affine bound for $u,v$ and the second for $u+v$ give \eqref{ineq} when all three arguments lie in the support. The same two bounds give $f(x)+f(x+1)\le1$ there. Direct integration, splitting at $21/22$, gives $\int f/\sqrt L>0.733$. This is a feasible density for the relaxation only. No Sidon realization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. F. Bloom, \href{https://www.erdosproblems.com/329}{Erd\H os Problem 329}, problem statement and references.
+\bibitem{davis} Cinna Davis, research with GPT-6.2 Astra, \href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}{Erd\H os--Kr\"uckeberg conjecture}, online research log, \href{https://itsdavis.com}{itsdavis.com}.
+\bibitem{derksen} H. Derksen, \href{https://arxiv.org/abs/math/0510583}{A Skolem--Mahler--Lech theorem in positive characteristic and finite automata}, J. Reine Angew. Math. \textbf{608} (2007), 165--187.
+\bibitem{deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES \textbf{52} (1980), 137--252.
+\end{thebibliography}
+\end{document}
+
