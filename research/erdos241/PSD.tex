@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{3em}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\Large A limitation of weighted sixth-moment bounds\\
+for $B_3$ sets in an interval}\\[4pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+\noindent
+We give an obstruction for a particular relaxation of
+\href{https://www.erdosproblems.com/241}{Erd\H{o}s problem 241}.
+This is not a construction of integer sets, and does not improve the
+known upper bound. No priority claim is made. The quantitative
+estimate uses an externally computed near-minimizer from
+\href{https://arxiv.org/abs/2602.07292}{A.~Rechnitzer (2026),
+\emph{The first 128 digits of an autoconvolution inequality}}.
+The interval-arithmetic energy calculation has not been rerun here.
+
+\section{The relaxation}
+A $B_3$ set has unique unordered representations by triples, allowing
+repetitions. Let $A_N\subset\{1,\ldots,N\}$ be such sets, with
+$s=|A_N|\sim cN^{1/3}$ for some $c>0$. After passage to a subsequence
+the empirical probability measure of $x_a=a/N-1/2$ converges weakly to
+a probability measure $\mu$ on $J=[-1/2,1/2]$. Write $\check\mu$
+for reflection in zero. The elementary representation bounds give
+\begin{equation}
+ c^3(\mu*\mu*\check\mu)\le 2\,dx,\qquad
+ c^3(\mu*\mu*\mu)\le 6\,dx .                         \label{caps}
+\end{equation}
+Indeed, aside from $O(s^2)$ triples in which the negative summand
+cancels a positive one, a signed sum has at most two ordered
+representations. Move negative terms to the opposite side to see
+this by the $B_3$ property. A positive sum has at most six. Count
+lattice points in intervals or test against continuous functions
+to obtain \eqref{caps}.
+
+We specify the set of Fourier moment inequalities considered here.
+With $\xi$ uniform modulo one and $\theta$ an independent uniform
+phase on the unit circle put
+\[
+ Z_g=\frac{\theta}{\sqrt s}\sum_{a\in A_N}g(x_a)e^{2\pi i a\xi},
+ \qquad g\in C(J;\mathbb C).
+\]
+For any fixed polynomial $P$ of total degree at most three in
+finitely many $Z_g,\overline Z_g$, the inequality takes the
+expectation of $|P|^2$ over the whole circle and subtracts the
+contribution of $|\xi|\le R/N$. Take the limit in $N$, then let
+$R\to\infty$. These are positive-semidefinite constraints, also
+allowing all cross terms by polarization. The independent phase
+selects the balanced moment identities forced by uniqueness of sums.
+
+Put $m=\inf\|f*f\|_2^2$ over real unit-mass integrable functions
+supported in $J$. Rechnitzer gives $m=0.57463960715151959\ldots$.
+\begin{theorem}
+The Fourier inequalities just described, for arbitrary fixed
+continuous weights, are equivalent to \eqref{caps}. If $c_*$ denotes
+the supremum of $c$ feasible in this relaxation, then
+\[
+ \left(\frac{2}{m+10^{-35}}\right)^{1/3}
+ \le c_*\le \left(\frac{2}{m}\right)^{1/3}.
+\]
+\end{theorem}
+
+Thus the relaxation cannot improve the standard autoconvolution
+upper coefficient by as much as $10^{-34}$. The result excludes
+neither new information about integer sets nor positivity tests
+outside this precise family.
+
+\newpage\section{Equivalence of the tests}
+The limiting full moments through degree six are the Wick moments
+of a circular complex Gaussian family $G_g$ with
+$\E G_g\overline{G_h}=\int g\bar h\dd\mu$. Indeed the phase kills
+terms with unequal numbers of conjugated and unconjugated factors.
+At equal counts $k\le3$, integration in $\xi$ imposes equality
+of sums, hence equality of multisets (pad with the same summands
+for $k<3$). Summing over permutations gives the Gaussian pairings.
+Tuples with repetitions account for an error $O(1/s)$ for fixed
+weights. This is a statement about finitely many moments, with
+no assumption of Gaussian convergence in law.
+
+Only the homogeneous cubic part contributes to the removed integral
+in the limit. Indeed with $\xi=t/N$ the scaled variables
+$Z_g/\sqrt s$ converge, uniformly on bounded $t$-intervals, to
+$\theta e^{\pi i t}\int e^{2\pi i t x}g(x)\dd\mu(x)$.
+The normalization in the squared integral is $s^3/N\to c^3$.
+The phase separates the four cubic types according to their number
+of conjugates. Up to conjugation it suffices to consider three
+unconjugated factors or two unconjugated and one conjugated.
+
+Write the cubic form as a tensor $W(x,y,z)$, a finite linear
+combination of products of weights, using conjugate weights at
+conjugated slots. Symmetrize in the slots of the same sign.
+For $T=x+y+z$ or $x+y-z$, respectively, put
+$\nu_W=T_*(W\mu^{\otimes3})$, the pushforward to the line.
+The removed squared integral is
+$c^3\int|\widehat\nu_W(t)|^2\dd t$ by the limit above, using
+Fourier convention $e^{-2\pi i t x}$.
+
+For a given cubic part the smallest possible full Gaussian squared
+norm over all lower-degree terms is
+\[
+ k_T\int |W|^2\dd\mu^{\otimes3},
+ \qquad k_T=6\text{ for }x+y+z,\quad k_T=2\text{ for }x+y-z .
+\]
+For the all-positive type the pairings join the two cubics in
+all six possible ways. For a mixed term $G_fG_g\overline{G_h}$
+subtract
+$\langle f,h\rangle G_g+\langle g,h\rangle G_f$,
+where $\langle f,h\rangle=\int f\bar h\dd\mu$.
+The result is orthogonal to every linear term. In the inner
+product of two such corrected cubics the pairings with an
+internal contraction cancel, leaving two pairings. Orthogonality
+to constants and quadratics follows by phase. This proves the
+minimum formula by linearity, including for degenerate covariance.
+
+Consequently the test is
+\[
+ c^3\|\nu_W\|_2^2\le k_T\|W\|_{L^2(\mu^{\otimes3})}^2
+\]
+by Plancherel, interpreting a missing square-integrable density
+as infinite norm. Put $\nu=T_*\mu^{\otimes3}$. If \eqref{caps}
+holds, conditioning on $T$ and applying Cauchy--Schwarz proves
+the test. Conversely $W=1$ gives an $L^2$ density $d\nu/dx$.
+Take $W=\psi(T)$ with $\psi$ polynomial, which is an allowed
+tensor. Uniform approximation extends the test to all continuous
+$\psi$ on the compact range. It follows that
+$c^3(d\nu/dx)^2\le k_T(d\nu/dx)$ almost everywhere.
+This proves \eqref{caps}.
+
+\section{The upper bound}
+Smooth $\mu$ by an even nonnegative smooth probability density
+supported in $[-\epsilon,\epsilon]$ to obtain $f$.
+The first cap is preserved under this smoothing. Thus
+\[
+ \frac{m}{1+2\epsilon}\le\|f*f\|_2^2
+ =\int f(x)(f*f*\check f)(x)\dd x\le 2/c^3 ,
+\]
+by scaling the support back to length one. Let $\epsilon$ tend
+to zero.
+
+\newpage\section{An almost feasible extremizer}
+Take the normalized, even, 101-term trial function in Rechnitzer,
+equation (26), Theorem 1 and Appendix A. In the notation
+$t=x+1/2$ it has the form
+\[
+ f(x)=\frac{Q(4t(1-t))}{\pi\sqrt{t(1-t)}},\qquad
+ Q(z)=\sum_{j=0}^{100} a_j \frac{4^j}{\binom{2j}j}z^j ,
+ \qquad 0<t<1 .
+\]
+Rechnitzer's primal and dual estimates give
+$0\le\|f*f\|_2^2-m<10^{-125}$ for his trial function. We use the
+coefficients of that trial function, with the printed truncations
+only to check the rough bounds
+\[
+ .98<a_0<1,\qquad
+ \sum_{j=1}^{100}2j^2|a_j|<.041 .
+\]
+The latter sum of printed values is below $.03983$, and truncation
+at 128 digits is immaterial to this check. Since
+$4^j/\binom{2j}j\le2j$ for $j\ge1$ (by induction), we have
+$.93<Q<1.05$ and $|Q'|<.041$ on $[0,1]$. In particular $f$ is
+a probability density.
+
+Put $\nu=f*f*f$. Its maximum is attained in $J$. Indeed
+$L(t)=Q(4t(1-t))/\sqrt{1-t}$ increases on $(0,1)$, since its
+derivative times $(1-t)^{3/2}$ is at least $.93/2-4(.041)>0$.
+For $0<d<1$, substituting $t_i=d u_i$ in the convolution gives
+\[
+ \nu(-3/2+d)=\frac{\sqrt d}{\pi^3}
+ \int_{\substack{u_1,u_2>0\\ u_1+u_2<1}}
+ \prod_{i=1}^3\frac{L(d u_i)}{\sqrt{u_i}}\dd u_1\dd u_2,
+ \qquad u_3=1-u_1-u_2 .
+\]
+This increases with $d$. Reflection handles the other end.
+
+For the interior estimate we record
+\begin{equation}
+ |\nu(x+\delta)-\nu(x)|\le 10^5\sqrt{|\delta|}
+ \qquad (|\delta|\le1).                                 \label{continuity}
+\end{equation}
+Indeed with $v=\min(t,1-t)$ the bounds on $Q$ give
+$f\le v^{-1/2}$ and $|f'|\le 2v^{-3/2}$. For $|\xi|\ge1$ remove
+both edge intervals of length $1/(4|\xi|)$ and integrate by parts
+once on the rest. This gives $|\widehat f(\xi)|\le 8|\xi|^{-1/2}$.
+Use $|\widehat f|\le 1$ at smaller frequencies. Fourier inversion
+of $\widehat f^3$, splitting at $|\xi|=1/|\delta|$ and bounding
+the phase difference by $\min(2,2\pi|\xi\delta|)$, gives
+\eqref{continuity}.
+
+Fix $x\in J$ and take a uniform probability density $b$ on a
+subinterval of $J$ of length $\ell=10^{-82}$ containing $x$.
+Set $g=f-b$, $\epsilon=10^{-84}$ and $\mathcal E(f)=\|f*f\|_2^2$.
+The perturbation $f+\epsilon g$ has mass one and is
+nonnegative, since $f>.5$ on the interior and $\epsilon/\ell=.01$.
+Here nonnegativity is all that is required of the perturbation,
+which need not be symmetric. We have
+$\|\widehat f\|_4<1$ and
+$\|\widehat g\|_4\le1+\ell^{-1/4}\le2\ell^{-1/4}$ by Young's
+inequality and Plancherel. Expanding the fourth power on the
+Fourier side and applying H\"older gives
+\[
+ m\le\mathcal E(f+\epsilon g)
+ \le\mathcal E(f)+4\epsilon\left(\mathcal E(f)-\int b\nu\right)
+        +100\epsilon^2\ell^{-1/2}.
+\]
+Here the linear term uses the symmetry of $f$, and the higher
+order terms are bounded using $\epsilon\ell^{-1/4}<1$.
+Combining with \eqref{continuity} gives
+\[
+ \nu(x)\le m+10^{-125}+\frac{10^{-125}}{4\epsilon}
+           +25\epsilon\ell^{-1/2}+10^5\sqrt\ell
+ < m+10^{-35}.
+\]
+Thus this symmetric density meets both caps at
+$c=(2/(m+10^{-35}))^{1/3}$. This proves the theorem.
+\hfill$\square$
+\end{document}
+
