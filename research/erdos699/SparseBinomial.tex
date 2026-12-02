@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.12}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\bc}[1]{\binom n{#1}}
+\newcommand{\sm}[1]{[#1]_y}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={Sparse exceptional rows in the binomial divisor problem of Erdos and Szekeres}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sparse exceptional rows in the binomial divisor\\[2pt]
+problem of Erd\H{o}s and Szekeres}\\[9pt]
+\small AI-assisted research draft \quad December 2026
+\end{center}
+
+\begin{abstract}
+Up to $X$, at most $X^{1/5+o(1)}$ rows of Pascal's triangle contain a column $4\le j\le n/2$ for which $\bc j$ shares no prime above $\log X$ with $n(n-1)(n-2)$. The analogous bound with two consecutive factors is $X^{1/3+o(1)}$. The proofs combine local divisibility with counting reduced fractions or modular square roots. We also bound the exceptional central exponents at lower index three and separate noncentral exceptions from rational slopes. Finiteness remains open.
+\end{abstract}
+
+\section{The uniform row estimates}
+
+Erd\H{o}s and Szekeres \cite{ES} ask whether $1\le i<j\le n/2$ guarantees a common prime divisor $p\ge i$ of $\bc i$ and $\bc j$. Call a triple a \emph{strict exception} if it satisfies these index constraints and no common prime exceeds $i$. The formal strengthening \cite{FC} asks if the set of strict exceptions is finite. The forum \cite{EP} records partial results of Price and of van Doorn and Rocca on the original question, including arguments using local prime powers. Our estimates concern the number of rows admitting an exception, uniformly over a growing range of lower indices.
+
+\begin{thm}\label{main}
+Set $y=\log X$. For $h=2,3$ let $B_h(X)$ count integers $n\le X$ admitting some $h<j\le n/2$ such that no prime $p>y$ divides both $\bc j$ and $\prod_{r=0}^{h-1}(n-r)$. Then
+\[
+ B_2(X)\le X^{1/3+o(1)},\qquad B_3(X)\le X^{1/5+o(1)}.
+\]
+Outside the respective exceptional rows, for each such $j$ a single prime $p>y$ divides $\bc j$ and all $\bc i$ with $h\le i\le\min(y,n)$.
+\end{thm}
+
+Indeed, the first $h$ numerator factors are present for every such $i$, and $p\nmid i!$. The prime may vary with $j$. In particular, the row bound with exponent $1/5$ covers all strict exceptions with $3\le i\le\log X$ simultaneously.
+
+\paragraph{Local restriction.}
+If $p^e\mid n-r$, $0\le r<p$ and $p\nmid\bc j$, then
+\begin{equation}\label{local}
+ j\bmod p^e\in\{0,\ldots,r\}.
+\end{equation}
+By Lucas's theorem each base-$p$ digit of $j$ is at most the corresponding digit of $n$, whose residue modulo $p^e$ is $r$. For a row counted by $B_h$, this applies for every $r<h$ and $p>y$ once $y\ge3$. At a strict exception it applies for every $r<i$ and $p>i$.
+
+\newpage
+\section{Smooth factors and two consecutive terms}
+
+Write $\sm x$ for the largest divisor of a positive integer $x$ supported on primes at most $y$. All logarithms are natural. In the proof of Theorem~\ref{main}, group rows into dyadic ranges $N\le n<2N$ and keep $y=\log X$ fixed. We may assume $N\ge4$.
+
+There are at most $X^{o(1)}$ possible values of $\sm x$ for $x\le X$. Indeed their prime exponent vectors have length $s=\pi(y)\ll\log X/\log\log X$ and coordinate sum at most $L=\lfloor\log X/\log2\rfloor$. The number of such vectors is
+\[
+ \binom{L+s}{s}\le\left(\frac{e(L+s)}s\right)^s=X^{o(1)}.
+\]
+The same bound applies to any fixed number of smooth factors chosen jointly, and to the number of divisors of any one of them.
+
+Fix $T=\sm n$ and $U=\sm{n-1}$, and write $m=n/T$, $b=(n-1)/U$. The congruences $n\equiv0\bmod T$ and $n\equiv1\bmod U$ give at most $1+N/(TU)$ rows, since $(T,U)=1$. This suffices if $TU\ge N^{2/3}$.
+
+For the remaining rows counted by $B_2$, put $J=j(n-j)$. By \eqref{local}, $m\mid j$ and $b\mid J$. Indeed modulo each prime power exactly dividing $b$, either $j$ or $n-j$ vanishes. Write $j=ms$, where $0<s\le T/2$. Since $(b,m)=1$, we have $b\mid s(T-s)$. Thus
+\[
+ t=\frac{Us(T-s)}{Tm-1}\in\N,\qquad
+ 1\le t\le H:=\frac{UT^2}{N},\qquad Us^2\equiv t\pmod T .
+\]
+A pair $(s,t)$ determines $m$ and hence the row. We bound the number of possible pairs by counting roots of the congruence.
+
+\begin{lemma}
+For $(U,T)=1$, the number of $s\bmod T$ satisfying $Us^2\equiv t\bmod T$ is at most $4^{\omega(T)}(t,T)^{1/2}$, where $\omega$ counts distinct prime factors and $(t,T)$ denotes the gcd.
+\end{lemma}
+\begin{proof}
+Modulo $p^e\parallel T$, if $p^e\mid t$ there are $p^{\lfloor e/2\rfloor}$ roots. Otherwise $v_p(t)$ must be even, say $2a$. Removing $p^{2a}$ reduces to a unit square-root problem modulo $p^{e-2a}$, with $p^a$ lifts for each root. There are at most two unit roots for odd $p$ and at most four for $p=2$, by the structure of the unit groups. Multiply over primes.
+\end{proof}
+
+Summing over $t$ uses
+\[
+ \sum_{1\le t\le H}(t,T)^{1/2}
+ \le H\sum_{d\mid T}d^{-1/2}\le H X^{o(1)}.
+\]
+Also $4^{\omega(T)}\le4^{\pi(y)}=X^{o(1)}$. Since $H\le(TU)^2/N<N^{1/3}$, summing over smooth factors and dyadic ranges proves the first bound.
+
+\newpage
+\section{Three consecutive terms}
+
+Fix also $V=\sm{n-2}$ and put $W=TUV$. Since $(T,V)\mid 2$ and $U$ is coprime to both, the three congruences specify at most one class modulo a modulus at least $W/2$. For $W\ge N^{4/5}$ this gives $O(N^{1/5})$ rows per choice of smooth factors.
+
+Assume $W<N^{4/5}$. For each row counted by $B_3$ choose a witnessing $j$ and split $(n-2)/V=uv$ into coprime factors. Assign each exact prime power to $v$ if $j\equiv1$ modulo that power, and to $u$ otherwise. By \eqref{local} the other residues are $0,2$. The numbers $m,b,u,v$ are pairwise coprime since all their primes exceed two. We obtain two positive integers $A,B$ satisfying
+\begin{equation}\label{AB}
+ J=m^2buA,\qquad J-(n-1)=(j-1)(n-j-1)=bv^2B.
+\end{equation}
+Indeed $m$ divides both factors of $J$, and $v$ divides both factors of $J-(n-1)$. The outer residues give $u\mid J$. Finally $b$ divides $J$ and $n-1$.
+
+Group the witnesses by $D\le j<2D$ dyadically. Since $J\le jn$ and $Vuv=n-2$,
+\begin{equation}\label{size}
+ 1\le A^2B=\frac{J^2(J-n+1)}{m^4 b^3 (uv)^2}
+ \ll (D/N)^3\,\frac{T^4U^3V^2}{N^3}.
+\end{equation}
+As $T^4U^3V^2=W^3T/V\le W^3T$, this forces $T\gg N^{3/5}$. In particular, writing $M=N/T$, we have
+\[
+ M\ll N^{2/5},\qquad U\ll N^{1/5},\qquad M\sqrt{U/N}\ll1 .
+\]
+Also $T^4U^3V^2\le W^4$. Thus the number of possible $(A,B)$ is $O((D/N)^3N^{1/5})$, by summing the bound on $B$ over $A$ and using $\sum_{A\ge1} A^{-2}<\infty$.
+
+For each such pair, division in \eqref{AB} gives the exact relation
+\[
+ \left(\frac vm\right)^3=\frac{AT}{BV}
+       \left(1-\frac2n\right)\left(1-\frac{n-1}{J}\right).
+\]
+Both correction factors are bounded below by a positive constant since $j\ge4$ and $J\ge jn/2$. Thus $v/m$ differs from $(AT/(BV))^{1/3}$ by a relative $O(1/D)$. As $v^2\le J/b\ll DU$, in a nonempty class these fractions occupy an interval of length $O(\sqrt{U/D}/M)$. They are reduced, with $M\le m<2M$. Distinct fractions differ by at least $1/(4M^2)$, and each determines $m$ and hence $n$. The row count for the pair is therefore
+\[
+ O(1+M\sqrt{U/D})=O(1+\sqrt{N/D}).
+\]
+Multiplying by the pair count gives $O(N^{1/5})$ per dyadic $D$. Summing over $D,N$ and the $X^{o(1)}$ smooth triples proves Theorem~\ref{main}.
+
+\newpage
+\section{The center at lower index three}
+
+\begin{thm}
+Among strict exceptions with $i=3$, one has $2j=n$ if and only if $n=3^k+1$ for some $k\ge2$. The number of exceptional exponents $k\le K$ is at most
+\[
+ (e^{-\gamma}+o(1))\,K/\log\log K ,
+\]
+where $\gamma$ is Euler's constant.
+\end{thm}
+\begin{proof}
+At the center any $p>3$ dividing $n-1$ would give $2j\equiv1\bmod p$ and $j\equiv0$ or $1\bmod p$, impossible. Since $n-1$ is odd, $n=3^k+1$. Conversely on such a row the odd part of $n$ divides $j$ by \eqref{local}, since $3\nmid n$. For even $k$ this part is $n/2$, and for odd $k$ it is $n/4$, by reduction modulo eight. In the latter case take a prime $p$ dividing $(3^k-1)/2$, which is odd, greater than one and prime to three. If $j=n/4$, then $2j\equiv1\bmod p$ contradicts $j\bmod p\in\{0,1,2\}$.
+
+Write $m=(3^k+1)/2$. Since $\bc3=3^{k-1}(3^{2k}-1)/2$, Kummer's theorem gives the known test \cite{LTS}. For each $p>3$ dividing $3^{2k}-1$, every base-$p$ digit of $m$ must be at most $(p-1)/2$. This is equivalent to the absence of carries in $m+m$ and is sufficient as well.
+
+For each odd prime $\ell$ choose a prime $p\mid(3^\ell-1)/2$ and restrict to $k=\ell u$. For $\ell=2$ choose $p=5$ and split the even exponents into $k=4u$ and $k=4u+2$. In all cases $p\ge5$ and $p\mid3^{2k}-1$. Write the chosen progression as $k=tu+b$ and put $v=v_p(3^t-1)\ge1$. For distinct nonnegative $u,w$, lifting the exponent gives
+\[
+ v_p\big(m(u)-m(w)\big)=v+v_p(u-w),\qquad
+ m(u)=(3^{tu+b}+1)/2 .
+\]
+The low $v$ digits are fixed. The next $h$ digits run bijectively through all $p^h$ strings in every $p^h$ consecutive values of $u$. If there are $Y\ge1$ indices in the progression in $[2,K]$, put $h=\lfloor\log Y/\log p\rfloor$. Counting full blocks and at most one partial block gives at most
+\[
+ 2Y\left(\frac{p+1}{2p}\right)^h
+\]
+passing indices. The bound is independent of $v$.
+
+Put $z=\log K/\log\log K$. Uniformly for $\ell\le z$ we have $\log p\le\ell\log3$, $Y\asymp K/\ell$ and $h\gg\log\log K$. The base of the power is at most $3/5$, so summing costs $O(K\log z\,(\log K)^{-c})$ for some $c>0$. This is $o(K/\log\log K)$. All remaining exponents avoid primes up to $z$. Inclusion-exclusion and Mertens' product theorem bound their number by
+\[
+ K\prod_{\ell\le z,\ \ell\ {\rm prime}}(1-1/\ell)+O(2^{\pi(z)})
+ =(e^{-\gamma}+o(1))K/\log\log K .\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Separation from rational slopes}
+
+\begin{thm}
+Fix $i\ge3$. Along strict exceptions with $n\to\infty$ we have $j\ge n^{2/3-o(1)}$. Off the center, uniformly for integers $0\le a\le d$, $d\ge1$,
+\[
+ \max\{d,|dj-an|\}\ge n^{1/3-o(1)} .
+\]
+The reduced denominator of $j/n$ is then at least $n^{1/2-o(1)}$. For each fixed $i\ge4$ only finitely many central exceptions occur.
+\end{thm}
+
+\begin{proof}
+Set $y=i$ throughout. For a fixed finite nonempty set $F$ of nonnegative integers we have the ineffective estimate
+\begin{equation}\label{smooth}
+ \prod_{r\in F}\sm{n-r}\le n^{1+o(1)} .
+\end{equation}
+Indeed, at each prime $p\le i$ choose $r_p$ maximizing $v_p(n-r)$ over $F$. The other valuations are at most $v_p(r-r_p)$. For each of the finitely many choices of the $r_p$, apply the Schlickewei subspace theorem \cite[Theorem 2.3]{Bilu} to $(x,z)=(n,1)$ with forms $x,z$ at infinity and $x-r_pz,z$ at $p$. Their product of absolute values is $n\prod_{p\le i}p^{-v_p(n-r_p)}$. For every fixed $\delta>0$ this product is less than $n^{-\delta}$ only on finitely many proper linear subspaces, each containing at most one $(n,1)$. This proves \eqref{smooth}.
+
+The local restriction gives \eqref{AB} and \eqref{size} here as well. Hence
+$1\ll j^3 W^4/n^6$, where $W=\sm n\sm{n-1}\sm{n-2}\le n^{1+o(1)}$. This gives the asserted bound for $j$.
+
+Put $b=dj-an$, $H=\max(d,|b|)$ and, for $0\le r<i$, write
+\[
+ U_r=(n-r)/\sm{n-r},\qquad P_r=\prod_{t=0}^r (b+ra-td).
+\]
+The $U_r$ are pairwise coprime, and $U_r\mid P_r$ by \eqref{local}. Off the center at most one of $P_0,P_1,P_2$ vanishes. The slopes zero and one give no zero since $j,n-j>i$. Otherwise two zeros imply $(r'-r)a=(t'-t)d$, forcing $r=0,r'=2$, $a=d/2$ and $b=0$.
+
+If none vanishes, $U_0U_1U_2\ge n^{2-o(1)}$ divides a nonzero product of size $O(H^6)$. If one vanishes, the other two $U_r$ have product at least $n^{1-o(1)}$ dividing a nonzero integer of size $O(H^3)$. Indeed, when $P_0=0$, $P_2=4a(a-d)(2a-d)$ is a multiple of $P_1$. When $P_1=0$, $b=-a$ or $d-a$, so $P_2$ is a multiple of $b=P_0$. When $P_2=0$ use $P_0P_1$.
+
+For $j/n=a/d$ in lowest terms, $b=0$ and $d\mid\sm n$ since $U_0\mid j$. Now \eqref{smooth} gives $d\,n^{1-o(1)}\le U_1U_2\le |P_2|\ll d^3$. Finally at the center with $i\ge4$ take $a=1,d=2$. Then $P_1,P_3$ are fixed nonzero integers, whereas $U_1U_3\ge n^{1-o(1)}$.
+\end{proof}
+
+\newpage
+\section{What remains open}
+
+For fixed $i\ge3$ the separation estimate gives finiteness on each fixed affine line $dj=an+b$ off the center. The row estimates leave open the possibility of infinitely many strictly exceptional rows. In particular, a density-zero set of exponents for the central family could still be infinite. To see the nature of this difficulty, suppose $k\ge3$ is odd and both
+\[
+ R=(3^k-1)/2,\qquad Q=(3^k+1)/4
+\]
+are primes. The center $m=R+1=2Q$ has digits $11$ in base $R$ and $20$ in base $Q$. These are the only primes above three to test. Both tests pass, as observed in \cite{LTS}. We do not know if this simultaneous primality occurs infinitely often.
+
+At $i=2$, an odd $n$ would divide $j$ by \eqref{local}, so $n$ is even. Then $n-1$ is odd and divides $j(j-1)$ by the same restriction. Hence $j>\sqrt{n-1}$. On the rows $n=2^k$ the witnessing column can vary, precluding direct use of the preceding central digit argument.
+
+\paragraph{Status.}
+This AI-assisted draft was prepared in the course of the LeftToSolve investigation \cite{LTS}. The asymptotic arguments are written proofs and have not been formally verified or independently peer reviewed. No priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ES} P.~Erd\H{o}s and G.~Szekeres,
+\href{https://emis.muni.cz/classics/Erdos/cit/40110003.htm}{Some number theoretic problems on binomial coefficients},
+\emph{Australian Mathematical Society Gazette} \textbf{5} (1978), 97--99.
+\bibitem{FC} Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/699.lean\#L53}{Erd\H{o}s problem 699, strict strengthening}, Lean statement, revision \texttt{9097e2f}.
+\bibitem{EP} T.~F.~Bloom, \href{https://www.erdosproblems.com/699}{Erd\H{o}s problem 699}, with \href{https://www.erdosproblems.com/forum/thread/699}{discussion} and
+\href{https://www.erdosproblems.com/forum/thread/699/proof-claims}{proof claims} of L.~Price and of W.~van Doorn and S.~Rocca, July 2026.
+\bibitem{LTS} LeftToSolve, \href{https://lefttosolve.com/p/Erdos699.erdos_szekeres_strengthening}{Erd\H{o}s 699, strict strengthening}, collaborative research notes, including notes 531844, 955144 and 955524. Accessed 2 December 2026.
+\bibitem{Bilu} Y.~F.~Bilu,
+\href{https://arxiv.org/pdf/0907.2098\#page=4}{The many faces of the subspace theorem},
+S\'eminaire Bourbaki, expos\'e 967, \emph{Ast\'erisque} \textbf{317} (2008), 1--38.
+\end{thebibliography}
+\end{document}
