@@ -1,0 +1,288 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large denominators in short Egyptian fraction expansions of one}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\ee}{\mathrm e}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Large denominators in short Egyptian\\[2pt] fraction expansions of one\par}
+\vspace{5pt}
+Research draft on Erd\H{o}s Problem 295 \quad $\cdot$ \quad 2 December 2026
+\end{center}
+
+\section{The length and the largest denominator}
+
+How large must the denominators become if one uses as few distinct unit fractions
+as possible? Let $N\ge2$ be an integer, and let $S$ be a finite set of integers
+at least $N$ such that $\sum_{x\in S}1/x=1$. Write
+\[
+ k=|S|,\qquad Y=\max S,\qquad D=k-(\ee-1)(N-\tfrac12).
+\]
+The quantity $D$ is positive by an integral comparison. Let $k(N)$ denote
+the minimum possible $k$. Erd\H{o}s asks whether $k(N)-(\ee-1)N$ tends to
+infinity \cite{ES,Bloom}. We show that small excess length forces large
+denominators. This leaves the divergence question open.
+
+For a real cutoff $X$, define
+\[
+ V(X)=\den\left(\sum_{\substack{x\in S\\x>X}}\frac1x\right),
+\]
+where $\den$ is the positive denominator in lowest terms and $\den(0)=1$.
+All logarithms are natural. Limits below allow $S$ and $X$ to vary with $N$.
+
+\begin{theorem}\label{th:V}
+If $X\ge2N$ and $D\log X=o(N)$, then
+\[
+ \log V(X)=\min\{X,\ee N\}+o(N).
+\]
+In particular, along any sequence with $D=o(N/\log N)$,
+\[
+ \liminf_{N\to\infty}\frac{D\log Y}{N}\ge\ee .
+\]
+\end{theorem}
+
+\begin{corollary}\label{co:min}
+Every length-minimizing expansion has $Y\ge\exp(cN/\log N)$ for some
+absolute $c>0$ and all sufficiently large $N$. For such expansions and
+any fixed $b>1$, one has $\log V(N^b)\sim\ee N$.
+\end{corollary}
+
+\begin{theorem}\label{th:A}
+For every fixed $A>0$ there is $\delta_A>0$ such that, for all sufficiently
+large $N$, every expansion with
+$k\le(\ee-1)N+A N/\log N$ satisfies $Y>N^{1+\delta_A}$.
+\end{theorem}
+
+The obstruction comes from primes of size comparable to $N$. In Theorem~1, most must divide
+the reduced denominator of a short initial portion of the sum. The remaining
+terms must cancel them, even when one denominator carries many primes.
+
+\newpage
+\section{Two estimates used in both theorems}
+
+\subsection*{The cost of omitting or replacing a denominator}
+
+Put $u=N-\tfrac12$, $m=N+k-1$, $I=\{N,\ldots,m\}$ and
+$E=\sum_{j\in I}1/j-1$. Ordering the elements of $S$ gives $E\ge0$.
+Strict convexity of $1/t$ on each interval $[j-\tfrac12,j+\tfrac12]$ gives
+\[
+ 1+E<\int_u^{u+k}\frac{dt}{t}
+ =1+\log\left(1+\frac{D}{\ee u}\right).
+\]
+Consequently $D>0$ and $E<D/(\ee u)$. Since $|I|=|S|$,
+\begin{equation}\label{eq:cost}
+ E=\sum_{j\in I\setminus S}\left(\frac1j-\frac1m\right)
+  +\sum_{x\in S\setminus I}\left(\frac1m-\frac1x\right).
+\end{equation}
+Every summand is nonnegative. Whenever $D=o(N)$ we have $m/N\to\ee$.
+For fixed $1<c<\ee<L$, dividing the bound for $E$ by the least relevant
+cost in \eqref{eq:cost} gives
+\begin{align}
+ \#\{j\in\mathbb Z:N\le j\le cN,\ j\notin S\}
+     &\le \left(\frac{c}{\ee-c}+o(1)\right)D,\label{eq:omit}\\
+ \#\{x\in S:x\ge LN\}
+     &\le \left(\frac{L}{L-\ee}+o(1)\right)D.\label{eq:long}
+\end{align}
+In particular the two counts with $c=2$ and $L=3$ are at most $4D$ and
+$12D$, respectively, for large $N$.
+
+\subsection*{When a prime survives reduction}
+
+The following observation uses the same separation of multiples of a prime
+as Lemma~9 of Martin~\cite{Martin}.
+
+\begin{lemma}\label{lem:prime}
+Let $T$ be a finite set of positive integers, $p$ a prime, and
+$J=\{j:pj\in T\}$. Suppose $J$ is nonempty and no $j\in J$ is divisible by
+$p$. Put $Q=\prod_{j\in J}j$ and $U=\sum_{j\in J}Q/j$.
+Then $p\mid\den(\sum_{x\in T}1/x)$ if and only if $p\nmid U$.
+\end{lemma}
+
+\begin{proof}
+The terms with $p\nmid x$ sum to some $a/b$ with $p\nmid b$. The whole
+sum is $(apQ+bU)/(bpQ)$, with exactly one factor of $p$ in the displayed
+denominator. That factor cancels precisely when $p\mid U$.
+\end{proof}
+
+If $J\subseteq[1,C]$ with $C$ a fixed integer, then
+$0<U\le C\,C!$. Thus every sufficiently large $p$ occurring in $T$
+survives when its multipliers are bounded. For $T=S$ the sum is an
+integer, so the lemma instead forces $p\le U$.
+
+\newpage
+\section{The reduced denominator and the height bound}
+
+\begin{proof}[Proof of Theorem~\ref{th:V}]
+The sums over $x\le X$ and $x>X$ add to one, so their reduced denominators
+are equal. Write $\vartheta(t)=\sum_{p\le t}\log p$ and
+$\psi(t)=\log\lcm(1,\ldots,\lfloor t\rfloor)$. We use the prime number
+theorem in the forms $\vartheta(t)\sim t$ and $\psi(t)\sim t$.
+
+\medskip\noindent\emph{Cutoffs between $2N$ and $3N$.}
+Fix $0<\eta<\ee-2$. For every prime in the interval
+\[
+   \eta N<p\le \min\{X,(\ee-\eta)N\}
+\]
+consider the first multiple $z_p=\lceil N/p\rceil p$ at least $N$.
+For $p\le N$ it is at most $2N$, and for $p>N$ it is $p$ itself.
+Hence $z_p\le X$ and $z_p\le(\ee-\eta)N$. These multiples are distinct
+for large $N$, since two different primes in the interval have product
+greater than $3N$. By \eqref{eq:omit}, only $O_\eta(D)$ can be absent from $S$.
+
+For every remaining prime, apply Lemma~\ref{lem:prime} to $T=\{x\in S:x\le X\}$.
+All multipliers are at most $3/\eta$, so $p$ divides $V(X)$ for large $N$.
+The missing primes cost $O_\eta(D\log N)=o(N)$ in the sum of logarithms.
+Therefore
+\[
+ \log V(X)\ge\vartheta(\min\{X,(\ee-\eta)N\})-\vartheta(\eta N)-o(N)
+ \ge \min\{X,\ee N\}-2\eta N-o(N).
+\]
+For the reverse estimate, the initial denominators up to
+$\min\{X,(\ee+\eta)N\}$ contribute at most their least common multiple.
+By \eqref{eq:long}, at most $O_\eta(D)$ further terms occur up to $X$. Thus
+\[
+ \log V(X)\le\psi(\min\{X,(\ee+\eta)N\})+O_\eta(D\log(3N))
+ \le\min\{X,\ee N\}+\eta N+o(N).
+\]
+Let $\eta$ decrease to zero. The estimates are uniform over $2N\le X\le3N$.
+
+\medskip\noindent\emph{Larger cutoffs.}
+Adding $1/x$ to a rational number changes the logarithm of its reduced
+denominator by at most $\log x$. Indeed, each of the two denominators
+divides the other times $x$. By \eqref{eq:long}, moving from $3N$ to $X>3N$
+therefore changes $\log V$ by at most $12D\log X=o(N)$.
+
+\medskip\noindent\emph{Largest denominator.}
+Suppose $D=o(N/\log N)$ and fix $L>\ee$. Since $V(LN)$ divides the product
+of the denominators above $LN$, \eqref{eq:long} gives
+\[
+ (\ee+o(1))N\le
+ \left(\frac{L}{L-\ee}+o(1)\right)D\log Y .
+\]
+Take the lower limit in $N$ first, then let $L$ tend to infinity.
+\end{proof}
+
+\newpage
+\section{An excess of order \texorpdfstring{$N/\log N$}{N/log N}}
+
+For large $A$ the allowable omissions can include every prime between $N$
+and $2N$. We count multiples of smaller primes instead. One explicit
+choice in Theorem~\ref{th:A} is
+\[
+  \rho=\tfrac12\exp(-12(A+1)),\qquad
+  B=\lceil27/\rho\rceil,\qquad
+  \delta_A=\frac{1}{2B}.
+\]
+No optimization of these constants is intended.
+
+\begin{proof}[Proof of Theorem~\ref{th:A}]
+Write $C=A+1$. For large $N$ we have $D\le C N/\log N$. Suppose toward a
+contradiction that $Y\le N^{1+\delta_A}$. Since $\delta_A\le1/2$ and
+$\rho$ is fixed, for large $N$ we have $Y<(\rho N)^2$. Thus an element
+of $S$ cannot contain two prime factors exceeding $\rho N$, counted
+with multiplicity.
+
+Consider the multiples in $(N,2N]$ of primes $\rho N<p\le N/2$.
+They too are disjoint across the primes. Their total count is at least
+\[
+ \sum_{\rho N<p\le N/2}
+  \left(\left\lfloor\frac{2N}{p}\right\rfloor
+             -\left\lfloor\frac Np\right\rfloor\right)
+ \ge\frac N2\sum_{\rho N<p\le N/2}\frac1p
+ = (6C+o(1))\frac N{\log N}.
+\]
+The inequality uses $N/p\ge2$. For the equality, partial summation of
+$\pi(t)\sim t/\log t$ on the fixed scaled interval gives
+$\sum 1/p=(\log(1/(2\rho))+o(1))/\log N$.
+
+By \eqref{eq:omit}, at most $4D$ of these multiples are missing.
+At least $C N/\log N$ belong to $S$ for large $N$. Each prime contributes
+at most $2/\rho$ multiples, so at least $\rho C N/(2\log N)$ primes
+have a selected multiple in $(N,2N]$.
+
+There are at most $12D$ denominators at least $3N$, each divisible by
+at most one of the primes under consideration. By averaging, some
+prime with a selected multiple divides at most $24/\rho$ of these large
+denominators. It divides fewer than $3/\rho$ denominators below $3N$.
+For this $p$ the set $J=\{j:pj\in S\}$ thus has $1\le |J|\le B$.
+
+Apply Lemma~\ref{lem:prime} to $T=S$. Since $p^2>Y$ and the sum is one,
+we have $p\mid U$. Each $j\in J$ is at most $Y/(\rho N)$, so
+\[
+ \rho N<p\le U\le B\left(\frac{Y}{\rho N}\right)^B
+      \le B\rho^{-B}N^{1/2}.
+\]
+For fixed $A$ this is impossible for all sufficiently large $N$.
+\end{proof}
+
+\newpage
+\section{Length minimizers and earlier work}
+
+\begin{proof}[Proof of Corollary~\ref{co:min}]
+Use the initial interval construction of Erd\H{o}s and Straus \cite{ES}.
+Choose the largest $m$ with $\sum_{j=N}^m1/j\le1$. The inequalities
+$\log((m+1)/N)\le1<\log((m+1)/(N-1))$ follow by comparing the sums up to $m$
+and $m+1$ with integrals. Hence $m=\ee N+O(1)$. If the sum equals one, the
+interval itself suffices. Otherwise, write the deficit in lowest terms as
+$a/b$, where
+\[
+ 0<a/b<1/(m+1),\qquad b\le\lcm(1,\ldots,m)\le m! .
+\]
+
+Theorem~1 of Bloom and van Doorn \cite{BvD} represents $a/b$ as a sum of
+$O(\log\log b)$ distinct unit fractions. Positivity forces every new
+denominator to exceed $m+1$. Since $\log\log b\le (1+o(1))\log N$,
+this gives $k(N)\le(\ee-1)N+O(\log N)$.
+For every minimizer $D=O(\log N)$. Both assertions of the corollary
+now follow from Theorem~\ref{th:V}.
+\end{proof}
+
+The estimates in Section~5 of \cite{BvD} give
+$(61/\log 2+o(1))\log\log b$ terms before further improvements discussed
+there. Using this estimate gives the more specific consequence
+\[
+  \liminf_{N\to\infty}\frac{(\log N)\log Y}{N}
+   \ge \frac{\ee\log 2}{61}
+\]
+for any choice of minimizers. The corollary needs only the order of magnitude.
+
+Erd\H{o}s and Straus obtained an excess of $O(N/\log N)$.
+Croot \cite{Croot} allows all denominators to lie below
+$(\ee+O(\log\log N/\log N))N$, with a larger possible excess.
+Martin \cite{Martin} studied how large prime factors constrain
+representations with bounded denominators. The argument here uses that
+constraint on a partial sum and estimates its reduced denominator.
+
+\medskip\noindent\emph{Scope.}
+These are paper proofs in an AI-assisted draft. The asymptotic arguments
+have not been formalized in Lean. We make no claim of priority.
+A bounded $D$ remains compatible with the estimates if $Y$ grows fast enough.
+
+\begin{thebibliography}{5}
+\small
+\bibitem{ES} H.\,D. Ruderman (proposer), P. Erd\H{o}s and E.\,G. Straus (solvers).
+\href{https://doi.org/10.2307/2317539}{Representation of 1 by Egyptian fractions},
+Problem E2232. \emph{Amer. Math. Monthly} 78 (1971), 302--303.
+\bibitem{Bloom} T.\,F. Bloom.
+\href{https://www.erdosproblems.com/295}{Erd\H{o}s Problem 295}, erdosproblems.com.
+\bibitem{Martin} G. Martin. \href{https://arxiv.org/abs/math/9811112}{Denser Egyptian fractions},
+arXiv:math/9811112, Section~3, Lemma~9.
+\bibitem{BvD} T.\,F. Bloom and W. van Doorn.
+\href{https://arxiv.org/abs/2611.33241}{Optimal bounds for the length and number of unit fraction representations},
+arXiv:2611.33241v1 (24 November 2026). Exposition and simplification of proofs released by OpenAI.
+\bibitem{Croot} E.\,S. Croot III.
+\href{https://arxiv.org/abs/math/9904181}{On unit fractions with denominators in short intervals},
+arXiv:math/9904181.
+\end{thebibliography}
+\end{document}
