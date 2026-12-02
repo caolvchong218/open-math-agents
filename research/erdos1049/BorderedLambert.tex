@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\begin{center}
+{\Large A bordered determinant for the irrationality\\
+of rational-base Lambert series}\\[5pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+This draft concerns a restricted range in
+\href{https://www.erdosproblems.com/1049}{Chowla's problem}.
+\href{https://github.com/clambro/lambert-nonquadraticity}{C.~Lambrinoudis}
+already developed a determinant of rectangular tails, including
+bordered presentations and a refined threshold of $0.573290$.
+We use his basic matrix and put geometric vectors with negative
+indices on both borders. We estimate its order at zero by counting
+disjoint paths. The resulting bound improves the stated numerical
+threshold slightly. This draft has not been peer reviewed or formally
+verified, and makes no priority claim.
+
+\begin{theorem}
+Let $a>b\ge1$ be coprime integers. Then
+\[
+ F(a/b)=\sum_{i\ge1}\frac{1}{(a/b)^i-1}
+ \quad\hbox{is irrational if}\quad
+ \frac{\log b}{\log a}<\frac{147173}{190446}
+                      -\frac{62391}{31741\pi^2}.
+\]
+The threshold exceeds $0.57362$. In particular the theorem applies
+at $140/17$, $219/22$, and their positive integer powers.
+\end{theorem}
+
+\section{The bordered matrix}
+For a variable $p$ and scalar $Y$ put, for nonnegative $s,t$,
+\[
+ M_{st}(p,Y)=p^{st}\left(Y+\sum_{l=1}^s\frac{1}{1-p^l}\right)
+              +\sum_{j=0}^{t-1}\frac{p^{sj}}{1-p^{t-j}} .
+\]
+For real $p>1$ and $q=1/p$ we have
+\begin{equation}
+ M_{st}(p,F(p))=p^{st}\sum_{i>s,\ j>t}q^{ij}
+               =\sum_{i,j\ge1}q^{ij+s j+t i}.           \label{eq:real}
+\end{equation}
+Indeed $F(p)=\sum_{i,j\ge1}q^{ij}$. First remove the rows $i\le s$
+and then the parts $i>s$ of the columns $j\le t$.
+
+Let $w=7/100$. Take $h$ tending to infinity through multiples of 100,
+and put $m=wh,\ r=h+m,\ N=h+2m$. The rows and columns of our matrix
+are indexed by $-m,-m+1,\ldots,r-1$. Define
+\[
+ Z_{st}=\begin{cases}
+ M_{st}(p,Y)&s,t\ge0,\\
+ p^{st}&\text{exactly one of }s,t\text{ is negative},\\
+ 0&s,t<0.
+ \end{cases}
+ \qquad \Delta_h(p,Y)=\det Z .
+\]
+The zero corner ensures that each nonzero determinant product
+contains exactly $h$ entries from the $M$ block.
+
+\section{Nonvanishing and real size}
+For each fixed $p>1$,
+\begin{equation}
+ 0<|\Delta_h(p,F(p))|\le p^{-Eh^3+O_p(h^2)},\qquad
+ E=\tfrac12+2w+2w^2+w^3/3 .                            \label{eq:E}
+\end{equation}
+To see this, put $v_i=(q^{s i})_{0\le s<r}$ for $i\ge1$.
+The positive-index block (including index zero) is
+$\sum_{i,j\ge1} q^{ij} v_j v_i^{\mathsf T}$.
+The borders consist of the first $m$ vectors and their transposes.
+Truncate the sum at a common finite bound. By expansion in the
+borders and Cauchy--Binet, up to a global sign the determinant
+is the sum over increasing positive integer lists
+$i_1<\cdots<i_h,\ j_1<\cdots<j_h$ of
+\[
+ \det(v_1,\ldots,v_m,v_{i_1},\ldots,v_{i_h})
+ \det(v_1,\ldots,v_m,v_{j_1},\ldots,v_{j_h})
+ \det(q^{i_l j_k})_{l,k=1}^h.
+\]
+For example, expanding in the border rows and columns leaves
+$h$-row and $h$-column minors of the double sum. Cauchy--Binet
+expands these minors in the two node lists. Regrouping by the lists
+reverses the Laplace expansions of the two displayed outer factors.
+
+Any surviving term has all indices in its two lists greater than $m$.
+The two ordinary Vandermonde factors have the same sign. The last
+determinant has sign $(-1)^{\binom h2}$ by the generalized
+Vandermonde formula. Alternatively, it never vanishes by Descartes'
+rule of signs, and its sign follows as $q\downarrow0$ from the
+unique minimizing permutation in the exponent, the reversal.
+Thus all surviving terms have the same sign and the limit is nonzero.
+
+Bounding node differences by the larger node and using rearrangement
+on the last determinant bounds a term in absolute value by
+\[
+ h!\,q^{2\sum_{l=1}^m(r-l)l+
+           \sum_{l=1}^h(h-l)(i_l+j_l)+
+           \sum_{l=1}^h i_l j_{h+1-l}}.
+\]
+Increasing indices from their minima costs at least the sum of the
+increases in the exponent. Summing independently costs at most
+$(1-q)^{-2h}$. At the minimum the exponent is
+\[
+ 2\sum_{l=1}^r(r-l)l+\sum_{l=1}^h (m+l)(m+h+1-l)
+ =Eh^3+O(h^2),
+\]
+proving \eqref{eq:E}.
+
+\section{Degree at infinity}
+For fixed rational $Y$ each nonzero entry has degree at infinity
+at most $st$. In a permitted permutation the negative rows must
+be matched with nonnegative columns and vice versa. To maximize
+the sum of products, match the negative rows to the smallest $m$
+nonnegative columns. Indeed, swapping in any smaller nonnegative
+column from a nonnegative row increases the sum. Likewise use the
+smallest $m$ nonnegative rows for the negative columns. Rearrangement
+within each group now gives
+\begin{align}
+ \deg_\infty\Delta_h(p,Y)
+ &\le -2\sum_{j=1}^m j(m-j)+\sum_{s=m}^{r-1}s^2
+   =Kh^3+O(h^2), \label{eq:K}\\
+ K&=\tfrac13+w+w^2-w^3/3 .\notag
+\end{align}
+
+\section{Order at zero}
+We prove
+\begin{equation}
+ \ord_{p=0}\Delta_h(p,Y)\ge Ah^3-O(h^2),\qquad
+ A=\tfrac19-w^2-2w^3/3.                                 \label{eq:A}
+\end{equation}
+In the Laplace expansion in the two borders their combined order
+is at least $-2\sum_{j=1}^m j(h+j-1)$ by rearrangement, since the
+largest $m$ available nonnegative indices are $h,\ldots,r-1$.
+It suffices to bound every remaining $h$-row, $h$-column minor
+of $M$ from below in order by $h^3/9-O(h^2)$.
+
+On the index set $\{0,\ldots,r-1\}$ write
+\[
+ M=B V+V T,\quad V_{st}=p^{st},\quad
+ B=\operatorname{diag}_{s}\left(Y+\sum_{l=1}^s(1-p^l)^{-1}\right),
+ \quad
+ T_{jt}=\begin{cases}(1-p^{t-j})^{-1}&j<t,\\0&j\ge t.\end{cases}
+\]
+Take row and column sets $S,I$ of size $h$. Expand by multilinearity,
+taking columns indexed by $P\subset I$ from $BV$ and the rest,
+indexed by $Q=I\setminus P$, from $VT$. Expanding the latter
+columns by minors gives terms, up to sign, of the form
+\[
+ \det\big((BV)_{S,P},V_{S,J}\big)\det T_{J,Q},
+ \qquad |J|=|Q|.
+\]
+For $1\le k<r$ let
+\[
+ d_k=\#\{j\in J:j<k\}-\#\{i\in Q:i<k\},\qquad
+ u_k=\#\{i\in I:i\ge k\}.
+\]
+In a nonzero term $0\le d_k\le k$, since each column of the
+triangular minor must be matched to a smaller row index. Also
+$u_k-d_k\ge0$ counts the indices at least $k$ in the multiset
+$P\sqcup J$. Every determinant product of the first factor
+has order at least $\sum_k\binom{u_k-d_k}{2}$. Indeed write each
+column index as the sum over $k$ of the indicator that it is at
+least $k$. The corresponding row indices are distinct nonnegative
+integers, and $B$ is regular at zero.
+
+The second factor has order at least $\sum_k\binom{d_k}{2}$.
+For $j<t$ write $T_{jt}=\sum_{a\ge0}p^{a(t-j)}$ and initially
+truncate the modes $a$ at a common finite bound. Interpret a
+summand as a path from source $j$ to sink $t$ traversing the cuts
+$k=j+1,\ldots,t$ in mode $a$. Each cut has a vertex $(k,a)$
+of weight $p^a$ for each mode. Edges join consecutive cuts in the
+same mode, sources lead to all modes on the next cut, and vertices
+lead to the sink indexed by their cut. Sources and sinks are
+separate vertices. A path cannot change its mode. In the determinant
+intersecting systems cancel by exchanging tails at the first shared
+vertex, with a fixed tie-breaking order (the
+Lindstr\"om--Gessel--Viennot argument). In a disjoint system
+exactly $d_k$ paths use cut $k$. Their distinct nonnegative modes
+sum to at least $\binom{d_k}{2}$. Passing coefficientwise to the
+infinite series proves the bound.
+
+For $k<h$, use $u_k\ge h-k$. The minimum of
+$\binom{u-d}{2}+\binom d2$ for integers $0\le d\le\min(k,u)$
+is nondecreasing in $u$ (reduce either positive part by one).
+Thus we may replace $u$ by $h-k$ when taking the minimum.
+Relaxing integrality gives the minimizing value
+$d=\min(k,(h-k)/2)$. The leading constant after summation is
+\[
+ \frac12\int_0^{1/3}\big((1-2t)^2+t^2\big)\,dt
+ +\frac14\int_{1/3}^1(1-t)^2\,dt=\frac19 .
+\]
+The discretization error and linear terms cost $O(h^2)$.
+This gives the required minor estimate and \eqref{eq:A}.
+
+\section{Orders at roots of unity}
+For $1\le e<r$ define a signed exponent
+\[
+ f_e=\min\left\{2(r-e),\
+ h-\sum_{k\ge1}(N-2ke)_+\right\},\qquad u_+=\max(u,0).
+\]
+At each primitive $e$-th root $\xi$ we claim
+\begin{equation}
+ \ord_\xi\Delta_h(p,Y)\ge -f_e.                         \label{eq:root}
+\end{equation}
+The first bound follows by multiplying the rows and columns
+with index at least $e$ by $\lambda=p-\xi$. Each entry has at
+most a simple pole and all remaining entries are regular there.
+
+For the second bound, let $Z'$ be obtained by replacing $M$
+with $\lambda M$, leaving the borders unchanged.
+Then $\det Z'=\lambda^h\Delta_h$. Enlarge $V$ to
+$V'=(p^{st})_{-m\le s,t<r}$, and define the following block
+diagonal matrices, the blocks corresponding to negative and
+nonnegative indices respectively,
+\[
+ B'=I_m\oplus\lambda B,\quad
+ P'=0_m\oplus I_r,\quad
+ T'=I_m\oplus\lambda T .
+\]
+We have the exact factorization
+\[
+ Z'=B'V'P'+P'V'T'
+    =\begin{pmatrix}B'V'&P'V'\end{pmatrix}
+       \begin{pmatrix}P'\\ T'\end{pmatrix}.
+\]
+All factors are regular at $\xi$. By regular invertible column
+operations, $V'$ can be transformed so its column of position
+$j=0,\ldots,N-1$ is divisible entrywise by
+$\lambda^{\lfloor j/e\rfloor}$. Indeed, on the nodes $u=p^s$
+replace $u^{j-m}$ by
+\[
+ u^{-m}\prod_{i=0}^{j-1}(u-p^{i-m}).
+\]
+This triangular operation has diagonal one. Among the consecutive
+indices $i-m$ at least $\lfloor j/e\rfloor$ are congruent to $s$
+modulo $e$. Each such factor vanishes at $\xi$, and $u^{-m}$
+is a local unit. The argument includes entries that vanish identically.
+
+Apply the operations to both horizontal blocks, absorbing their
+inverses in the vertical factor. Cauchy--Binet shows that the
+order of $\det Z'$ is at least the sum of the $N$ smallest of
+the numbers $\lfloor j/e\rfloor$, $0\le j<N$, each taken twice.
+That sum is $\sum_{k\ge1}(N-2ke)_+$, proving \eqref{eq:root}.
+In particular the local gain here involves $N=h+2m$ whereas
+the cost of regularizing the core block is only $h$.
+
+Put
+\[
+ D_h(p)=\prod_{1\le e<r}\Phi_e(p)^{f_e}
+\]
+with $\Phi_e$ the monic cyclotomic polynomial. If $d$ is a positive
+denominator for $Y$, then for large $h$,
+\begin{equation}
+ d^h D_h(p)\Delta_h(p,Y)\in\mathbb Z[p].                \label{eq:integral}
+\end{equation}
+Indeed $d^h\prod_{e<r}\Phi_e^h$ first clears all denominators
+apart from powers of $p$. The roots estimate allows division
+by $\prod_{e<r}\Phi_e^{h-f_e}$, which is monic and has constant
+coefficient $\pm1$, retaining integral Laurent coefficients.
+The order at zero is positive by \eqref{eq:A}.
+
+\section{Net degree and specialization}
+We have
+\[
+ \deg_\infty D_h=(D+o(1))h^3,\qquad
+ D=\frac{7/4+9w/2+3w^2}{\pi^2}-\frac{(1+2w)^3}{24}.
+\]
+Indeed $f_e=h g(e/h)$ where
+\[
+ g(t)=\min(1,2(1+w-t))-\sum_{k\ge1}(1+2w-2kt)_+ .
+\]
+The minimum switches exactly where the sum ceases to be positive.
+The summatory estimate $\sum_{e\le y}\varphi(e)
+=3y^2/\pi^2+O(y\log(2y))$ gives
+\[
+ \frac1{h^3}\sum_{e<r} f_e\varphi(e)
+ \longrightarrow \frac6{\pi^2}\int_0^{1+w}t g(t)\,dt.
+\]
+This follows first away from zero by subdivision. The region
+$e\le\epsilon h$ contributes $O(\epsilon)$ in absolute value
+since $|f_e|\ll h^2/e$ and $\varphi(e)\le e$. The integral equals
+\[
+ \frac{(1+w)^3-(1/2+w)^3}{3}
+ -\sum_{k\ge1}\frac{(1+2w)^3}{24 k^2}.
+\]
+Termwise integration of the nonnegative summands is valid.
+This gives the stated constant. For fixed $p>1$ also
+$D_h(p)=p^{(D+o(1))h^3}$, since the log error per cyclotomic
+factor is at most $\sum_{j\mid e}|\log(1-p^{-j})|=O_p(1)$
+by the divisor formula for $\Phi_e$. The total error
+is $O_p(h^2\log(2h))$.
+
+Suppose $Y=F(a/b)$ is rational. By \eqref{eq:E} the integer
+polynomial in \eqref{eq:integral} is nonzero. Divide by
+$p^{a_h}$, where $a_h$ is its order at zero. The resulting
+integer polynomial has degree $k_h$ with
+\[
+ a_h\ge(A-o(1))h^3,\qquad
+ k_h\le(K+D+o(1))h^3-a_h
+\]
+by \eqref{eq:K}, \eqref{eq:A} and the fact that the cyclotomic
+factors are units at zero. Hence
+\[
+ b^{k_h}d^h(a/b)^{-a_h}D_h(a/b)\Delta_h(a/b,Y)
+\]
+is a nonzero integer. Its log absolute value is at most
+\[
+ h^3\big((K+E)\log b-(A+E-D)\log a+o(1)\big).
+\]
+This is impossible when $\log b/\log a<(A+E-D)/(K+E)$.
+Substitution of $w=7/100$ gives the displayed threshold in the
+theorem, which exceeds $0.57362$ by $\pi>3.14159$.
+For the examples $17^{100000}<140^{57362}$ and
+$22^{100000}<219^{57362}$. Positive integer powers do not
+change the ratio of logarithms. \hfill$\square$
+\section{Algebraic bases and degree}
+The same argument yields the following version of Lambrinoudis's
+degree criterion with the constant from the theorem. Write
+$\theta=(A+E-D)/(K+E)$, and denote by $\mathcal M(u)$ the
+Mahler measure of the primitive integral minimal polynomial of
+an algebraic number $u$. For any real algebraic $u>1$ and integer
+$e\ge1$ we have
+\[
+ e(1-\theta)\log\mathcal M(u)<\log u
+ \quad\Longrightarrow\quad
+ 1,F(u),\ldots,F(u)^e\ \text{are linearly independent over }\mathbb Q(u).
+\]
+In particular, for $u=a/b>1$ in lowest terms, a relation of
+degree at most two is excluded if $\log b/\log a<2\theta-1$.
+
+Here are details. Take the order at zero $a_h$ of
+$D_h(p)\Delta_h(p,Y)$ with $Y$ indeterminate, that is, the
+minimum order across coefficients. The preceding proof gives
+\[
+ P_h(p,Y)=p^{-a_h}D_h(p)\Delta_h(p,Y)\in\mathbb Z[p,Y],
+ \qquad \deg_Y P_h\le h,\qquad
+ \deg_p P_h\le (K+D-A+o(1))h^3 .
+\]
+Indeed the local inequalities hold for every rational $Y$,
+so interpolation yields the coefficientwise inequalities.
+Division by monic polynomials again gives integral coefficients.
+Set $C=K+D-A$. For fixed $\rho>1$ and $Y$ in any fixed bounded
+disk, uniformly on $|p|=\rho$ we have
+\[
+ |P_h(p,Y)|\le \rho^{(C+o(1))h^3}.
+\]
+In fact all entries of $Z$ are bounded by a constant times
+$\rho^{st}$ since the series of bounds $1/(\rho^l-1)$ converges.
+Use the same rearrangement as in \eqref{eq:K}, absorbing
+$N!$ and constants to the power $N$. The cyclotomic log error
+bound applies uniformly on the circle by
+$|\log |1-p^{-j}||\le-\log(1-\rho^{-j})$.
+For $|p|\le1$ the maximum principle and then $\rho\downarrow1$
+show that the limsup of $h^{-3}\log|P_h(p,Y)|$ is at most zero.
+At the distinguished pair $(u,F(u))$ the stronger real estimate
+\eqref{eq:E} gives the upper bound $(C-K-E)\log u$ for this
+limsup.
+
+Suppose $y=F(u)$ is algebraic with
+$e'=[\mathbb Q(u,y):\mathbb Q(u)]\le e$. In $L=\mathbb Q(u,y)$
+apply the product formula to the nonzero value $P_h(u,y)$.
+Use absolute values extending the usual ones of $\mathbb Q$,
+with local degree weights $[L_v:\mathbb Q_v]$ (here $\mathbb Q_v$
+denotes the completion at the place below $v$). At a finite place
+the log absolute value is bounded by
+\[
+ \deg_p(P_h)\log^+|u|_v+h\log^+|y|_v
+\]
+by integrality. Only finitely many places can have positive bounds.
+Use the circle estimate at all infinite places, with the saving
+$(K+E)\log u$ at the distinguished real embedding. Divide the
+weighted sum by $h^3$ and take a limsup. Since
+$\sum_v[L_v:\mathbb Q_v]\log^+|u|_v=e'\log\mathcal M(u)$
+by the standard height formula, the product formula gives
+\[
+ 0\le C e'\log\mathcal M(u)-(K+E)\log u .
+\]
+This contradicts the asserted hypothesis since
+$C/(K+E)=1-\theta$. \hfill$\square$
+\section{A quantitative approximation bound}
+Retain the notation of the preceding section, put
+$d=[\mathbb Q(u):\mathbb Q]$ and assume
+\[
+ G=(K+E)\log u-eC\log\mathcal M(u)>0 .
+\]
+Write $H(\beta)$ for the absolute logarithmic Weil height.
+For algebraic $\beta$ with $[\mathbb Q(u,\beta):\mathbb Q(u)]\le e$,
+we have
+\[
+ \limsup_{H(\beta)\to\infty}
+ \frac{-\log|F(u)-\beta|}{H(\beta)^{3/2}}
+ \le (K+E)\log u\left(\frac{ed}{G}\right)^{3/2}.
+\]
+In particular for rational approximants the height near $F(u)$
+is the log of the reduced denominator plus $O_u(1)$.
+This bound does not give a finite irrationality exponent.
+
+To prove it, first observe that the absolute value in \eqref{eq:E}
+also has a lower bound $u^{-Eh^3-O_u(h^2)}$ at $p=u$.
+Use the single pair of lists $i_l=j_l=m+l$ in the common-sign
+expansion. Each outer Vandermonde is its leading power of $q=1/u$
+times a product of factors at least $1-q$ in absolute value.
+The middle determinant is an ordinary Vandermonde after extracting
+the powers $q^{(m+l)(m+1)}$ from its rows. Its leading power
+is the reversed-permutation term, and the same factor bound applies.
+There are $O(h^2)$ factors, giving the lower bound.
+
+At fixed $p=u$, uniformly for $|Y-F(u)|\le1$,
+\[
+ |\partial_Y\Delta_h(u,Y)|\le u^{Kh^3+O_u(h^2)} .
+\]
+This follows by the same entry bounds and rearrangement as the
+circle estimate, since differentiating a core entry gives $u^{st}$.
+Consequently, for any fixed $\epsilon>0$ and all large $h$, if
+\begin{equation}
+ |F(u)-\beta|<\exp(-((K+E)\log u+\epsilon)h^3),          \label{eq:close}
+\end{equation}
+then $\Delta_h(u,\beta)$ is nonzero and its absolute value
+is at most twice $|\Delta_h(u,F(u))|$.
+
+Apply the product formula to $P_h(u,\beta)$ as before.
+To allow varying $\beta$, at each infinite place use the bound
+on the disk $|Y|\le1$ and the coefficient estimates from Cauchy's
+integral formula. The additional factor at general $Y$ is at
+most $(h+1)\max(1,|Y|)^h$. There are only finitely many possible
+images of $u$, so the $o(h^3)$ terms are uniform over the
+extensions of bounded relative degree. At the selected embedding
+we save at least $(K+E)h^3\log u-o(h^3)$ by \eqref{eq:close},
+also if that place is complex. Summing the height terms and
+writing $e'=[\mathbb Q(u,\beta):\mathbb Q(u)]$, we obtain
+\[
+ 0\le h^3\big(e'C\log\mathcal M(u)-(K+E)\log u+o(1)\big)
+       +he'dH(\beta)
+ \le h^3(-G+o(1))+hedH(\beta).
+\]
+Take $h$ to be the first multiple of 100 above
+$(1+\epsilon)\sqrt{edH(\beta)/G}$. For sufficiently large
+$H(\beta)$ the displayed inequality is impossible.
+Thus \eqref{eq:close} fails. Letting $\epsilon\downarrow0$
+gives the claim. \hfill$\square$
+\end{document}
+
+
