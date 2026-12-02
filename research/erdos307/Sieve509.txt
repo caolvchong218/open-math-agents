@@ -1,0 +1,1 @@
+N=97 P=509 bits=19 start=39 minmass=200000000 visits=13229041767 pruned=3153328608 leaves=2030107428 candidates=0 sec=769.068

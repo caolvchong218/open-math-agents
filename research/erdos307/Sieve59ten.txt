@@ -1,0 +1,5 @@
+m=59 Y=10000000 split=2600 threshold=20000000000 slack=23501545 reserve=32254930 mandatory=39 bits=20 smalladd=319 large=664201
+large=0 records=700 queries=2585 hashmatches=0 passed=0 elapsed=0.666808
+large=1 records=664201 queries=0 hashmatches=0 passed=0 elapsed=0.682836
+inverted bits=24
+large=2 records=664201 queries=0 hashmatches=0 passed=0 elapsed=0.719011

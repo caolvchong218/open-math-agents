@@ -1,0 +1,15 @@
+Y=2000 n=62 m=65 k=18 mandatory=18 slack=129383984 threshold=20000000000
+h=0 records=11523 queries=1 matched=0 survivors=0 elapsed=0.0018418
+h=1 records=99642 queries=239 matched=56 survivors=0 elapsed=0.0089749
+h=2 records=554189 queries=28442 matched=19979 survivors=0 elapsed=0.0459469
+h=3 records=2188513 queries=2247078 matched=1835904 survivors=0 elapsed=0.278948
+h=4 records=6286422 queries=132591943 matched=43192510 survivors=0 elapsed=3.16823
+h=5 records=13555383 queries=4170967987 matched=294300142 survivors=0 elapsed=28.3405
+h=6 records=22508012 queries=32812179036 matched=771286633 survivors=0 elapsed=135.326
+h=7 records=29860592 queries=92513212227 matched=1086387503 survivors=0 elapsed=312.708
+h=8 records=33614964 queries=134828782884 matched=1160324079 survivors=0 elapsed=425.361
+h=9 records=34710366 queries=144904838661 matched=1166088093 survivors=0 elapsed=450.882
+h=10 records=34866413 queries=145474185622 matched=1166209970 survivors=0 elapsed=452.442
+h=11 records=34874532 queries=145480835145 matched=1166210384 survivors=0 elapsed=452.467
+h=12 records=34874593 queries=145480837245 matched=1166210384 survivors=0 elapsed=452.468
+total=0
