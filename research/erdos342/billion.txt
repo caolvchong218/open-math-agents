@@ -1,0 +1,14 @@
+N 1000000000 count 73976842 late triple 416008108+557484680=973492788 indices 30769478 41238178 72016025
+through 1000 unresolved 0
+through 10000 unresolved 0
+first unresolved 46357 multiples 0
+first unresolved 68180 multiples 0
+first unresolved 87292 multiples 0
+first unresolved 90003 multiples 0
+first unresolved 92714 multiples 0
+through 100000 unresolved 5
+first unresolved 111826 multiples 0
+first unresolved 128227 multiples 0
+first unresolved 133649 multiples 0
+through 1000000 unresolved 466
+through 10000000 unresolved 57122
