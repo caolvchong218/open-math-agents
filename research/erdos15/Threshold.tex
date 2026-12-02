@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\li}{\operatorname{li}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\Large How much prime-tuple information forces convergence\\[3pt]
+of Erd\H{o}s's alternating series?}\\[5pt]
+AI-assisted research draft \quad 2 December 2026
+\end{center}
+Erd\H{o}s problem 15 asks whether $\sum_{j\ge1}(-1)^j j/p_j$
+converges for the primes $p_1<p_2<\cdots$.
+\href{https://arxiv.org/abs/2308.07205}{Tao} proved convergence
+assuming a quantitative Hardy--Littlewood conjecture with tuple
+order up to $(\log\log X)^5$. We lower this requirement and
+characterize the orders that suffice when the tuple estimates are
+the only hypothesis on an increasing sequence. The negative result
+constructs a different set of integers. It does not decide convergence
+for the primes. This draft has not been formally verified or
+independently peer-reviewed. We make no claim of priority.
+
+\section{Statement}
+All logarithms are natural. Let $\A\subseteq\mathbb N_{\ge2}$,
+write $a_j$ for its $j$th element in increasing order and
+$\pi_\A(x)=|\A\cap[1,x]|$. For a finite set $D$ of $k$ distinct
+nonnegative integer shifts define
+\[
+ \SSer(D)=\prod_p(1-\nu_D(p)/p)(1-1/p)^{-k},
+ \qquad \nu_D(p)=|\{d\bmod p:d\in D\}|.
+\]
+Products indexed by $p$ run over primes. Let $r(t)$ be nondecreasing
+and positive integer valued for $t\ge2$, with $r(t)=O(t^C)$ for
+some constant $C$. Put $T=\log\log X$. Write $\mathrm{HL}(r)$
+for the assertion that there is an $\epsilon>0$ such that
+\begin{equation}\label{hyp}
+ \sum_{1\le n\le X}\prod_{d\in D}\mathbf1_{\A}(n+d)
+ =\SSer(D)\int_2^X\frac{dy}{(\log y)^k}+O(X^{1-\epsilon})
+\end{equation}
+uniformly for sufficiently large real $X$, $1\le k\le r(T)$ and
+$D\subseteq[0,(\log X)^2]$.
+
+\begin{theorem}\label{main}
+Every set satisfying $\mathrm{HL}(r)$ has convergent
+$\sum_{j\ge1}(-1)^j j/a_j$ if and only if
+\begin{equation}\label{cond}
+ \int_2^\infty \frac{dt}{\sqrt{r(t)}}<\infty .
+\end{equation}
+If the integral diverges, a set exists for which
+\eqref{hyp} holds even for $D\subseteq[0,X^{1/32}]$ with
+$\epsilon=1/20$, but the partial sums tend to $+\infty$.
+\end{theorem}
+
+For example $r(t)=\lceil t^2(\log t)^{2+\delta}\rceil$ suffices
+for every fixed $\delta>0$, whereas $\lceil t^2(\log t)^2\rceil$
+does not suffice for general sets. This strengthens the conditional
+result for the primes. The construction in the second direction
+shows why averaging at many scales cannot itself eliminate the
+square-root loss while using only the specified tuple data.
+
+\paragraph{A weaker sufficient estimate.}
+When \eqref{cond} holds, it suffices to assume
+\begin{equation}\label{weak}
+ \sum_{X<n\le2X}\prod_{d\in D}\mathbf1_\A(n+d)
+ =\SSer(D)\int_X^{2X}\frac{dy}{(\log y)^k}
+  +O\left(\frac{Xe^{-r(T)}}{(\log X)^k}\right)
+\end{equation}
+uniformly for $1\le k\le r(T)$ and $D\subseteq[0,r(T)\log X]$.
+The error scale here is $X^{1-o(1)}$ uniformly in $k$ because
+$r(T)(1+T)=o(\log X)$. Subtraction at $2X$ and $X$ therefore
+shows that $\mathrm{HL}(r)$ implies \eqref{weak}.
+
+\section{From the series to sign averages}
+Put $f(n)=(-1)^{\pi_\A(n)}$. We will have
+$\pi_\A(x)=x/\log x+O(x/\log^2 x)$ in both directions.
+This follows at once from \eqref{hyp} for $D=\{0\}$. Under
+\eqref{cond} we have $t/\sqrt{r(t)}\to0$, by integration over
+$[t/2,t]$ and monotonicity. Thus \eqref{weak} for $D=\{0\}$ also
+gives the estimate, by summing dyadic intervals above $\sqrt x$
+and bounding the rest trivially.
+
+The equivalence credited to Said in Tao's paper follows by
+summation by parts. Using
+$f(n)-f(n-1)=2f(n)\mathbf1_\A(n)$, we have
+\[
+ 2\sum_{a_j\le N}(-1)^j j/a_j
+ =f(N)\frac{\pi_\A(N)}N+\sum_{n=1}^{N-1} f(n)
+ \left(\frac{\pi_\A(n)}{n(n+1)}-\frac{\mathbf1_\A(n+1)}{n+1}\right).
+\]
+The boundary term tends to zero, and the indicator term
+converges by the alternating series test. For $n\ge2$ the
+other weight differs from $1/(n\log n)$ by
+$O(1/(n\log^2 n))$. Hence it suffices to prove convergence
+or divergence to $+\infty$ of
+$\sum_{n\ge2} f(n)/(n\log n)$, respectively.
+
+\section{The independently thinned sieve}
+Assume \eqref{cond} and \eqref{weak}. Put $R=r(T)$,
+$\Lambda=\eta R$ with an absolute constant $0<\eta<1$
+to be chosen, $H=\lfloor\Lambda\log X\rfloor$ and $W=e^R$.
+Then $W>H$ for large $X$ since $R/T^2\to\infty$.
+For $1\le h\le H$ sieve the positions $1,\ldots,h$ by deleting
+one independent, uniformly random residue class modulo each prime
+$p\le W$. Let $A_h$ be the number of survivors and
+$\rho=\prod_{p\le W}(1-1/p)\asymp1/\log W$ by Mertens' theorem.
+Draw $y$ uniformly from the real interval $[X,2X]$, independently.
+Retain each survivor independently with probability
+$b_y=1/(\rho\log y)$. This is below $1/2$ for large $X$.
+Let $B_h$ count the retained positions.
+
+For any $D\subseteq[1,h]$ of size $k\le R$ the conditional
+probability that all its positions are retained is
+\begin{equation}\label{mom}
+ (\log y)^{-k}\SSer(D)\bigl(1+O(k^2/W)\bigr).
+\end{equation}
+Indeed the probability equals $b_y^k\prod_{p\le W}(1-\nu_D(p)/p)$.
+Since $W>H$ the omitted Euler factors have $\nu_D(p)=k$.
+Expanding their logarithms gives total error $O(k^2/W)$.
+A zero factor causes both probabilities to vanish.
+
+\subsection*{Parity after thinning}
+We have $\E A_h=h\rho$ and
+\[
+ \operatorname{Var}(A_h)\le h\rho+O(h^2\rho^2/W).
+\]
+For the latter, use \eqref{mom} divided by $b_y^2$ on distinct
+pairs, together with
+\[
+ 2\sum_{1\le i<j\le h}\SSer(\{i,j\})\le h^2 .
+\]
+Here are the details of this elementary inequality, also used in
+Tao's Lemma 3.2. Odd gaps contribute zero. For even gaps $g$ the
+singular series is
+\[
+ 2C_2\sum_{\substack{d\mid g\\ d\ {\rm odd,\ squarefree}}}
+    \prod_{p\mid d}\frac1{p-2},\qquad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+There are at most $h^2/(4d)$ pairs with gap divisible by $2d$,
+by summing $\max(h-2dl,0)$ over positive integers $l$ and
+bounding the sum by its integral from zero. The resulting
+Euler product after doubling the pair sum is
+$h^2C_2\prod_{p>2}(1+1/(p(p-2)))=h^2$.
+
+Conditional on the sieve and $y$, the mean of $(-1)^{B_h}$ is
+$(1-2b_y)^{A_h}$. When $A_h\ge h\rho/2$ this is at most
+$\exp(-h/\log(2X))$. Chebyshev's inequality bounds the
+probability of the complementary event, giving
+\begin{equation}\label{bias}
+ 0\le\E(-1)^{B_h}\le e^{-h/\log(2X)}
+    +O\left(\frac{\log W}{h}+\frac1W\right).
+\end{equation}
+The initial sieve stops far short of $X$. There are still many
+survivors when $h$ is comparable to $\log X$, so their concentration
+is sufficient for this estimate.
+
+
+\subsection*{A uniform bound for high moments}
+We need an absolute constant in the upper bound
+\begin{equation}\label{fac}
+ \E\binom{B_h}{k}\le \frac{(C_1\Lambda)^k}{k!}\qquad(1\le k\le R).
+\end{equation}
+After sieving by primes through $H$ the number of survivors is
+deterministically $O(H/\log H)$ for any choices of residues.
+We recall a short proof by the Selberg upper-bound sieve.
+Set $L=\lfloor H^{1/5}\rfloor$ and
+\[
+ G=\sum_{m\le L}\frac{\mu(m)^2}{\varphi(m)},\qquad
+ v_m=\frac{\mu(m)}{G\varphi(m)},\qquad
+ \lambda_d=d\sum_{\substack{m\le L\\ d\mid m}}\mu(m/d)v_m .
+\]
+Here $\mu$ is the M\"obius function and $\varphi$ Euler's totient.
+We have $\lambda_1=1$, $|\lambda_d|\le d$, and $\lambda_d=0$
+unless $d$ is squarefree. Also $G\ge\sum_{j\le L}1/j$, by grouping
+integers by the product of their distinct prime factors and
+summing geometric series over all powers of those primes.
+Choose an integer $a$ representing the deleted residues by the
+Chinese remainder theorem. The survivors in $[1,H]$ are at most
+\[
+ \sum_{j=1}^H\Big(\sum_{d\mid j-a,\ d\le L}\lambda_d\Big)^2
+ = H\sum_{d,e\le L}\frac{\lambda_d\lambda_e}{[d,e]}+O(L^4)
+ = H/G+O(L^4),
+\]
+where $[d,e]$ denotes the least common multiple.
+Indeed $(d,e)=\sum_{m\mid d,e}\varphi(m)$ and M\"obius inversion
+gives $\sum_{m\mid d,\ d\le L}\lambda_d/d=v_m$.
+
+Given these initial survivors and $y$, the chance that any $k$
+specified survivors are retained is at most
+\[
+ b_y^k\prod_{H<p\le W}(1-k/p)
+ \le \left(b_y\prod_{H<p\le W}(1-1/p)\right)^k
+ \le (C_3\log H/\log X)^k.
+\]
+We used distinctness modulo $p>H$ and Mertens' theorem.
+Counting subsets of the initial survivors proves \eqref{fac}.
+
+\section{Moment comparison and convergence}
+Take $n$ uniform among the integers in $(X,2X]$ and
+$P_h=\pi_\A(n+h)-\pi_\A(n)$. Each binomial moment expands as
+a sum over sets $D$. By \eqref{weak} and \eqref{mom},
+\begin{align*}
+ \sum_{k=1}^R 2^k
+ \left|\E\binom{P_h}{k}-\E\binom{B_h}{k}\right|
+ &\ll e^{-R} e^{2\Lambda}
+ + (R^2/W+1/X)e^{2C_1\Lambda} .
+\end{align*}
+Indeed the absolute errors from \eqref{weak} use
+$\binom{h}{k}\le H^k/k!$. The relative errors in \eqref{mom},
+averaged over $y$, are absorbed using \eqref{fac}. The term
+$1/X$ allows for the integer normalization $X+O(1)$.
+Choose $\eta$ so small that $2\max(1,C_1)\eta<1/4$
+and $2eC_1\eta<e^{-1}$. The displayed error is then
+$O(e^{-R/2})$. Moreover
+$2^R\E\binom{B_h}{R}\le(2eC_1\eta)^R$ by \eqref{fac}.
+Thus both order-$R$ remainders are $O(e^{-R/2})$.
+
+For an integer $m\ge0$ Taylor expansion of $(1-u)^m$ at zero,
+evaluated at $u=2$, gives
+\[
+ \left|(-1)^m-\sum_{k<R}(-2)^k\binom mk\right|
+ \le 2^R\binom mR.
+\]
+Indeed the $R$th derivative on $[0,2]$ has absolute value at
+most $R!\binom mR$, including the case $m<R$.
+Combining the estimates yields uniformly in $1\le h\le H$
+\[
+ |\E(-1)^{P_h}|\le e^{-h/\log(2X)}
+  +O\left(\frac{\log W}{h}+e^{-R/2}\right).
+\]
+
+Shifting the average over $(X,2X]$
+by at most $H$ changes the mean of a bounded function of modulus
+at most one by $O(H/X)$. Average the shifts $f(n+j)$ for
+$1\le j\le H$, apply Cauchy--Schwarz, expand the square and
+shift each correlation back to the original interval. This gives
+\[
+ |\E f(n)|^2\ll H/X+1/H+
+ \frac1H\sum_{h=1}^{H}|\E(-1)^{P_h}|
+ \ll \frac1\Lambda .
+\]
+Indeed the exponential terms sum to $O(\log X)$ and
+$(\log W)\log(2H)=o(\log X)$. 
+By dyadic subdivision down to $\sqrt X$, the bound
+$\sum_{n\le X} f(n)\ll X/\sqrt{r(T-2)}$ follows. Indeed every
+starting point above $\sqrt X/2$ has double logarithm at least
+$T-2$ for large $X$, and the contribution from smaller integers is
+negligible. Partial summation gives convergence of
+$\sum f(n)/(n\log n)$ by \eqref{cond} and the substitution
+$t=\log\log x$. This proves sufficiency.
+
+\section{Independent flips with biased cumulative parity}
+The following construction explains why one can have exact local
+independence of events and substantial bias of cumulative parity
+at the same time.
+
+\begin{lemma}\label{signs}
+For each integer $R\ge1$ there is a stationary sequence of random
+signs $(s_j)_{j\in\mathbb Z}$ with common mean
+$\mu_R\ge1/(2\sqrt{3R})$. Its consecutive products $s_js_{j+1}$
+are unbiased and $R$-wise independent, even at arbitrary separations.
+\end{lemma}
+\begin{proof}
+Choose a uniformly random phase for a partition of $\mathbb Z$ into
+blocks of $2R$ consecutive sites. Start with iid uniform signs at
+all sites. In the first half of each block, reverse all $R$ signs
+if their sum is negative. Leave the second half unchanged.
+The random phase ensures stationarity. For $S_R$ the sum of $R$
+independent uniform signs we have $\E S_R^2=R$ and
+$\E S_R^4\le3R^2$. H\"older's inequality gives
+$\E|S_R|\ge\sqrt{R/3}$. Thus
+$\mu_R=\E|S_R|/(2R)\ge1/(2\sqrt{3R})$.
+
+Fix the phase and multiply any nonempty collection of at most $R$
+distinct consecutive products. Each maximal run of consecutive
+edges contributes just the signs at its endpoints. All remaining
+endpoints are distinct. If any endpoint lies in an unchanged
+half, expectation is zero by independence. Otherwise the two
+endpoints of each run are in the same modified half, since
+successive modified halves are separated by $R$ sites. In each
+such half an even number of signs occurs, so reversing its signs
+has no effect on this product. Its expectation was zero before
+modification. All nonconstant products thus have expectation
+zero, which is equivalent to joint uniformity for any $R$ or
+fewer chosen edge signs.
+\end{proof}
+
+\section{A sequence obeying the tuple estimates}
+Suppose the integral in \eqref{cond} diverges. We construct
+$\A$ using independent choices on short blocks, then fix a
+realization by a concentration estimate. Finite initial intervals
+may be left empty.
+
+For each sufficiently large power of two $Y$, divide the integers
+in $[Y,2Y)$ into consecutive blocks of length
+$\lfloor\sqrt Y\rfloor$, allowing a shorter last block. In this
+dyadic interval put
+\[
+ R=r(\log\log Y+2),\quad W=Y^{1/8},\quad
+ \rho=\prod_{p\le W}(1-1/p).
+\]
+In each block take fresh independent random residue classes at primes
+$p\le W$, sieving the actual integer positions. At every surviving
+position $m$ except the first position of the block, independently
+place a mark with probability $2/(\rho\log m)$. This is below one
+for large $Y$ by Mertens' theorem, since
+$\rho\log Y\to8e^{-\gamma}$ with $\gamma$ Euler's constant.
+Use an independent copy of Lemma~\ref{signs} in each block.
+
+At the first position prescribe the sign $s_0$. At subsequent
+positions prescribe $s_j$ where $j$ is the number of marks in
+the block up to and including that position. Put a position
+in $\A$ exactly when its prescribed sign differs from the previous
+one, using initial sign $+1$ before the first block. The first
+position of each block can thus correct the entering parity.
+All prescribed signs equal $f(n)=(-1)^{\pi_\A(n)}$.
+Within an interval $[Y,2Y)$ they have expectation $\mu_R$
+by independence of the signs and the marks.
+
+\subsection*{Expected tuple counts}
+For now let $1\le k\le R$ and $D\subset[0,Y^{1/16}]$ have size $k$.
+For a start $n$ in $[Y,2Y)$ count only tuples for which
+$n,\ldots,n+\max D$ lie in a single block and exclude its first
+position. There are $O(Y^{1/2}(1+Y^{1/16}))$ excluded starts.
+For the other starts, conditional on the marks, the event of
+membership in $\A$ at all $k$ positions requires a mark at
+each of them and then $k$ distinct negative consecutive products.
+The latter event has conditional probability $2^{-k}$.
+The unconditional probability of the tuple is therefore
+\begin{align*}
+ &\prod_{p\le W}(1-\nu_D(p)/p)\,
+   \prod_{d\in D}(\rho\log(n+d))^{-1}\\
+ &\qquad=\frac{\SSer(D)}{(\log n)^k}
+   \bigl(1+O(R^2/W+RY^{-15/16})\bigr).
+\end{align*}
+As before the Euler tail uses distinctness modulo all $p>W$.
+This probability may vanish. For all the tuples in question,
+$\SSer(D)\le (C'\log Y)^k=Y^{o(1)}$, by Mertens' theorem up
+to $W$ and the Euler tail. Hence on every prefix of $[Y,2Y)$
+the expected count over included starts differs from the
+singular-series integral on the prefix by $O(Y^{9/10})$.
+The bound absorbs the excluded main terms and the integral
+comparison for the monotone function $(\log n)^{-k}$.
+
+\subsection*{Choosing a single realization}
+For each prefix and tuple the count just considered is a sum
+of independent block contributions in $[0,\sqrt Y]$. Dependence
+across a block boundary is absent because we excluded its first
+position. The sum of the prescribed signs on any prefix similarly
+has independent block contributions of modulus at most $\sqrt Y$.
+Hoeffding's inequality bounds the probability of a deviation
+exceeding $Y^{9/10}$ from the respective mean by
+$2\exp(-cY^{3/10})$ in each case. There are at most
+$\exp(O((R+1)\log Y))$ prefix and tuple choices. A union bound
+thus permits, for each sufficiently large $Y$, a choice with all
+these deviations bounded by $Y^{9/10}$. Fix such choices and
+join the blocks as prescribed. Reinserting the excluded starts
+costs only $O(Y^{9/16})$, irrespective of how adjacent blocks
+were chosen.
+
+To obtain \eqref{hyp} for $D\subseteq[0,X^{1/32}]$ and
+$k\le r(\log\log X)$, use the dyadic intervals with
+$Y\ge\sqrt X$ intersecting $[1,X]$. Both local ranges contain
+the requested ones. The errors sum to $O(X^{9/10})$.
+All smaller intervals together have $O(\sqrt X)$ starts and
+main-term integral $O(X^{1/2+o(1)})$, using
+$\SSer(D)\le X^{o(1)}$ and $(\log 2)^{-k}=X^{o(1)}$.
+Endpoint rounding is also absorbed. This proves the claimed
+power saving, including uniformity for real $X$.
+
+\subsection*{Divergence}
+On every prefix of $[Y,2Y)$ we have
+$\sum (f(n)-\mu_R)=O(Y^{9/10})$. Thus the contribution of
+$f(n)-\mu_R$ to the weighted series on any such prefix
+is $O(Y^{-1/10}/\log Y)$ by partial summation. These errors
+are summable over dyadic $Y$. The positive main terms have
+divergent sum, since for $n\in[Y,2Y)$
+\[
+ \mu_R\ge\frac{1}{2\sqrt{3r(\log\log n+2)}} ,
+\]
+and the integral test with $t=\log\log x$ applies.
+Section 2 now gives divergence to $+\infty$ and completes
+the proof of Theorem~\ref{main}.
+
+\subsection*{Optional restriction on small divisors}
+One can additionally arrange that every sufficiently large $m\in\A$
+has no prime factor below $(\log m)/200$. In a dyadic interval
+fix the deleted residue to zero for $p\le (\log Y)/100$.
+Keep the remaining randomness. Write $L$ for the product of these
+small primes. By the prime number theorem $L\le Y^{1/50}$
+for large $Y$. Delay the sign reset in each block until the first
+position congruent to $1$ modulo $L$, making no marks or changes
+beforehand. If there is no such position, keep the previous sign
+throughout that block. Restart the mark count at zero when resetting the sign.
+At most $O(Y^{1/2}L)$ positions precede the reset or belong to
+a block with no reset. Use only positions after the reset for
+the tuple counts, as before.
+
+For a tuple $D$ the product over the small primes in the expected
+count at $n$ is now replaced by a periodic zero-one function with
+period $L$. Its mean on a period is exactly the removed product
+by the Chinese remainder theorem. On the included sites of a
+single block, the function multiplying this periodic indicator
+is nonnegative, nonincreasing in $n$ and at most one. Indeed it
+is the remaining sieve probability times
+$\prod_{d\in D}(\rho\log(n+d))^{-1}$.
+Replacing the indicator by its mean therefore costs $O(L)$ per
+block by partial summation. The changes in the number of
+excluded starts are likewise $O(L)$ per block.
+These errors are within the previous allowance.
+For sign concentration one may ignore the sites before the reset,
+adding back their bounded contributions afterward. On all other
+sites the signs still have mean $\mu_R$ and the block contributions
+are independent. Thus both the tuple estimates and divergence persist.
+Moreover an inadmissible tuple, meaning $\nu_D(p)=p$ for some
+prime $p$, can occur only at $O(1)+O(\exp(200k))$ starts. Indeed
+$p\le k$, and at least one position is divisible by $p$.
+
+\paragraph{Limit of the obstruction.}
+The constructed set obeys translated tuple counts. Its larger-prime sieve
+residues can vary from block to block, and its first positions
+were set to control the cumulative parity. The primes have
+arithmetic structure beyond these counts. The construction
+only rules out arguments valid for every set satisfying
+\eqref{hyp} in the divergent-integral regime.
+\end{document}

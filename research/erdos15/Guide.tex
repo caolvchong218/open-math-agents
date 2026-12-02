@@ -1,0 +1,98 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 埃尔德什问题 15}
+\fancyhead[R]{\small 研究导读}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\newcommand{\topic}[1]{\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\subtopic}[1]{\par\medskip\noindent\textbf{#1}\par}
+\begin{document}
+\topic{一、素数级数的收敛，为什么与奇偶性有关？}
+
+按从小到大的顺序排列素数 $p_1=2,p_2=3,\ldots$。
+\href{https://www.erdosproblems.com/15}{埃尔德什问题 15}
+问下面的级数是否收敛。
+\[
+ -\frac12+\frac23-\frac35+\frac47-\frac5{11}+\cdots
+ =\sum_{j=1}^{\infty}(-1)^j\frac{j}{p_j}.
+\]
+\textbf{我们没有证明素数级数无条件收敛。}这份研究回答的是
+另一个精确的问题。只知道素数出现的组合规律，究竟需要知道
+多少，才足以保证收敛？
+
+\subtopic{为什么不能直接套交错级数判别法？}
+素数定理给出 $j/p_j\sim1/\log j$，但相邻两项大小的比较还要看
+素数间隔。具体地，
+\[
+ \frac{j+1}{p_{j+1}}>\frac{j}{p_j}
+ \quad\Longleftrightarrow\quad p_{j+1}-p_j<p_j/j .
+\]
+\href{https://doi.org/10.4007/annals.2014.179.3.7}{张益唐的定理}表明，有无穷多对相邻素数的间隔不超过某个常数，而 $p_j/j\to\infty$。
+因此项的绝对值无穷多次回升。
+
+\subtopic{换一个计数办法}
+令 $\pi(n)$ 表示不超过 $n$ 的素数个数，写 $f(n)=(-1)^{\pi(n)}$。
+遇到一个素数，$f$ 就变号。举例说，从 $7$ 到 $10$，$f$ 一直为
+$+1$，到 $11$ 才变成 $-1$。素数间隔决定每个符号持续多久。
+由分部求和，原题等价于判定
+\[
+ \sum_{n\ge2}\frac{f(n)}{n\log n}
+\]
+是否收敛。这里的权重单调，但正负号出现的次数可能不平衡。
+
+\subtopic{已知的条件结果}
+固定一组偏移量 $D$，数有多少个 $n\le X$ 使得每个 $n+d$
+都是素数。$D=\{0,2\}$ 就是在数孪生素数。这样的 $D$ 称为
+一个元组，阶数为 $|D|$。Hardy--Littlewood 猜想预测这些计数。
+\href{https://arxiv.org/abs/2308.07205}{陶哲轩}证明，若一套
+带统一误差界的预测对阶数一直到 $(\log\log X)^5$ 都成立，
+就能推出收敛。连孪生素数这一例的预测，目前也还没有证明。
+
+\newpage
+\topic{二、仅凭元组计数，能把假设降到多低？}
+
+记 $t=\log\log X$，用 $r(t)$ 表示可以控制的最高阶数。
+把素数换成任意递增整数序列 $a_1<a_2<\cdots$，要求它满足
+与素数相同的元组预测。具体地，偏移量不超过 $(\log X)^2$，
+计数的误差至多为 $C X^{1-\epsilon}$，其中 $\epsilon>0$，
+误差界对所有允许的元组统一成立。
+
+\subtopic{英文稿给出的判据}
+设 $r$ 是正整数值的非减函数，增长不超过某个多项式。
+要保证\textbf{每条}满足上述假设的序列都有
+$\sum_j(-1)^j j/a_j$ 收敛，充要条件是
+\[
+ \int_2^\infty\frac{dt}{\sqrt{r(t)}}<\infty .
+\]
+例如取 $r(t)=\lceil t^2(\log t)^p\rceil$。
+积分与 $\int^\infty dt/[t(\log t)^{p/2}]$ 同敛散。
+因此 $p>2$ 足够，而 $p=2$ 时已存在发散的例子。
+
+\subtopic{平方根从哪里来？}
+记 $R=r(t)$。证明先随机筛掉一些位置，再独立保留剩余位置
+中的一部分。若有 $m$ 个位置，每个以概率 $b$ 保留，则
+保留个数为偶数与为奇数的概率之差恰为 $(1-2b)^m$。
+利用元组假设，可以把这种短区间奇偶性估计转给原序列。
+
+在约 $R\log X$ 长的窗口内取平均。把平均的平方展开后，
+每项都涉及 $f(n)f(n+h)$，恰好对应窗口里新增元素个数的奇偶性。
+得到的平方上界为 $O(1/R)$。开平方，再将
+$dx/(x\log x)$ 换成 $dt$，就出现了上面的积分。
+
+\subtopic{换一种平均方式，能绕开这一步吗？}
+英文稿构造了一串随机正负号。任取至多 $R$ 个位置，
+这些位置上“符号是否翻转”彼此独立。然而符号本身偏向
+正号，平均偏差至少是常数倍的 $1/\sqrt R$。
+把它与随机筛结合，就能构造出满足元组预测、级数却趋于
+$+\infty$ 的整数序列。
+
+\textbf{反例并非素数。} 积分发散时，若想证明素数级数收敛，
+还可以寻找元组计数以外的算术信息。本文是 AI 辅助研究稿，
+上述判据与构造尚未经过 Lean 核验或独立同行评审。
+\end{document}
+
+
