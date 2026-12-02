@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\begin{center}
+{\Large A longer range for simultaneous approximation\\
+of factorial divisor ratios}\\[5pt]
+Appendix to \emph{Long plateaus in factorial divisor ratios}\\
+AI-assisted research draft, 2 December 2026
+\end{center}
+This appendix replaces the progression selection in the companion note.
+Its main input is the weighted sieve and covering theorem of
+\href{https://arxiv.org/pdf/1412.5029v3}{Ford, Green, Konyagin, Maynard and Tao (FGKMT)}.
+The argument has not been peer reviewed or formally verified.
+The underlying density questions for lengths up to $\log n$ were already
+settled by \href{https://github.com/plasma-ai/erdos-420}{Plasma AI}.
+
+\begin{thm}
+Fix a positive integer $q$ and an admissible tuple of distinct positive
+integers $h_1,\ldots,h_k$. Put $t_i=qh_i$. For $x\to\infty$, let
+$V=\log x$, $U=\log V$, and let $W$ be the product of the primes up to
+$x$ except possibly one prime $Z$. There is an absolute constant $c>0$
+such that with $M=\lfloor c x V/U\rfloor$ one can find $b\bmod W$
+with $(b+h_i,W)=1$ for every $i$ and
+\[
+ \sum_{\substack{1\le h\le M\\h\notin\{t_1,\ldots,t_k\}}}
+ \frac{1}{(qb+h,W)}=o(x/V).
+\]
+The threshold for $x$ and the little-oh term may depend on $q$ and the tuple.
+\end{thm}
+
+In the companion note take $x=w=\epsilon\log N$. The displayed bound is
+$o(L/\log L)$ for $L=\log N$. Also $M+\max t_i<w^2$, so the one-form
+upper bound and the estimate for the total background jump there still
+apply. Thus for each $R>1$ and $\eta>0$ there are $c_{R,\eta}>0$
+and an integer $H$ such that for all large $X$ some $n\in[X,3X]$ satisfies
+\[
+ \left|\log\frac{\tau((n+s)!)}{\tau(n!)}-\log R\right|<\eta
+ \quad\left(H\le s\le c_{R,\eta}\frac{\log n\log_2 n}{\log_3 n},
+ \quad s\in\mathbb Z\right).
+\]
+Here $\log_j$ denotes iterated logarithm. A sufficiently small fixed
+fraction of $c\epsilon$ works for $c_{R,\eta}$, allowing for the bounded
+shift of the start. The Banks--Freiberg--Maynard parameter $\epsilon$
+depends on the tuple size. Consequently every tail is dense for lengths
+$\lfloor f(n)\rfloor$ with $f(n)\to\infty$ and
+$f(n)=o(\log n\log_2 n/\log_3 n)$, without monotonicity.
+
+\section{Small primes and an elementary shorter range}
+All offsets below exclude the $t_i$. Put
+\[
+ v=V^{20},\qquad z=\exp(V\log U/(20U)).
+\]
+\[
+ \mathcal S=\{s\text{ prime}: v<s\le z,\ s\ne Z\},\qquad
+ \sigma=\prod_{s\in\mathcal S}(1-1/s)\asymp U^2/(V\log U).
+\]
+The estimate follows from Mertens' theorem. Put $b=0$ at primes of $W$
+up to $v$ except those dividing the fixed integer $F=q\prod_i h_i$,
+where any admissible class suffices. Put $b=0$ also at primes of $W$
+in $(z,x/3]$. At $s\in\mathcal S$ initially choose independent uniform
+classes $c_s=-qb\bmod s$. Call an integer a survivor if it avoids all
+these classes. At the end, replace any $c_s$ equal to some $t_i\bmod s$
+by any permitted class. The expected number of offsets that could lose
+a hit by these replacements is at most
+\[
+ \sum_{s\in\mathcal S}\frac{k}{s}(M/s+1)
+ \ll_k M/v+\log\log z=o(x/V).
+\]
+Thus we may use the independent model throughout, charging this loss
+at unit cost. For all remaining offsets hit at any prime above $v$
+the total reciprocal cost is at most $M/v=o(x/V)$.
+
+Multiples of $Z$ if $z<Z\le x/3$ cost at most $M/z$. Offsets composed
+entirely of primes up to $z$ number $o(x/V)$. To see this, take
+$d=10U/V$ and use the bound $M^{1-d}\prod_{p\le z}(1-p^{-1+d})^{-1}$.
+The log of the product is at most
+\[
+ \log\log z+O(1)+O(dz^d\log z)=U+o(U)
+\]
+by $p^d-1\le d(\log p)z^d$, the standard bound
+$\sum_{p\le z}(\log p)/p\ll\log z$, and $z^d=\sqrt U$.
+The estimate applies also to any shorter range by inclusion.
+
+It remains to consider $h=aP$ with $P>x/3$ prime and $a\le3M/x<v$.
+This representation is unique. Write $R(a)$ for the product of the
+distinct primes dividing $a$ but not $FZ$, taking $Z=1$ if none is omitted.
+Then $R(a)\mid(qb+h,W)$. Uniformly in $Z$,
+\[
+ \sum_{a\ge1}\frac{1}{a^{1/2}R(a)}\ll_F 1 .
+\]
+Indeed the factor at $p\nmid FZ$ is $1+1/[p(\sqrt p-1)]$, and the at
+most one extra exceptional Euler factor is bounded.
+
+\subsection*{Elementary alternative}
+For any length $M'=o(xV\log U/U^2)$ the expected survivor cost among
+$aP\le M'$ is at most
+\[
+ \sigma\sum_{a\le3M'/x}\frac{\pi(M'/a)}{R(a)}
+ \ll_F \sigma M'/V=o(x/V).
+\]
+Here only terms with $M'/a\ge x/3$ occur. Arbitrary admissible classes
+at the remaining primes now suffice. This proves the shorter range
+without any of the FGKMT inputs.
+
+\section{The offsets to be covered}
+Return to $M=\lfloor c xV/U\rfloor$ and take $A=\lfloor U^4\rfloor$.
+The expected survivor cost from $a>A$ is
+$O_F(\sigma M/(V\sqrt A))=o(x/V)$.
+Survivors with $a\le A$ and $x/3<P\le x$ cost in expectation at most
+$O(\sigma A x/V)=o(x/V)$. Thus the remaining vertices are the
+surviving offsets
+\[
+ h=aP,\qquad 1\le a\le A,\qquad x<P\le y_a:=M/a,\quad P\text{ prime}.
+\]
+Their expected number is at most
+\[
+ \sigma\sum_{a\le A}\pi(y_a)\ll \sigma M(\log U)/V
+ \ll c x U/V
+\]
+with absolute constants. Reserve the primes of $W$ in $(x/3,x/2]$
+for individual vertices. Write $\mathcal P$ for all primes in $(x/2,x]$,
+temporarily including $Z$ if necessary.
+
+\section{The weighted sieve input}
+Put $r=\lfloor V^{1/5}/2\rfloor$ and choose an admissible tuple of
+$r$ distinct shifts $d_j\in[1,2r^2]$, for instance the first $r$ primes
+larger than $r$. For each $p\in\mathcal P$ and $1\le a\le A$ there is
+a probability measure $\rho_{p,a}$ on the integers in $[-y_a,y_a]$
+such that uniformly
+\begin{align}
+ \max_n \rho_{p,a}(n)&\le x^{-2/3+o(1)},\label{eq:atom}\\
+ \sum_{p\in\mathcal P}\sum_{j=1}^r\rho_{p,a}(P-d_jp)
+ &\asymp \frac{x U}{y_a}
+ \qquad(x<P\le y_a,\ P\text{ prime}).\label{eq:sum}
+\end{align}
+The comparison constants are absolute. We detail the length adjustment
+since the statement of FGKMT Theorem 5 uses a particular longer range.
+
+Use that theorem at $y_0=c_0 xV\log U/U$ with a fixed allowable positive
+$c_0$ and its weights from Section 8. Truncate each weight to $|n|\le y_a$
+and normalize. By (6.5), before normalization the sum in
+\eqref{eq:sum} is asymptotic to $\tau u x/(2V^r)$ with $u\asymp\log r\asymp U$.
+Truncation removes none of these terms since $2r^2 x<y_A\le y_a<y_0$
+eventually. The total truncated mass for each $p$ is
+$(1+o(1))\tau y_a/V^r$ uniformly. Indeed, in the proof of (6.4) in
+Section 8 apply (7.6) with scale $2\lfloor y_a\rfloor$ and translate
+the tuple by $-3\lfloor y_a\rfloor$. The weight in (7.4) translates
+with the forms, whose local root counts and coincidences are unchanged.
+The parameter $R=(x/4)^{1/9}$ is in the allowed interval for
+$\theta=1/3$, the tuple size is at most $(\log(2\lfloor y_a\rfloor))^{1/5}$,
+and all coefficients are of polynomial size. The underlying set is
+$\mathbb Z$ and the tested subset of prime forms is empty, so no
+prime-distribution hypothesis is needed for this mass estimate.
+The weight function and integrals in Theorem 6 depend only on the tuple
+size, and the singular series is unchanged. The bounded number of
+endpoint terms cost $x^{1/3+o(1)}$ by (6.7).
+This gives the stated mass by (8.2). Since $\tau\ge x^{-o(1)}$ and
+$V^r=x^{o(1)}$, the atom bound follows from (6.7).
+
+\section{Conditional coverage}
+For any list of $t\le 3r$ distinct integers of absolute value $\le x^3$
+the probability that all survive is
+\[
+ (1+O(V^{-15}))\sigma^t.
+\]
+Indeed each local factor is $1-\nu_s/s$ with $\nu_s$ the number of
+residue classes met. The logarithm of its ratio to $(1-1/s)^t$ is
+$(t-\nu_s)/s+O(t^2/s^2)$. Each pairwise difference has $O(V)$
+prime divisors, so summing the error gives $O(t^2 V/v)$.
+Consequently, conditional on survival of any fixed list, the same
+estimate with the count of new points holds when the combined list
+has at most $3r$ entries.
+
+Given the medium classes, put
+\[
+ T_{p,a}(n)=\{a(n+d_jp):1\le j\le r\},\qquad
+ X_{p,a}=\sum_n\rho_{p,a}(n)\mathbf1_{\{T_{p,a}(n)\text{ all survive}\}} .
+\]
+For each $p\in\mathcal P$ choose a color $a$ with probability
+$\lambda_a=1/(a\sum_{b\le A}1/b)$. If $X_{p,a}>2\sigma^r$ take the
+empty edge. Otherwise select $n$ with subprobability
+\[
+ \frac{\rho_{p,a}(n)}{2\sigma^r}
+ \mathbf1_{\{T_{p,a}(n)\text{ all survive}\}},
+\]
+assigning unused probability to the empty edge. Take as edge the
+vertices of color $a$ in $T_{p,a}(n)$. They lie in the class $an\bmod p$.
+Discard the edge if this class equals any $t_i\bmod p$ or if $p=Z$.
+An outcome with a nonempty edge gives an admissible class by setting
+$-qb=an\bmod p$. The construction defines distributions only.
+The eventual selection of edges will use a covering theorem.
+
+Fix $h=aP$ and condition on its survival. For brevity set
+$m_{pj}=\rho_{p,a}(P-d_jp)$, $T_{pj}=T_{p,a}(P-d_jp)$ and
+$K=\sum_{p,j}m_{pj}\asymp xU/y_a$. Consider
+\[
+ Y_h=\sum_{p,j}m_{pj}\mathbf1_{\{T_{pj}\text{ all survive}\}}.
+\]
+Its conditional mean is $(1+O(V^{-15}))K\sigma^{r-1}$.
+Two sets with different primes intersect only at $h$, since any other
+intersection would equate nonzero shift differences times distinct
+primes larger than $2r^2$. The total weight of ordered pairs with the
+same prime is at most $K r x^{-2/3+o(1)}$ by \eqref{eq:atom}.
+Since $\sigma^{-r}=x^{o(1)}$ and $K=x^{o(1)}$ with $1/K=x^{o(1)}$,
+the conditional second moment is at most
+$(1+O(V^{-15}))K^2\sigma^{2r-2}$. Thus outside conditional probability
+$O(V^{-15})$ we have $Y_h\ge 3K\sigma^{r-1}/4$.
+
+We must control the discarded mass. Conditional on survival of any
+one $T_{pj}$, the first two moments of $X_{p,a}$ are
+$(1+O(V^{-15}))\sigma^r$ and $(1+O(V^{-15}))\sigma^{2r}$.
+Indeed, in one or two independent draws of $n$ from $\rho_{p,a}$,
+the probability of any intersection of the resulting lists with the
+fixed list or each other is $O(r^2 x^{-2/3+o(1)})$. For the other
+draws apply the list estimate conditionally. This proves by Chebyshev
+that $X_{p,a}>2\sigma^r$ with conditional probability $O(V^{-15})$.
+By summing over $p,j$, given survival of $h$ the expected loss from
+this rule is $O(V^{-15}K\sigma^{r-1})$. Markov's inequality bounds the
+chance of losing more than $K\sigma^{r-1}/8$ by $O(V^{-15})$.
+Finally, only $k+1$ primes can be forbidden for this vertex, since
+each nonzero $h-t_i$ has size below $(x/2)^2$. Their total weight is
+at most $(k+1)r x^{-2/3+o(1)}=o(K\sigma^{r-1})$.
+
+We conclude that except with conditional probability $O(V^{-15})$,
+the sum over the covering primes of the conditional edge inclusion
+probabilities at $h$ is at least
+\[
+ \frac{\lambda_a K}{4\sigma}
+ \gg \frac{x U}{M(\log U)\sigma}\gg\frac{1}{c}.
+\]
+The incidences for a fixed $p$ use distinct values $P-d_jp$, justifying
+the summation over $j$. Choose $c$ small enough that this lower bound
+exceeds 3. The expected number of surviving vertices failing this
+bound is $O(M V^{-15})=o(x/V)$.
+
+\section{Selecting compatible classes}
+Choose a realization of the medium classes with at most $C c xU/V$
+vertices for an absolute $C$, and with total cost from the replacement
+loss, the two survivor tails, and the exceptional vertices $o(x/V)$.
+Such a realization exists by Markov's inequality, since the count bound
+can hold with probability at least $1/2$ and all the cost bounds hold
+with probability tending to one after a suitable little-oh relaxation.
+Remove the exceptional vertices. In each random edge thin each remaining
+vertex $h$ independently with retention probability $3/D_h$, where $D_h$
+is the sum of its inclusion probabilities before thinning. The sum
+becomes exactly 3. Each possible edge still lies in an admissible class.
+
+Apply FGKMT Corollary 4 to these distributions with parameter $x$.
+There are at most $x$ covering primes. Edge size is at most
+$r=O(V\log U/U^2)$. Each inclusion probability is at most
+$r x^{-2/3+o(1)}/(2\sigma^r)\le x^{-3/5}$.
+Two distinct vertices lie in a common class for at most one covering
+prime, since their difference is smaller than $(x/2)^2$. Thus the
+codegree is at most $x^{-3/5}$. The constant 3 exceeds
+$(5/4)\log5$. For more than $U^3$ remaining vertices take
+$m=\lfloor\log U/\log5\rfloor$ in that corollary. There is a selection
+of edges leaving at most $10C c x/V$ vertices uncovered. The
+support condition (each selected edge is possible or empty) follows
+from Theorem 3(a) used in its proof. If there are at most $U^3$
+vertices, omit this selection and cover them individually.
+
+There are asymptotically $x/(6V)$ reserved primes in $(x/3,x/2]$.
+Reduce the absolute $c$ in advance so that $10Cc<1/12$.
+Assign a different reserved prime to each remaining vertex, prescribing
+$-qb=h\bmod p$. At most $k$ primes are forbidden for each vertex since
+$|h-t_i|<(x/3)^2$, so a greedy assignment works. Complete empty or
+unused choices admissibly and repair the medium classes as specified.
+All prescriptions combine by the Chinese remainder theorem.
+The reciprocal cost of all covered offsets is at most $M/v$.
+Adding the previously bounded exceptional costs proves the theorem.
+\hfill$\square$
+\end{document}
+
+
