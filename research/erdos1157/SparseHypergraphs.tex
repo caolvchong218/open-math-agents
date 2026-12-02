@@ -1,0 +1,147 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\hypersetup{pdftitle={Exact local sparsity bounds and typical extremal hypergraphs},pdfauthor={Codex}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small Extremal hypergraphs under local sparsity constraints}\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\small\thepage}\setlength{\headheight}{15pt}
+\linespread{1.14}\setlength{\parskip}{.25em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\par\noindent{\Large\bfseries #1}\par\vspace{.55em}}
+\newcommand{\subt}[1]{\par\vspace{.4em}\noindent{\large\bfseries #1}\par\nobreak}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\g}{\gcd}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact local sparsity bounds and\\[.18em] typical extremal hypergraphs\par}
+\vspace{.55em}
+AI-assisted research draft \quad 2 December 2026
+\end{center}
+\noindent\textbf{Abstract.} We determine the maximum number of edges in a simple $r$-uniform hypergraph in which every $s$ edges cover more than $(r-1)s+t$ vertices, for $1\le t<s$. A component criterion gives the exact answer and describes all extremizers for large orders. We count the labeled extremizers asymptotically and the unlabeled ones by an eventual quasipolynomial. The case of ordinary graphs in the edge formula is known.
+
+\subt{1\quad Statements}
+Fix integers $r,s\ge2$, $1\le t<s$, and set
+\[
+d=r-1,\quad k=ds+t,\quad s-1=qt+a,\quad 0\le a<t,\quad D=dq+1.
+\]
+In particular $q\ge1$. For $n\ge k$ let $f(n)$ be the maximum number of edges of an $n$-vertex simple $r$-uniform hypergraph in which every $k$ vertices span fewer than $s$ edges. Equivalently every $s$ edges cover more than $k$ vertices. Call this condition admissibility. A tree is a connected hypergraph whose incidence graph is acyclic. Isolated vertices are trees with zero edges.
+
+\begin{theorem}
+For every $n\ge k$,
+\[
+f(n)=\left\lfloor \frac{qn+a}{D}\right\rfloor .
+\]
+\end{theorem}
+
+Put $\Delta=qn+a-D f(n)$, $Q=a(D+d)+\Delta(D-d)$ and $\ell=(n-Q)/D$. Write $v_j=dj+1$ and $b_j=v_j^{j-2}/(j!(d!)^j)$, including $b_0=1$.
+
+\begin{theorem}
+For fixed $r,s,t$ and sufficiently large $n$, a uniformly chosen labeled extremizer has, with probability $1-O(1/n)$, precisely $\ell$ trees of $q$ edges, $a$ trees of $q+1$ edges and $\Delta$ trees of $q-1$ edges. Its component shapes are unrestricted. The total number of labeled extremizers is
+\[
+(1+O(1/n))\,\frac{n!\, b_q^\ell b_{q+1}^a b_{q-1}^\Delta}{\ell!\,a!\,\Delta!}.
+\]
+The number up to isomorphism is eventually quasipolynomial in $n$, of degree $g_q-1$ and period dividing $D$, where $g_q$ counts isomorphism types of $q$-edge $r$-uniform trees.
+\end{theorem}
+
+These results concern one parameter range of Erdős problem 1157. For $r=2$, Theorem 1 is the graph formula recorded and reproved by Wang and Liu in their Theorem 4. The present argument does not address the denser ranges of the Brown--Erdős--Sós problem.
+
+\newpage
+\sect{2\quad The component criterion}
+Write $E$ for the total number of edges. Let the tree components, isolated vertices included, have edge counts $e_1\ge\cdots\ge e_c\ge0$. Pad the sequence by zeros past $c$. Each tree has $de_i+1$ vertices. For each nontree component $C$ let $e(C),v(C)$ count its edges and vertices. Put
+\[
+\delta_C=de(C)-v(C),\qquad
+\delta=\sum_C\delta_C,\qquad E_0=\sum_C e(C).
+\]
+The incidence graph has $re(C)$ edges and $v(C)+e(C)$ vertices. It is connected with a cycle, so $\delta_C\ge0$. In particular
+\[
+n=dE+c-\delta.
+\]
+
+\subt{Exact test for admissibility}
+We claim that admissibility is equivalent to
+\[
+E_0+\sum_{i=1}^{t+\delta}e_i\le s-1.
+\tag{1}
+\]
+Within a component any nonempty selection of edges can be extended to the full component one edge at a time, each new edge meeting those accumulated so far. This introduces at most $d$ vertices per step. Thus $j>0$ edges from a tree cover at least $dj+1$ vertices, and $j>0$ edges from $C$ cover at least $dj-\delta_C$ vertices. Any $s$ edges meeting $u$ trees therefore cover at least $ds+u-\delta$ vertices. Under (1) they must meet at least $t+\delta+1$ trees, proving sufficiency.
+
+Conversely, a connected partial selection of any size $j\ge1$ up to the component size can be grown from a single edge and covers at most $dj+1$ vertices. If $E_0\ge s$, use complete nontree components and at most one partial component to reach $s$ edges, covering at most $ds+1\le k$ vertices. If $E_0<s$ and (1) fails, take all nontree components and then use the first $t+\delta$ trees to obtain $s-E_0$ more edges, with at most one partial tree. The vertex count is at most $ds-\delta+(t+\delta)=k$.
+
+\subt{Proof of Theorem 1}
+If $E\ge s$, (1) implies $c>t+\delta$ and $e_{t+\delta}\le q$. Hence
+\[
+E\le s-1+(c-t-\delta)q=a+q(c-\delta)=a+q(n-dE).
+\]
+If $E<s$ the same upper bound on $E$ holds because the proposed formula already equals $s-1$ at $n=k$.
+
+To attain the formula, write $E=\lfloor(qn+a)/D\rfloor$. Use one tree of $q+a$ edges, then trees of $q$ edges and at most one smaller tree until there are $E$ edges. This works since $E\ge s-1\ge q+a$. The number of nonempty trees is $\lceil (E-a)/q\rceil\le n-dE$. Add isolated vertices to reach $n$. The $t$ largest trees have at most $qt+a$ edges in total. A tree of any positive size is available by joining edges at one common vertex with all other vertices private.
+
+\newpage
+\sect{3\quad The bounded exceptional part}
+Let $E=f(n)$ and define the excess and shortfall of tree sizes relative to $q$ by
+\[
+A=\sum_{i=1}^c(e_i-q)_+,\qquad B=\sum_{i=1}^c(q-e_i)_+,
+\]
+where $x_+=\max(x,0)$. The vertex identity and the sum of tree sizes give
+\[
+\Delta=a-E_0-q\delta-A+B.
+\tag{2}
+\]
+This identity holds for any hypergraph with $E=f(n)$ edges.
+
+For an admissible extremizer, $E_0<s$ and $\delta\le dE_0$. Fewer than $t$ trees can have more than $q$ edges, by (1) and $t(q+1)>s-1$. All excess is therefore included in (1), and $A\le s-1$. Equation (2) bounds $B$ as well. Since $c=n-dE+\delta=n/D+O(1)$, all but $O(1)$ trees have exactly $q$ edges. The largest $t+\delta$ trees thus include every oversized tree and no undersized one for large $n$. Criterion (1) becomes
+\[
+E_0+q\delta+A\le a.
+\tag{3}
+\]
+In fact (3) always suffices for (1) by bounding the sum of the largest tree sizes by $q(t+\delta)+A$. Consequently (3) characterizes admissibility among hypergraphs with $f(n)$ edges for sufficiently large $n$. Equations (2) and (3) give $B\le\Delta$.
+
+\subt{How many exceptional vertices?}
+Remove all trees of $q$ edges. Call the remaining hypergraph the core and its order $V$. An oversized tree of $q+j$ edges occupies $D+dj\le(D+d)j$ vertices. An undersized tree of $q-j$ edges occupies $D-dj\le(D-d)j$ vertices. Equality in either bound requires $j=1$. Thus
+\[
+\begin{aligned}
+V&\le dE_0-\delta+(D+d)A+(D-d)B\\
+ &\le Q-DE_0-\big(1+q(D+d)\big)\delta\le Q.
+\end{aligned}
+\]
+Here $D-d>0$. Equality requires $E_0=\delta=0$, $A=a$, $B=\Delta$ and only unit deviations in tree sizes. Conversely all such choices satisfy (3).
+
+Each removed tree occupies $D$ vertices, so $V\equiv n\pmod D$. Also
+\[
+qQ\equiv -a+\Delta\equiv qn\pmod D,\qquad \g(q,D)=1.
+\]
+Thus $V=Q$ is attainable for large $n$ by filling the remaining $\ell$ tree slots. Its edge count is $q\ell+(q+1)a+(q-1)\Delta=(qn+a-\Delta)/D=f(n)$. Every other core has $V=Q-jD$ for a positive integer $j$. The maximal value $Q$ depends only on the residue of $n$ modulo $D$.
+
+\newpage
+\sect{4\quad Counting extremizers}
+A labeled $r$-uniform tree with $j$ edges uses $v_j=dj+1$ vertices. The number of possible trees on a fixed label set of this size is $v_j!\,b_j$. This is the usual hypertree enumeration, obtained for instance from Lavault's Theorem 1 for one rooted tree by dividing by $v_j$. For $j=0$ there is one isolated vertex.
+
+\subt{Labeled hypergraphs}
+Label the components having the maximal core order in Section 3. The multinomial choices of vertex blocks and the tree counts give exactly
+\[
+n!\frac{b_q^\ell b_{q+1}^a b_{q-1}^\Delta}{\ell!\,a!\,\Delta!}.
+\]
+Dividing by the component-count factorials removes the order among components of the same size.
+
+For any other fixed core up to isomorphism, of size $V=Q-jD$, its completions number
+\[
+\frac{n!}{|\operatorname{Aut}(C)|}\frac{b_q^{\ell+j}}{(\ell+j)!},
+\]
+where $C$ denotes that core. The formula follows by first labeling the core and then filling with $q$-edge trees. Relative to the preceding main count this is $O(n^{-j})$, since $j$ is bounded and $\ell\sim n/D$. There are only boundedly many possible cores, as $Q$ is bounded independently of $n$. Summation proves both the asymptotic count and the probability in Theorem 2.
+
+\subt{Unlabeled hypergraphs}
+Fix a residue of $n$ modulo $D$. The finite list of possible cores eventually stabilizes. Indeed, adding a $q$-edge tree increases the vertex count by $D$ and the target edge count by $q$, and does not affect (3). Removing such a tree reverses this step when $n$ is large enough. A fixed core of size $V$ has exactly
+\[
+\binom{(n-V)/D+g_q-1}{g_q-1}
+\]
+unlabeled completions, since the remaining components form a multiset of tree types. Summing these polynomials gives degree $g_q-1$ with positive leading coefficient on every residue class. This completes the proof.
+
+\subt{Sources and scope}
+\small\noindent\href{https://www.erdosproblems.com/1157}{Erdős problem 1157, statement and historical references.}\par
+\noindent\href{https://doi.org/10.3390/axioms13080544}{L. Wang and S. Liu, \emph{One Turán Type Problem on Uniform Hypergraphs}, Axioms 13 (2024), 544.} In Theorem 4 substitute $(k,t+1,n)$ for their $(n,m,p)$. Their quotient and remainder become $q+1,a$.\par
+\noindent\href{https://arxiv.org/pdf/1110.0204\#page=5}{C. Lavault, \emph{A note on Prüfer-like coding and counting forests of uniform hypertrees}, Theorem 1.}\par
+\noindent These are written arguments without a claim of priority, formal verification or independent peer review.
+\end{document}
