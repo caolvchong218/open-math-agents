@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\Large The cost of taking positive parts of differences}\\[4pt]
+Erd\H{o}s problem 539 \quad AI-assisted research draft, 2 December 2026
+\end{center}
+
+For $A\subset\R^d$ finite and nonempty put $D(A)=\{(x-y)_+:x,y\in A\}$, where the positive part is taken coordinatewise. For sets of $n$ distinct positive integers minimize the number of distinct values $a/\gcd(a,b)$ over ordered pairs, and call the minimum $h(n)$. We give a dimension-uniform argument for the following estimates. All logarithms below are to base two.
+
+\begin{theorem}
+For absolute $0<c<C$ and all sufficiently large $n$,
+\[
+ \sqrt n\,2^{c\sqrt{\log n}}\le h(n)\le \sqrt n\,2^{C\sqrt{\log n}}.
+\]
+The same conclusion holds when zero is allowed. Moreover for each fixed $d\ge1$ the least possible $|D(A)|$ at $|A|=n$ is $\Theta_d(n^{\beta_d})$, even if the upper examples are required to have nonnegative integer coordinates, where
+\[
+ \beta_1=1,\qquad
+ \beta_d=\min_{a+b=d,\ a,b\ge1}
+ \frac{\beta_a+\beta_b}{1+\beta_a+\beta_b}.
+\]
+In particular $\beta_d\ge d/(2d-1)$, with equality for powers of two. The first four exponents are $1,2/3,5/8,4/7$.
+\end{theorem}
+
+\paragraph{Scope and prior work.}
+\href{https://doi.org/10.1017/S0963548308009139}{Holzman, Lev and Pinchasi (2008)} report the sharp two-dimensional exponent of Granville and Roesler and give lower exponents $3/5$ and $6/11$ in dimensions three and four (with a logarithmic loss in dimension four). The unrestricted upper bound is due to
+\href{https://arxiv.org/pdf/2607.09474}{ProofCouncil, Appendix A}.
+\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{Kenta Kitamura} used weak polynomial Freiman--Ruzsa (PFR) and a geometric induction to establish $h(n)/\sqrt n\to\infty$. We retain his reduction and quantify the geometry using both directions from one anchor. We adapt the ProofCouncil construction to unequal dimensions to obtain matching fixed-dimensional exponents. The unrestricted estimates determine the order of $\log(h(n)/\sqrt n)$. They leave a gap in $h(n)$ itself and do not provide a formula up to a constant factor. This draft has not undergone peer review or formal verification. We make no claim of priority.
+
+\section*{1. Two counts at one anchor}
+For $z\in A$ put
+\[
+ T_\pm(A,z)=|\{(\pm(x-z))_+:x\in A\}|,\quad
+ R(A,z)=\sqrt{T_+(A,z)T_-(A,z)},\quad R(A)=\max_{z\in A}R(A,z).
+\]
+Then $|D(A)|\ge R(A)$. The distinct signs allow the geometry of the two projections to be treated symmetrically.
+
+\begin{theorem}
+With $n=|A|$ and $d\ge1$,
+\[
+ \log R(A)\ge\beta_d\log n-E_d(n),\quad
+ E_d(n)=10d+10\log(2d)\log(4+\log n).
+\]
+\end{theorem}
+
+\begin{proof}
+Induct on $d$. In one dimension use a median, which gives both counts at least $n/2$. We will use the induction hypothesis also for many anchors at once. In any set $V$ of size $t$ in a smaller dimension $b$, at least half the points satisfy
+\[
+ R(V,v)\ge (t/2)^{\beta_b} 2^{-E_b(n)}
+\]
+if $t\le n$. Otherwise apply the induction hypothesis to the subset of failing points, using monotonicity of the counts under inclusion.
+
+Reflect $A$ globally if necessary so that a subset $A_0$ of size at least $n/2$ satisfies $T_+(A,z)\ge T_-(A,z)$ throughout. Partition its ordered pairs according to the signs of the coordinate differences, assigning ties arbitrarily. Some one of the $2^d$ patterns occurs at least $|A_0|^2/2^d$ times. Reversing every pair in that class interchanges the two sides of the pattern, still with weak inequalities. If a side is empty, orient all coordinates negatively. Some anchor then has at least $n/2^{d+1}$ distinct negative differences, proving the bound.
+
+Otherwise orient the pairs so that the positive side has dimension $a$ and the negative side dimension $b$ with $\alpha=\beta_a\ge\beta_b=\gamma$. Some anchor $z\in A_0$ sees a cell $B\subset A_0$ of size $N\ge n/2^{d+1}$ in this weak orthant. Split its coordinates into $u$ and $v$ on these two sides. Then
+\[
+ |\pi_u B|\le P:=T_+(A,z),\qquad |\pi_v B|\le Q:=T_-(A,z),
+ \qquad P\ge Q,\quad PQ\le R(A)^2 .
+\]
+Indeed each projection can be read from the corresponding positive part and the anchor.
+
+Keep fibers $V_u=\{v:(u,v)\in B\}$ of size at least $N/(2P)$, retaining at least $N/2$ pairs. At least $N/4$ pairs have $v$ good in their fiber by the many-anchor observation. Some $v_*$ is therefore good in at least $N/(4Q)$ fibers, with
+\[
+ R(V_u,v_*)\ge M:=(N/(4P))^\gamma 2^{-E_b(n)} .
+\]
+Group these fibers by $\lfloor\log T_+(V_u,v_*)\rfloor$. For some set $U$ of at least $N/(4Q(1+\log n))$ first coordinates the group is constant, say $j$. Throughout $U$ the two fiber counts are bounded below by $2^j$ and $M^2/2^{j+1}$ respectively.
+
+Choose $u_*$ achieving $R(U)$. For each distinct first-block positive difference from $u_*$ choose one realizing $u$ and vary $v$ in its fiber. This gives at least $2^j$ distinct second-block differences from $v_*$ for each first-block label. Do the same for negative differences, using the other bound. The anchor $(u_*,v_*)$ belongs to $B$. Taking a geometric mean yields
+\[
+ R(A)\ge R(U)\, M/\sqrt2
+ \ge 2^{-E_a(n)-E_b(n)-1/2}
+ \left(\frac N{4Q(1+\log n)}\right)^\alpha
+ \left(\frac N{4P}\right)^\gamma .
+\]
+Since $\alpha\ge\gamma$ and $P\ge Q$, we have $Q^\alpha P^\gamma\le R(A)^{\alpha+\gamma}$. Writing $S=\alpha+\gamma$ gives
+\[
+ (1+S)\log R(A)\ge S\log n-E_a(n)-E_b(n)-1/2
+  -S(d+3)-\alpha\log(1+\log n).
+\]
+Now $1<S\le2$ by induction on the defining recursion, and $\log(2a)+\log(2b)\le2\log d$. Hence the total loss on the right is at most $(1+S)E_d(n)$. Since $S/(1+S)\ge\beta_d$, the result follows.
+\end{proof}
+
+The function $x/(2x-1)$ is convex for $x\ge1$. Consequently $\beta_a+\beta_b\ge d/(d-1)$ by induction and convexity. This proves the stated lower estimate for $\beta_d$. Repeated equal splits attain it for powers of two.
+
+\newpage
+\section*{2. Removing the dimension}
+Map each positive integer to its prime-exponent vector, keeping only the finitely many primes used. Call the resulting set $F$, so $|F|=n$ and the number of cofactors equals $q=|D(F)|$. A full difference is the difference of its two positive parts in opposite directions. Thus $|F-F|\le q^2=Kn$, where $K\ge1$.
+
+Use the \href{https://teorth.github.io/pfr/docs/PFR/WeakPFR.html}{weak PFR theorem over the integers} in the difference-set form used by Kitamura. Some $F'\subset F$ has size at least $n K^{-17}$ and affine dimension $d\le40\log K$. Selecting $d$ original coordinate functionals independent on the direction space gives a projection injective on $F'$. This projection commutes with taking positive parts, so the projected set has at most $q$ positive differences.
+
+Write $L=\log n$, $t=\log K$. If $t\le\sqrt L/1000$, then $|F'|>1$ for large $L$ and hence $1\le d\le0.04\sqrt L$. The geometric bound gives
+\[
+ \frac{L+t}{2}=\log q\ge
+ \frac{L}{2}+\frac{L}{4d}-17t-10d-O((\log L)^2).
+\]
+This is impossible for large $L$ since $L/(4d)\ge6.25\sqrt L$.
+Therefore $t>\sqrt L/1000$ for large $L$. Removing zero, if present, loses only one point and cannot increase the count. This proves the lower estimate in both conventions.
+
+\section*{3. Matching the exponents}
+We give the construction to explain the dimension dependence. Given finite integer sets $U,V$ in dimensions $a,b$, take $J$ translates
+\[
+ (u+jM\mathbf1_a,\ v-jM\mathbf1_b),
+ \qquad u\in U,\ v\in V,\quad 0\le j<J ,
+\]
+where $M$ exceeds all coordinate diameters. The copies are disjoint. For positive differences between copies only one block survives, and for a fixed nonzero difference of the levels its possibilities are bounded by the ordinary difference count for that block. Hence the new set $A$ satisfies
+\begin{align*}
+ |D(A)|&\le |D(U)|\,|D(V)|+(J-1)(|U-U|+|V-V|),\\
+ |A-A|&\le(2J-1)|U-U|\,|V-V|.
+\end{align*}
+
+In fixed dimension construct size $n$ with $|D|\ll_d n^{\beta_d}$ and $|A-A|\ll_d n$ by induction, starting with intervals. Use a minimizing split and $S=\beta_a+\beta_b$. Take $U,V$ each of size $k=\lceil n^{1/(1+S)}\rceil$ by induction, and $J=\lceil k^{S-1}\rceil$. There are at least $n$ points and $O_d(n)$ in all. The displayed bounds give $O_d(k^S)$ positive differences and $O_d(n)$ ordinary differences. Trim and translate to nonnegative coordinates.
+
+For uniform constants let $d$ be a power of two and start from an interval of size $m\ge2$. Always take two identical copies of the previous set and $J=m$. At dimension $d$ the size is $m^{2d-1}$, the ordinary difference count at most $2^{2d-1}m^{2d-1}$, and the positive count at most $4^{2d-1}m^d$. These bounds follow by induction directly from the two inequalities. Choose $\sqrt{\log n}\le d<2\sqrt{\log n}$ and $m=\lceil n^{1/(2d-1)}\rceil$. Trim to $n$ points and translate before converting the coordinates to exponents of distinct primes. The bound $4^{2d-1}m^d\le 2^{O(\sqrt{\log n})}\sqrt n$ completes the proof.
+\newpage
+\section*{4. Removing the logarithmic loss in fixed dimension}
+We now prove $|D(A)|\gg_d n^{\beta_d}$ by a second induction. Its constants need not be uniform. Use
+\[
+ S(A,z)=\min(T_+(A,z),T_-(A,z)),\qquad S(A)=\max_{z\in A}S(A,z).
+\]
+We show $S(A)\gg_d n^{\beta_d}$. Again a median suffices for $d=1$. Reflect if necessary and take $A_0$ of size at least $n/2$ such that $T_+(A,z)\le S(A)$ for every $z\in A_0$.
+
+There are two endpoints $x,y\in A_0$ such that their closed coordinate box contains $\gg_d n$ points of $A_0$. Indeed, in any ordering of $2^{2^d}+1$ points, successive applications of the Erd\H{o}s--Szekeres monotone subsequence theorem in the $d$ coordinates leave three points monotone in each coordinate (directions may differ and ties are allowed). The middle point lies in the box of the outer two. For $|A_0|$ large, count subsets of this fixed size and divide by the maximum number of them containing a given triple. There are $\gg_d n^3$ such triples, so averaging gives the endpoints. For bounded $n$ reduce the final constant, since $S(A)\ge1$.
+
+Split coordinates by $x_i\le y_i$ and $x_i>y_i$. In the cell $B$ of points in the box, the first projection has size at most $T_+(A,x)$ and the second at most $T_+(A,y)$. Thus both sizes are bounded by $S(A)$. If one block is empty the conclusion follows directly. Otherwise let the dimensions be $a,b$.
+
+Repeat the fiber selection of Section 1 with $N=|B|\gg_d n$ and both caps equal to $S(A)$. Induction applied to subsets of half the fiber guarantees that at least half its anchors give \emph{both} counts $\gg_d |V_u|^{\beta_b}$. Thus some common $v_*$ is good in a set $U$ of $\gg_d n/S(A)$ fibers each of size $\gg_d n/S(A)$. No grouping by count is needed. Choose $u_*$ with both counts in $U$ at least a constant times $|U|^{\beta_a}$ by induction. Counting distinct labels from $(u_*,v_*)$ for each sign as before gives
+\[
+ S(A)\gg_d (n/S(A))^{\beta_a+\beta_b}.
+\]
+This proves the claim by the defining recursion. Together with Section 3 it gives the asserted fixed-dimensional order. The box argument incurs a very large cost with increasing dimension, which is why Section 2 uses the first induction.
+\end{document}
+
