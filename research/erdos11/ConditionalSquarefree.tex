@@ -1,0 +1,202 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.08}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\hypersetup{pdftitle={A conditional exceptional set bound for squarefree shifts by powers of two}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A conditional exceptional set bound for\\[3pt]
+squarefree shifts by powers of two}\\[10pt]
+\small AI-assisted research draft \quad December 2026
+\end{center}
+
+\begin{abstract}
+Assume that the sum over odd primes $p$ of $1/\ord_{p^2}(2)$ is less than one. Outside at most $X^{3/5+o(1)}$ odd integers $n\le X$, there are $\gg\log n$ representations of $n$ as a positive squarefree integer plus a positive power of two, and $\gg(\log n)^2$ with two distinct powers. A short argument gives exponent $2/3$. The refinement uses a uniform estimate for two large square divisors based on the approximate determinant method of Reuss. The hypothesis is unproved.
+\end{abstract}
+
+\section{Statement and comparison}
+
+Write $d_p=\ord_{p^2}(2)$ for odd primes $p$. Let $\log$ be natural and $\log_2$ denote the logarithm to base two. Fix $\delta=1/200$.
+
+\begin{theorem}\label{main}
+Suppose
+\begin{equation}\label{ass}
+ \sigma:=\sum_{p>2,\ p\ {\rm prime}} d_p^{-1}<1.
+\end{equation}
+For all but $X^{3/5+o(1)}$ odd integers $3\le n\le X$, there are at least $c\log n$ integers $1\le i\le\delta\log_2 n$ with $n-2^i$ positive and squarefree. For all but $X^{3/5+o(1)}$ such $n$, there are also at least $c'(\log n)^2$ pairs $1\le i<j$ with $n-2^i-2^j$ positive and squarefree. Here $c,c'>0$ may depend on $\sigma$.
+\end{theorem}
+
+Under \eqref{ass}, Granville and Soundararajan \cite[Proposition 2]{GS} give an $O(X/\log X)$ bound for odd integers without a one-power representation. Their deduction of Theorem~2 gives
+\[
+ \sum_{p>2}\frac1{p\,\ord_p(2)}<0.372.
+\]
+Here and below prime sums omit $2$. For a non-Wieferich prime $d_p=p\,\ord_p(2)$, and for a Wieferich prime $d_p=\ord_p(2)$. Thus their sufficient condition
+\[
+ \sum_{p^2\mid 2^{p-1}-1}\frac1{\ord_p(2)}\le\frac58
+\]
+implies $\sigma<0.997$. The numerical estimate is taken from \cite{GS}. The proof below uses only \eqref{ass}.
+
+The all-odd two-power variant of Erd\H{o}s problem 11 \cite{EP} permits equal or zero exponents. Our count uses distinct positive exponents but allows an exceptional set. Neither its emptiness nor its finiteness follows.
+
+\newpage
+\section{Many distinct square divisors}
+
+Work on $x\le n<2x$ with $x$ large. Put $L=\lfloor\delta\log_2 x\rfloor$, $\eta=(1-\sigma)/2$. If fewer than $\eta L$ shifts $n-2^i$, $1\le i\le L$, are squarefree, some odd prime square divides each of more than $(1-\eta)L$ shifts. The shifts are positive and odd. Assign \emph{one} such prime to each failing index. For each prime all assigned indices lie in one class modulo $d_p$, so it receives at most $1+L/d_p$ indices. There must be at least $\eta L$ distinct assigned primes. Moreover, any two distinct assigned primes come with distinct indices.
+
+\begin{lemma}\label{crt}
+Fix $1/2<\theta<1$. There are at most $x^{\theta+o(1)}$ integers in this interval for which the assigned primes have a subproduct $m$ satisfying
+\[
+ x^{1-\theta}\le m\le x^\theta .
+\]
+\end{lemma}
+\begin{proof}
+For squarefree $m$, the Chinese remainder theorem bounds the count by $L^{\omega(m)}(x/m^2+1)$, allowing any of the $L$ indices at each prime. For fixed $\varepsilon>0$ and $Z\le 2x$,
+\[
+ \sum_{m\le Z}\mu^2(m)L^{\omega(m)}
+ \le Z^{1+\varepsilon}\prod_{p}(1+L/p^{1+\varepsilon})
+ = Z^{1+\varepsilon}x^{o(1)}.
+\]
+Here $\mu$ is the M\"obius function and $\omega$ counts distinct prime factors. Indeed the logarithm of the product divided by $L$ tends to zero by dominated convergence, with majorant $p^{-1-\varepsilon}$. Summing on dyadic intervals $m\asymp Z$ costs $x^{O(\varepsilon)+o(1)}(x/Z+Z)$ per interval. Now let $\varepsilon$ be arbitrarily small.
+\end{proof}
+
+\paragraph{Elementary exponent $2/3$.}
+Each assigned prime is at most $\sqrt{2x}$. If one is at least $x^{1/3}$, it alone suffices in Lemma~\ref{crt}. Otherwise multiply distinct primes until first crossing $x^{1/3}$. Their total product exceeds this level since it is at least $\lfloor\eta L\rfloor!$. The first crossing stays below $x^{2/3}$.
+
+\paragraph{Reduction for exponent $3/5$.}
+Divide the assigned primes into four ranges separated by $x^{1/5}, x^{3/10}, x^{7/20}$. One range contains at least $\eta L/4$ primes. In the lowest range the same factorial argument and first crossing of $x^{2/5}$ work. In the second range the product of any two lies between $x^{2/5}$ and $x^{3/5}$. In either of the upper ranges choose two primes $d,e$ with their distinct indices. We must count
+\begin{equation}\label{eq}
+ e^2v-d^2u=h,\qquad d^2u,e^2v\asymp x,\qquad 0<|h|\le x^\delta ,
+\end{equation}
+where $u,v$ are positive integers and $h$ is the difference of the two powers. There are $O(L^2)$ choices of indices. For fixed indices each solution determines $n$.
+
+\newpage
+\section{Two square divisors with a varying shift}
+
+\begin{lemma}\label{pair}
+Uniformly in $0<|h|\le x^\delta$, equation \eqref{eq} with distinct primes $d,e$ has at most $x^{3/5+o(1)}$ solutions if either both exceed $x^{7/20}$ or both belong to $[x^{3/10},x^{7/20}]$. The comparison constants implicit in $\asymp$ are fixed.
+\end{lemma}
+
+\paragraph{Fixed cofactors.}
+For fixed $u,v$ there are $x^{o(1)}$ pairs $d,e$, uniformly. Indeed
+\[
+ (ve)^2-uv\,d^2=hv.
+\]
+If $uv$ is a square, factor the difference of squares and use the divisor bound. Otherwise $ve+d\sqrt{uv}$ is an algebraic integer in a real quadratic field of norm $hv$. In its maximal order there are at most $\tau(|hv|)$ ideals of norm $|hv|$, by factorization at each rational prime. Here $\tau$ is the divisor function. Generators of the same ideal differ by a unit. A positive real quadratic unit greater than one is at least $(1+\sqrt5)/2$, by its integral trace and norm $\pm1$. The displayed generators are positive and between $1$ and $x^{O(1)}$, so there are $O(\log x)$ per ideal. Distinct pairs give distinct generators. This proves the claim without a field-dependent constant. If both primes exceed $x^{7/20}$ then $u,v\ll x^{3/10}$, which proves the first case.
+
+\paragraph{The middle range.}
+We adapt Reuss \cite[\S2]{Reuss}. His theorem allows dependence on $h$. We supply the determinant and counting steps to retain uniformity. Work in dyadic boxes $d\asymp D$, $e\asymp E$ and take the endpoints within the stated range. Put
+\[
+ U=x/D^2,\quad V=x/E^2,\quad a=\frac{\log(DE)}{2\log x},\quad
+ \lambda=\frac98(1-a)^2+\frac1{100},\quad M=\lceil x^\lambda\rceil .
+\]
+Then $3/10\le a\le7/20$, $u\asymp U$ and $v\asymp V$. Split the range of $s=d/e$ into intervals of length $D/(EM)$ with left endpoints $s_0\asymp D/E$ on an equally spaced grid. Writing $t=v/u$, on each interval
+\begin{equation}\label{small}
+ s=s_0(1+\alpha),\qquad t=s_0^2((1+\alpha)^2+\beta),\qquad
+ |\alpha|\ll x^{-\lambda},\quad |\beta|\ll x^{-1+\delta}.
+\end{equation}
+The last bound follows from $t-s^2=h/(e^2u)$.
+
+The pairs $(d,e)$ are primitive. Set $g=(u,v)$, so $g\mid h$. We will use the primitive pair $(u',v')=(u/g,v/g)$ when counting points on auxiliary curves. Fixing $g$ costs at most $\tau(|h|)=x^{o(1)}$ possibilities. All coefficient heights below are polynomial in $x$ with absolute exponents once the auxiliary degree is fixed.
+
+\newpage
+\section{An auxiliary curve in each interval}
+
+Take a sufficiently large fixed integer $l$, common to all boxes, and $H=(l+1)^2$. Evaluate the $H$ monomials $s^i t^j$, $0\le i,j\le l$, at the solutions in one interval. We show that every $H$-row determinant vanishes.
+
+Clear denominators in each row by multiplying by $e^l u^l$. From each column factor out $s_0^{i+2j}$ as in \eqref{small}. The total scaling factor multiplying the resulting determinant of bounded polynomials in $\alpha,\beta$ is at most
+\[
+ O_l(1)(EU)^{lH}(D/E)^{3lH/2}
+ = O_l(1)(DEUV)^{lH/2}
+ = O_l(1)x^{(1-a)lH}.
+\]
+The cleared determinant is an integer. By multilinearity, expanding the remaining polynomial columns gives only determinants of distinct monomials $\alpha^i\beta^j$, since duplicates give zero. Each contributes $O_l(x^{-S_H})$, where $S_H$ sums the $H$ smallest weights $\lambda i+(1-\delta)j$ for nonnegative $i,j$, with multiplicity.
+
+Counting lattice points under a line gives
+\[
+ \#\{(i,j)\in\Z_{\ge0}^2:\lambda i+(1-\delta)j\le w\}
+ =\frac{w^2}{2\lambda(1-\delta)}+O(w+1)
+\]
+uniformly in $a$, by summing over $i$ and rounding each endpoint. Thus the $r$th weight is $\sqrt{2\lambda(1-\delta)r}+O(1)$ and
+\[
+ S_H=\frac{2\sqrt2}{3}\sqrt{\lambda(1-\delta)}\,H^{3/2}+O(H).
+\]
+Since $\lambda(1-\delta)>\frac98(1-a)^2$ with a fixed positive margin throughout the range, $S_H>(1-a)lH+1$ for fixed sufficiently large $l$. The integer determinant has absolute value less than one for large $x$.
+
+The cleared matrix therefore has deficient rank, also when it has fewer than $H$ rows. Minors of a maximal independent set of rows give a nonzero integer relation of height $x^{O_l(1)}$. Here height means maximum absolute coefficient. Homogenizing separately gives a polynomial in $(d,e)$ and $(u',v')$ of bidegree $(l,l)$ vanishing at all the solutions. Its primitive irreducible factors over $\mathbb Q$ are bihomogeneous, of bounded degrees and height $x^{O_l(1)}$. For the height assertion one may use Kronecker substitution with base exceeding the degree in each variable, followed by the usual univariate factor bound from Mahler measure.
+
+A rationally irreducible factor which splits geometrically contributes only $O_l(1)$ rational projective pairs. Each lies on distinct conjugate components, whose intersections are bounded by B\'ezout, for instance after dehomogenizing on the four affine charts. Primitive coordinates give only bounded sign choices. We handle absolutely irreducible factors next.
+
+\newpage
+\section{Counting primitive points}
+
+Use the lattice obtained by applying
+\[
+ (d,e)\longmapsto \big(M(d-s_0e)/D,\, e/E\big)
+\]
+to $\Z^2$. The points of interest map into a fixed bounded box. Write $P$ for the reciprocal length of a shortest nonzero lattice vector. The covolume is $M/(DE)$, so $P\gg\sqrt{DE/M}\gg1$ by Minkowski's theorem. A shortest vector is primitive. Extend it to a basis, reducing the other vector along the first until its parallel projection has length at most half that of the first. As the second vector is no shorter, the sine of the angle is at least $\sqrt3/2$. The integer coordinates $(w_1,w_2)$ of each point of interest in this basis are therefore $O(P)$ and remain primitive. All basis changes in integer coordinates have polynomial height. Indeed the shortest length is at least $\min(1/E,M/D)$, the second length is at most a constant times the covolume divided by the first length, and the original linear map and its inverse have polynomial size.
+
+For fixed $g$ and an absolutely irreducible factor of bidegree $(A,B)$, the number of solutions on the interval is
+\begin{equation}\label{cost}
+ \ll_\varepsilon x^\varepsilon P
+\end{equation}
+for every fixed $\varepsilon>0$. The factor now uses $(w_1,w_2)$ and $(u',v')$. If $A=0$, there are boundedly many primitive cofactor pairs, and the fixed-cofactor argument applies. If $B=0$, boundedly many $(d,e)$ occur. The original linear equation in $u,v$ has $O(1+x/(DE)^2)=O(1)$ solutions for each such pair since $(d,e)=1$.
+
+For $A\ge1$, $B\ge2$, use Heath-Brown \cite[Lemma 2]{HB}. For an absolutely irreducible integral form $G$ of bidegree $(A,B)$, his bound for primitive pairs with first coordinates of size $\le Z$ is
+\[
+ O_{A,B,\rho}\big(Z^{2/B+\rho}\|G\|^\rho\big)
+\]
+for every $\rho>0$, with no size restriction on the second pair. Since $P$ and the coefficient height $\|G\|$ are polynomially bounded, this gives \eqref{cost} by taking $\rho$ small enough.
+
+For $A\ge1$, $B=1$, write the relation as $F(w)u'+G(w)v'=0$ with relatively prime binary forms of degree $A$. Primitivity gives
+$q(u',v')=(G(w),-F(w))$ for a nonzero signed integer $q$. Its absolute value divides the nonzero homogeneous resultant of $F,G$. Indeed resultant identities put that resultant times a power of each coordinate in the ideal generated by $F,G$, and the coordinates are coprime. Thus there are $x^{o(1)}$ choices of $q$. Substitution gives
+\[
+ -e(w)^2F(w)-d(w)^2G(w)=qh/g .
+\]
+The left side is homogeneous of positive degree (or zero), and the right side is nonzero. This polynomial equation has $O_l(P)$ points in the box, by the elementary root bound on a Cartesian grid. Each determines $(u',v')$, proving \eqref{cost}.
+
+\newpage
+\section{Summation and the two-power consequence}
+
+Group intervals by $Z\le P<2Z$ dyadically. A shortest vector for such an interval has integer preimage $(r,q)$ satisfying
+\[
+ |q|\le E/Z,\qquad |r-s_0q|\le D/(MZ).
+\]
+The case $q=0$ is impossible for large $x$, since $M>D$ and $Z\gg1$. Choose the sign so $q>0$. For fixed $q$ there are $O(1+Dq/E)$ possible $r$ as $s_0$ varies. For fixed $r,q$ there are $O(1+E/(Zq))$ grid points $s_0$. Hence the number of intervals in the group is
+\[
+ \ll\sum_{1\le q\le E/Z}(1+Dq/E)(1+E/(Zq))
+ \ll \frac{E\log x}{Z}+\frac{DE}{Z^2}.
+\]
+Multiplying by \eqref{cost} and using $Z\gg\sqrt{DE/M}$ yields, after summing over groups, factors and $g$,
+\[
+ x^{o(1)}\big(E+\sqrt{DEM}\big).
+\]
+Here $x^{o(1)}$ means a bound $O_\varepsilon(x^\varepsilon)$ for every fixed $\varepsilon>0$. The exponent of the square-root term is at most
+\[
+ \max_{3/10\le a\le7/20}
+       \left(a+\frac9{16}(1-a)^2+\frac1{200}\right)+o(1)
+ <0.593
+\]
+for large $x$. Summing over dyadic boxes proves Lemma~\ref{pair}.
+
+\paragraph{Completion of Theorem~\ref{main}.}
+The four ranges now give an exceptional set of size $x^{3/5+o(1)}$ on each dyadic interval. Summing gives the first assertion, since $\eta L\gg\log n$. For the second take each integer $j$ between $2\delta\log_2 x$ and $\frac12\log_2 x$. The odd integer $n-2^j$ lies between $x/2$ and $2x$ for large $x$. For each $j$, translation gives at most $x^{3/5+o(1)}$ failures of the first assertion. Outside the union over these $O(\log x)$ choices, each $j$ gives $\gg\log x$ indices $i\le\delta\log_2(2x)<j$. Summing over intervals completes the proof.
+
+\paragraph{Status.}
+This AI-assisted argument is a research draft. It has not been formally verified or independently peer reviewed. No priority is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{GS} A.~Granville and K.~Soundararajan,
+\href{https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf}{A binary additive problem of Erd\H{o}s and the order of $2$ mod $p^2$} (1998), Proposition 2 and pp.~7--8 of the linked manuscript.
+\bibitem{EP} T.~F.~Bloom, \href{https://www.erdosproblems.com/11}{Erd\H{o}s problem 11}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/11.lean\#L69}{formal two-power statement}.
+\bibitem{Reuss} T.~Reuss, \href{https://arxiv.org/abs/1212.3150}{Pairs of $k$-free numbers, consecutive square-full numbers}, arXiv:1212.3150, \S\S2.1--2.3.
+\bibitem{HB} D.~R.~Heath-Brown, \href{https://arxiv.org/abs/1010.6217}{Square-free values of $n^2+1$}, arXiv:1010.6217, Lemma~2.
+\end{thebibliography}
+\end{document}

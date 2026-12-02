@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.12}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\hypersetup{pdftitle={Exceptional densities for squarefree shifts by powers of two}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exceptional densities for squarefree shifts\\[3pt]
+by powers of two}\\[10pt]
+\small AI-assisted research draft \quad December 2026
+\end{center}
+
+\begin{abstract}
+For one or two powers of two, the odd integers lacking a representation as a positive squarefree integer plus these powers have a natural density relative to the odds. The density is positive exactly when finitely many prime squares obstruct every shift on some residue class. Using finite computations on Wieferich primes and an exponential moment over residue classes, we bound the two exceptional densities by $10^{-20000}$ and $10^{-520000}$ respectively. We also obtain a nonconstant limiting law for the proportion of successful shifts, valid in short intervals, with mean $8/\pi^2$ and mass at zero equal to the exceptional density. Neither density is proved to vanish.
+\end{abstract}
+
+\section{Statements and scope}
+
+For $h=1,2$ let $\A_h$ be the set of sums of exactly $h$ powers $2^i$ with integer indices $i\ge0$, allowing repetition. Call an odd $n>1$ exceptional if $n-a$ is never positive and squarefree for $a\in\A_h$. Write $E_h(X)$ for the number of exceptions up to $X$. All densities use the odd integers as denominator.
+
+\begin{theorem}\label{main}
+The limits $\delta_h=\lim_{X\to\infty} 2E_h(X)/X$ exist. For each $h$, the density is positive if and only if some odd residue class modulo a finite product of prime squares including $4$ has the following property. For every $a\in\A_h$ at least one of those squares divides $n-a$ throughout the class. Moreover,
+\[
+ \delta_1<10^{-20000},\qquad \delta_2<10^{-520000}.
+\]
+The same numerical bounds apply to the upper relative densities of odd integers having fewer than $c_h(\log n)^h$ representations with distinct positive indices in increasing order, for some constants $c_h>0$.
+\end{theorem}
+
+The finite obstruction criterion does not require computation. The numerical bounds use a published prime search, a published sum estimate and a finite verification described in Sections~\ref{input} and~\ref{large}. The multiplicity constants may be extremely small. Sections~9--10 give the short-interval statements and limiting law. Section~8 gives a power-saving error term under the additional hypothesis that there are only finitely many Wieferich primes.
+
+Erd\H{o}s problem 11 and its two-power variant \cite{EP} seek conclusions for individual integers. Granville and Soundararajan \cite{GS} obtained a conditional $O(X/\log X)$ bound for one-power exceptions. Hercher \cite{Hercher} verified a finite range. We study limiting proportions without a conjecture about primes. A tiny positive limit is compatible with infinitely many exceptions, as is a limit of zero.
+
+\newpage
+\section{A finite approximation to the density}
+
+For real $z\ge3$ let $Q_z=\prod_{p\le z}p^2$. Call an odd residue class modulo $Q_z$ blocked if for every shift $a\in\A_h$ there is a prime $p\le z$ such that $n\equiv a\bmod p^2$. Let $b_h(z)$ be the proportion of blocked classes among the $Q_z/2$ odd classes. It is nondecreasing in $z$.
+
+Blocked classes consist entirely of exceptions, apart from the endpoint convention at $n=1$. For each other class fix one shift avoiding all these congruences. If $n$ exceeds the largest chosen shift $A_z$, failure of the representation requires $p^2\mid n-a$ for some $z<p\le\sqrt X$. For each such $p$ and each class, the Chinese remainder theorem gives at most $X/(Q_z p^2)+1$ candidates. Consequently
+\begin{equation}\label{approx}
+ b_h(z)-O(Q_z/X)
+ \le \frac{2E_h(X)}X
+ \le b_h(z)+\sum_{p>z}p^{-2}+O\left(\frac{A_z}{X}+\frac{Q_z}{\sqrt X}\right).
+\end{equation}
+If there are no unblocked classes take $A_z=0$. First fixing $z$ and then letting $z\to\infty$ proves
+\[
+ \delta_h=\sup_z b_h(z),\qquad 0\le\delta_h-b_h(z)\le\sum_{p>z}p^{-2}.
+\]
+This proves the criterion, since a class blocked by any finite list remains blocked on passing to $Q_z$ for large $z$.
+
+\paragraph{Size of the shifts.}
+For odd primes up to $z$ the sequence $2^i\bmod p^2$ has period dividing
+\[
+ P_z=\prod_{2<p\le z}p(p-1).
+\]
+Modulo four the residues stabilize from $i=2$ on. Thus indices $0,1,2,\ldots,P_z+1$ suffice to decide blocking, and $A_z\le h2^{P_z+1}$. By the prime number theorem, $P_z\le Q_z=\exp((2+o(1))z)$. Take $z=\frac13\log\log X$, so $A_z=X^{o(1)}$. The prime tail is $O(1/(z\log z))$ by partial summation. It follows that
+\[
+ \frac{2E_h(X)}X=\delta_h+
+ O\left(\frac{1}{\log\log X\,\log\log\log X}\right).
+\]
+This slow convergence estimate does not turn the limiting bounds into comparable bounds on ordinary computational ranges.
+
+\paragraph{An equivalent blocking test.}
+Let $b_h^+(z)$ denote the analogous blocked proportion using only positive indices, still allowing repetition. In fact $b_h(z)=b_h^+(z)$. Replace any zero index in a surviving tuple by $P_z$. All odd-prime residues are unchanged, and now the shift is even, so the square $4$ cannot block it.
+
+\newpage
+\section{Prime orders and finite inputs}\label{input}
+
+For odd primes write $t_p=\ord_p(2)$, $d_p=\ord_{p^2}(2)$. A Wieferich prime satisfies $p^2\mid 2^{p-1}-1$. It has $d_p=t_p$, whereas every other odd prime has $d_p=pt_p$, by lifting the order from $p$ to $p^2$. Write $\W$ for all Wieferich primes except $1093$ and $3511$. The argument uses
+\begin{equation}\label{inputs}
+ \sum_{p>2}\frac1{p t_p}<0.372,\qquad
+ p>B:=6\cdot10^{15},\quad d_p\ge D:=1207\quad(p\in\W).
+\end{equation}
+
+The first inequality is from Granville and Soundararajan \cite[p.~8]{GS}. Their computation groups terms by order up to $100$ and bounds the remaining sum by $(1+\log100)/100$. Regrouping the prime factors in the tables below by exact order and summing with rational arithmetic reproduces the subtotal $0.315862678476\ldots$. The sum of reciprocal orders for the two named Wieferich primes is $1/364+1/1755$. Dorais and Klyve \cite{DK} searched beyond $B$.
+
+\paragraph{Verification of the order cutoff.}
+For each integer $2\le d\le1206$, a Wieferich prime of order $d$ must have its square dividing $2^d-1$. For even $d$ it must also have its square dividing $2^{d/2}+1$, since $p\nmid2^{d/2}-1$. We used the factorizations reformatted by Wu \cite{Wu}, taking the plus entry for even $d$ when available and the minus entry otherwise.
+
+The companion \texttt{Orders.py} checks the input file hashes, the product of each factorization, and the repeated factors of exact order $d$. The exact-order test uses the proper divisors of $d$ and verifies $2^d\equiv1\bmod p^2$. The sole output pair is $(364,1093)$. Its generated script checks primality of all $4275$ distinct factors by \texttt{isprime} in PARI/GP 2.17.3 \cite{PARI}. The run completed with the marker \texttt{VERIFIED 4275}. Order one is impossible. This establishes the second cutoff in \eqref{inputs}, using computer arithmetic. The companion \texttt{Moment.py} checks the numerical inequalities below with integers and rational numbers.
+
+\paragraph{Two consequences.}
+Define
+\[
+ w=1-0.372-1/364-1/1755>0.624 .
+\]
+Also there are at most $\lfloor d/104\rfloor$ primes in $\W$ with $d_p=d$. Indeed their distinct squares divide $2^d-1$, and each exceeds $B^2>2^{104}$. No convergence of $\sum_{p\in\W}1/d_p$ is needed.
+
+\paragraph{Source of randomness.}
+Choose an odd class modulo $Q_z$ uniformly. Its residues modulo the odd prime squares are independent and uniform, by the Chinese remainder theorem. All probabilities below refer to this finite space. No independence of actual Wieferich primes is assumed.
+
+\newpage
+\section{A moment bound for one power}
+
+For odd $p\le z$ let $H_p=\langle2\rangle$ in $(\Z/p^2\Z)^\times$. A prime is active if $n\bmod p^2\in H_p$. It then blocks exactly one class of positive indices modulo $d_p$. Otherwise it blocks none. Its probability of being active is $d_p/p^2$.
+
+In a blocked class the densities of the sets of indices blocked by the primes must sum to at least one. Primes outside $\W$ contribute at most $1-w$. Hence
+\[
+ S_1:=\sum_{\substack{p\le z\\p\in\W}}\frac{\mathbf1_{\{p\ {\rm active}\}}}{d_p}\ge w.
+\]
+For any $K>0$, Markov's inequality and independence give
+\begin{align*}
+ b_1^+(z)&\le 2^{-Kw}\E\,2^{K S_1},\\
+ \log_2 \E\,2^{K S_1}
+ &\le 2\sum_{\substack{p\le z\\p\in\W}}
+            \frac{d_p}{p^2}\big(2^{K/d_p}-1\big),
+\end{align*}
+using $\log_2(1+x)\le2x$ for $x\ge0$. Here $\log_2$ is the logarithm to base two, and $\log$ is natural.
+
+Choose $K=90D$. Grouping the orders below $2D$ by their integer value and using \eqref{inputs} bounds their contribution to the last expression by
+\begin{equation}\label{sum}
+ \frac{2}{2^{104}}\sum_{d=D}^{2D-1}
+       \lfloor d/104\rfloor\,d\,2^{\lceil K/d\rceil}.
+\end{equation}
+For $d\ge2D$ the contribution is at most
+\begin{equation}\label{tail}
+ \frac{2(2D)(2^{45}-1)}{B-1}.
+\end{equation}
+Indeed $d(2^{K/d}-1)$ decreases with $d$, as is seen by expanding the exponential in powers of $1/d$, and $\sum_{p>B}p^{-2}\le1/(B-1)$. The sum of \eqref{sum} and \eqref{tail} is less than $1000$. Since $0.624K-1000>20000\cdot10/3$ and $2^{10}>10^3$,
+\[
+ b_1^+(z)\le 2^{1000-0.624K}<10^{-20000}.
+\]
+
+The argument counts only those primes whose local residues are able to block a shift. A prime of short order could block a larger fraction of the indices, but it is active on a smaller fraction of residue classes. The moment estimate accounts for both effects.
+
+\newpage
+\section{Several families of two-power shifts}
+
+Let $\C$ be a finite set of $R$ distinct squarefree positive odd integers below $B$, each equal to $1$ or $1+2^r$ for some $r\ge1$. Require that no prime dividing any coefficient be Wieferich. The shifts $c2^l$, $c\in\C$, $l\ge2$, are sums of two powers with positive indices. For $c=1$ use two copies of $2^{l-1}$. Thus a class blocked in the positive-index test is blocked on each of the $R$ families.
+
+For $p\in\W$ set
+\[
+ s_p=\#\{c\in\C:\ n\bmod p^2\in cH_p\}.
+\]
+Each such $c$ contributes $1/d_p$ to the density of blocked indices $l$ for this prime. The random variables $s_p$ for $p\le z$ in $\W$ are independent, and $\Prob(s_p>0)\le R d_p/p^2$ by the union bound.
+
+For an odd prime $p$ dividing a coefficient, put $k_p=\#\{c\in\C:p\mid c\}$. If $p\nmid n$, the total contribution over families is at most $R/(pt_p)$. If $p\mid n$, only coefficients divisible by $p$ can contribute. Since each is squarefree, division by $p$ gives at most one class of indices modulo $t_p$, hence at most $k_p/t_p$ in total. Primes outside $\W$ not dividing a coefficient contribute at most $R/d_p$. Therefore blocking requires
+\begin{equation}\label{net}
+ S_{\C}:=\sum_{\substack{p\le z\\p\in\W}}\frac{s_p}{d_p}
+ \ge Rw-\sum_{p\mid\prod_{c\in\C}c}\frac{\max(0,k_p-R/p)}{t_p}.
+\end{equation}
+
+\paragraph{Eight coefficients.}
+Take $\C=\{1,3,5,17,33,65,129,257\}$. The correction in \eqref{net} is less than $0.511$, as seen from
+\[
+\begin{array}{c|rrrrrrr}
+p&3&5&17&11&13&43&257\\
+k_p&3&2&1&1&1&1&1\\
+t_p&2&4&8&10&12&14&16
+\end{array}
+\]
+so $S_{\C}>4.48$ is necessary.
+
+\begin{lemma}\label{coset}
+For these eight coefficients and $p\in\W$, one always has $s_p/d_p\le 2/D$.
+\end{lemma}
+\begin{proof}
+Write $s=s_p$. For $s\le2$ use $d_p\ge D$. Otherwise the $s$ active coefficients occupy one coset of $H_p$. All degree-eight monomials in them, multiplied by $2^a$ for $0\le a\le40$, occupy a single coset as well. They are distinct as integers. Indeed $2$ determines $a$, and $11,13,43$ distinguish $33,65,129$ respectively. Once these are removed, the prime coefficients are distinguished by their own valuations, and total degree fixes the exponent of $1$. All products are at most $2^{40}257^8<B^2<p^2$. Thus $d_p\ge41\binom{s+7}{8}\ge sD/2$ for $3\le s\le8$.
+\end{proof}
+
+\newpage
+\section{The two-power bound and multiplicities}
+
+For general $\C$, assume $s_p/d_p\le b$ uniformly. By independence, for any $K>0$ and integer $T>D$,
+\begin{align}
+ \log_2\E\,2^{K S_{\C}}
+ &\le \frac{2RT\,2^{Kb}}{2^{104}}
+       \sum_{d=D}^{T-1}\lfloor d/104\rfloor
+      +\frac{2RT}{B-1}(2^{KR/T}-1).
+ \label{mgf}
+\end{align}
+In fact each local logarithm is at most $2\Prob(s_p>0)(2^{K\min(b,R/d_p)}-1)$. For $d_p<T$ use $p^2>2^{104}$ and count primes by order. For larger orders use the monotonicity argument of \eqref{tail} with $KR$.
+
+Use the eight coefficients with $b=2/D$, $K=40D$, $T=8D$. Then $T<10^4$ and the sum in \eqref{mgf} is below $10^6$. The first term is at most $2\cdot8\cdot10^4\cdot10^6\cdot2^{-24}$, and the second term is at most $16T(2^{40}-1)/(B-1)$. Together they are less than $10000$. By \eqref{net} and Markov's inequality,
+\[
+ b_2^+(z)\le 2^{10000-4.48K}<10^{-60000},
+\]
+since $4.48K-10000>60000\cdot10/3$. These bounds have a strict margin independent of $z$.
+
+\paragraph{Lifting one surviving shift to many.}
+Fix $z$. In each class unblocked for positive indices, choose one suitable tuple. Vary each index in its class modulo $P_z$, between $1$ and $\frac12\log_2 X$. All these tuples avoid the small squares. If $h=2$, use the lower half of the index range for the first index and the upper half for the second. This gives at least $C_z(\log X)^h$ distinct increasing tuples in every such class for all large $X$, with $C_z>0$. Each shift is at most $h\sqrt X$.
+
+In each class, among its $n$ with $h\sqrt X<n\le X$, the mean fraction of these tuples lost to larger prime squares is at most
+\[
+ \sum_{p>z}p^{-2}+o_z(1).
+\]
+Indeed for each tuple the number of losses is at most $\sum_{z<p\le\sqrt X}(X/(Q_zp^2)+1)$ by the Chinese remainder theorem, while the number of such $n$ in the class is $(1+o_z(1))X/Q_z$. Averaging this uniform estimate over tuples proves the claim.
+
+Thus with $c_h=C_z/2$ the upper density of integers with fewer than $c_h(\log n)^h$ representations is at most $b_h^+(z)+2\sum_{p>z}p^{-2}$, by Markov's inequality. Choose $z$ large enough that the tail fits inside the strict margin already obtained. For $h=2$ the next section supplies the sharper numerical bound in Theorem~\ref{main}.
+
+\newpage
+\section{A larger finite computation}\label{large}
+
+This section gives a stronger bound using an additional finite computation, independent of the preceding estimates. Use $\C$ consisting of $1$ and all squarefree $1+2^r$ for $1\le r\le52$, in increasing order. The factorizations used in Section~\ref{input} include these plus entries. There are $R=41$ coefficients and none of their prime factors is Wieferich. The right side of \eqref{net} exceeds $21.56$, even on replacing $w$ by $0.624$.
+
+\paragraph{The separation check.}
+For each $k=1,\ldots,40$, partition the ordered list into $k$ consecutive groups of sizes $\lfloor41/k\rfloor$ or $\lceil41/k\rceil$, putting larger groups first. For every integer $kD\le d<(k+1)D$ and every pair of different coefficients $c,c'$ in the same group, the required check is
+\begin{equation}\label{gcd}
+ \gcd\big(\Phi_d(2),\, c^d-(c')^d\big)<B^2 ,
+\end{equation}
+where $\Phi_d$ is the $d$th cyclotomic polynomial.
+
+For $p\in\W$ of order $d$ we have $p^2\mid\Phi_d(2)$, since $p^2\mid2^d-1$ and no proper divisor $e$ of $d$ has $p\mid2^e-1$. If two coefficients are active, their ratio belongs to $H_p$, so their $d$th powers agree modulo $p^2$. This contradicts \eqref{gcd} for two members of the same group. Therefore $s_p\le k$ when $kD\le d_p<(k+1)D$. For $d_p\ge41D$ use $s_p\le41$. In both cases $s_p/d_p\le1/D$.
+
+\paragraph{Implementation.}
+The companion \texttt{Cosets.py} computes $\Phi_d(2)$ by the integer product formula
+\[
+ \Phi_d(2)=\prod_{e\mid d}(2^e-1)^{\mu(d/e)}
+\]
+and uses modular exponentiation and gcds for \eqref{gcd}. Here $\mu$ is the M\"obius function. There are $3\,429\,087$ comparisons. The script also checks the coefficient correction and the moment inequalities with rational arithmetic. All comparisons passed.
+
+\paragraph{Consequence of the check.}
+Take $b=1/D$, $K=68D$, $T=82D$ in \eqref{mgf}. Its right side is less than $10000$, and $21.56K-10000>520000\cdot10/3$. This gives
+\[
+ \delta_2\le\sup_z b_2^+(z)\le 2^{10000-21.56K}<10^{-520000}.
+\]
+The same improvement holds for the upper density in the multiplicity assertion at $h=2$, using a possibly smaller $c_2$.
+
+\paragraph{A threshold for positive density.}
+A blocked class needs at least $\lceil21.56D\rceil=26023$ distinct primes in $\W$ active on it, by \eqref{net}. Thus if $|\W|\le26022$, then $\delta_2=0$. By Theorem~\ref{conditional} below, under this hypothesis all but $X^{3/5+o(1)}$ odd $n\le X$ admit $\gg(\log n)^2$ distinct increasing positive pairs.
+
+\newpage
+\section{A dichotomy under finiteness of the Wieferich primes}
+
+\begin{theorem}\label{conditional}
+Suppose $\W$ is finite. Fix $z\ge3511$ exceeding every member of $\W$. For $h=1,2$ we have $\delta_h=b_h(z)$, a rational number, and
+\[
+ E_h(X)=\tfrac12\delta_h X+O(X^{3/5+o(1)}).
+\]
+Outside the blocked classes modulo $Q_z$, all but $X^{3/5+o(1)}$ odd integers up to $X$ have $\gg_z(\log n)^h$ representations with distinct increasing positive indices.
+\end{theorem}
+\begin{proof}
+On $x\le n<2x$ let $L=\lfloor0.004\log_2 x\rfloor$. In an unblocked class take positive indices avoiding the small squares. Vary them modulo $P_z$. For $h=2$ fix any admissible first index $i$ in $[1,L/2]$ and put $a=2^i$. There are $\gg_z L$ choices of $i$. For $h=1$ put $a=0$. Let the last index $j$ range over its class in $(L/2,L]$.
+
+For a fixed $v>z$, if $z<p\le v$ then $p\mid d_p$ and $p\nmid P_z$. Thus $p^2\mid n-a-2^j$ excludes at most one residue of $j$ modulo $p$. Deleting these residues leaves at least
+\[
+ \frac{L}{2P_z}\prod_{z<p\le v}(1-1/p)-O_{z,v}(1)\gg_z L/\log v
+\]
+indices for large $x$, by periodicity and Mertens' theorem. The implied lower-bound constant is independent of $v$.
+
+We have $\sum_{p>v}1/d_p\ll(\log v)/\sqrt v$. For $t_p\le\sqrt v$ use at most $t$ primes of each order $t$, since they divide $2^t-1$, and sum $t/(vt)$. For higher orders use the tail estimate of \cite[p.~8]{GS}. Choose $v$ sufficiently large and fixed so this sum times $L$ costs less than half the preceding lower bound. Assign one prime $p>v$ to each remaining failure. Each receives at most $L/d_p+1$ indices. Hence unless $\gg_z L$ indices succeed, there are $\gg_z L$ distinct assigned primes.
+
+For fixed $a$ this last event costs at most $x^{3/5+o(1)}$ integers $n$ by the counting argument of \cite[\S\S2--6]{Cond} applied to $n-a$. The counting step uses no order-sum hypothesis. Indeed a subproduct in $[x^{2/5},x^{3/5}]$ gives the bound by the Chinese remainder theorem. Split assigned primes at $x^{1/5},x^{3/10},x^{7/20}$. A range containing $\gg_z L$ primes gives such a subproduct by first crossing or by taking two primes in the first two ranges, respectively. In either upper range two assigned primes have distinct indices and their shifts differ by at most $x^{1/200}$, so the uniform two-divisor lemma applies.
+
+Take the union over $O(L)$ choices of $a$ and sum dyadically. Counting the blocked classes by periodicity proves both density claims.
+\end{proof}
+
+\newpage
+\section{Local densities in short intervals}
+
+Let $\theta=1/5-2/90935$. Fix $\varepsilon>0$. Uniformly for $X^{\theta+\varepsilon}\le Y\le X$ we have
+\begin{equation}\label{short}
+ \frac{E_h(X+Y)-E_h(X)}{Y/2}=\delta_h+o(1).
+\end{equation}
+The unconditional numerical bounds on upper densities of low representation counts hold locally as well, in the sense of a uniform limsup in these intervals, with suitable $c_h>0$. In particular one can take $Y=X^{1/5}$.
+
+\paragraph{External input.}
+By Pandey \cite[Theorem 1.1]{Pan} the number of squarefree integers in $[t,t+t^{\theta+\varepsilon'}]$ is $(6/\pi^2+o(1))t^{\theta+\varepsilon'}$ for fixed $0<\varepsilon'\le1/90935$. Take $\varepsilon'<\varepsilon$. Tile any interval $(X-a,X+Y-a]$ with such intervals starting successively at the preceding right endpoint, counting endpoints only once. For $0\le a\le2\sqrt X$ all starting points are comparable to $X$, the last partial interval has length $o(Y)$, and the endpoint costs are $o(Y)$. Thus the squarefree count is $(6/\pi^2+o(1))Y$ uniformly in these shifts and lengths.
+
+\paragraph{Transfer to a fixed residue class.}
+Fix $z$ and an odd class modulo $Q_z$. Consider any such shift $a$ avoiding the squares of primes up to $z$ in this class. For fixed $v>z$, the fraction of its members in $(X,X+Y]$ for which $n-a$ avoids the squares up to $v$ is
+\[
+ \prod_{z<p\le v}(1-p^{-2})+o_{z,v}(1)
+\]
+by periodicity and the Chinese remainder theorem. This is uniform in $a$. Among all integers in the translated interval, those passing the test up to $v$ but not squarefree number
+\[
+ Y\left(\prod_{p\le v}(1-p^{-2})-\frac6{\pi^2}+o_v(1)\right).
+\]
+Even assigning all these losses to the fixed class costs a fraction at most $Q_z$ times the parenthesized expression, up to $o_{z,v}(1)$. First let $X\to\infty$, then $v\to\infty$ with $z$ fixed. Euler's product gives a limiting surviving fraction $\prod_{p>z}(1-p^{-2})$ in the class, uniformly in $a$.
+
+This proves the same upper and lower limiting bounds as \eqref{approx}, since the fixed shifts used there eventually satisfy $a\le2\sqrt X$. Let $z\to\infty$ to obtain \eqref{short}. For the multiplicity argument of Section~6, keep $z$ sufficiently large and fixed. Uniformity in $a$ allows averaging over the lifted tuples, with mean loss at most $\sum_{p>z}p^{-2}+o_z(1)$. Adjust $c_h$ for $\log n\le\log(2X)$ and apply the same Markov estimate. No uniform version of Pandey's theorem in arithmetic progressions is required.
+
+In fact the error in \eqref{short} has the same bound as in Section~2. Take $z=\frac13\log\log X$ and $v=(\log X)^{4/5}$. The errors from periodic counting after normalization are $O(Q_z Q_v/Y)$ or smaller. Pandey's power saving persists after tiling, since $\varepsilon'<\varepsilon$, so even multiplied by $Q_z$ it is negligible. The loss term from the Euler product is $O(Q_z/v)$. Now $A_z=X^{o(1)}$, $Q_v=X^{o(1)}$ and $Q_z=(\log X)^{2/3+o(1)}$. The largest remaining error is $O(1/(z\log z))$.
+
+\newpage
+\section{A limiting law for the number of representations}
+
+Let $R_h(n)$ count representations with strictly increasing positive indices. Choose $n$ uniformly among the odd integers in $(X,X+Y]$, with $Y$ in the range of Section~9. Then, jointly for $h=1,2$,
+\[
+ \frac{h!\,R_h(n)}{(\log_2 X)^h}\ \xrightarrow{\ \rm law\ }\ F_h ,
+ \qquad \E F_h=\frac8{\pi^2},\qquad \Prob(F_h=0)=\delta_h.
+\]
+This also holds over all odd $n\le X$, by dyadic subdivision, discarding $n<X/\log X$ and adjusting the normalization by $1+o(1)$.
+
+\paragraph{Construction of the law.}
+Choose independent uniform residues $N_p\bmod p^2$ for every odd prime. Let $F_{h,z}$ be the fraction of ordered $h$-tuples of indices in $\{1,\ldots,P_z\}^h$ whose sum of powers differs from $N_p\bmod p^2$ for every odd $p\le z$. By periodicity these fractions decrease with $z$. Let $F_h$ be their limit. Conditionally on the residues through $z$, independence and averaging over tuples give
+\[
+ \E(F_h\mid N_p,\ p\le z)=F_{h,z}\prod_{p>z}(1-p^{-2}).
+\]
+Indeed the identity holds for any larger finite cutoff with the corresponding finite product, and then follows by bounded convergence. Averaging gives the stated mean by Euler's product. Since $0\le F_h\le F_{h,z}$, on $F_{h,z}>0$ the conditional probability of $F_h=0$ is at most $1-\prod_{p>z}(1-p^{-2})$. On $F_{h,z}=0$ it is one. Now $\Prob(F_{h,z}=0)=b_h(z)$, so the atom has the claimed mass.
+
+\paragraph{Convergence.}
+Take ordered tuples of positive indices up to $\lfloor\log_2 X\rfloor-2$. Their shifts are at most $X/2$. The tiling argument of Section~9 still applies, since translated endpoints remain comparable to $X$. Repeated indices and the omitted largest indices cost $O((\log X)^{h-1})$ tuples per integer, and sorting the rest divides their count by $h!$.
+
+For fixed $z$, the fraction of tuples avoiding the small squares equals $F_{h,z}$ evaluated at $N_p=n\bmod p^2$, up to $o_z(1)$ uniformly, by periodicity in the indices. The residue vectors have asymptotically uniform joint distribution. Averaged over odd $n$, the fraction lost to larger squares is at most
+\[
+ 2\left(\prod_{p\le z}(1-p^{-2})-6/\pi^2\right)+o_z(1)
+\]
+by the uniform translated count of Section~9, applied to each tuple. This tends to zero with $z$. Testing against bounded Lipschitz functions gives the asserted joint convergence.
+
+The laws are nonconstant. Modulo nine the surviving fractions for $h=1,2$ are $(1,5/6)$ when $3\mid N_3$ and $(5/6,11/12)$ otherwise, by enumerating the six powers modulo nine. Hence the conditional means vary. Compare the one-power discussion in \cite[Theorem 3 and its remark]{GS}.
+
+\newpage
+\section*{Reproducibility and limitations}
+
+The probabilistic estimates are exact bounds on fractions of residue classes. Their numerical strength depends on the order cutoff and the large lower bound for primes in $\W$. Neither estimate excludes the existence of a finite blocking class. In particular, one cannot infer a lower bound on the first individual exception by inverting a density estimate.
+
+Download \texttt{pmain422\_table2-.json} and \texttt{pmain422\_table2+.json} at the revision linked below and save them as \texttt{c-.json} and \texttt{c+.json}, respectively. Run \texttt{Orders.py} in their directory, check its generated \texttt{checks.gp} with PARI/GP, and run \texttt{Moment.py}. The additional check in Section~\ref{large} uses \texttt{Cosets.py}. Python assertions must be enabled. The published search up to $B$ has not been independently repeated for this note.
+
+The main theorems of this AI-assisted draft have not been formalized or independently peer reviewed. No priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{EP} T.~F.~Bloom, \href{https://www.erdosproblems.com/11}{Erd\H{o}s problem 11}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/11.lean\#L69}{formal two-power statement} and the
+\href{https://lefttosolve.com/p/Erdos11.erdos_11.variants.two_pow_two}{LeftToSolve project page}.
+\bibitem{GS} A.~Granville and K.~Soundararajan,
+\href{https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf}{A binary additive problem of Erd\H{o}s and the order of $2$ mod $p^2$} (1998), Proposition 2 and pp.~7--8 of the linked manuscript.
+\bibitem{Hercher} C.~Hercher,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.html}{On the sum of a squarefree integer and a power of two},
+\emph{Journal of Integer Sequences} \textbf{28} (2025), article 25.3.1.
+\bibitem{DK} F.~G.~Dorais and D.~Klyve,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html}{A Wieferich prime search up to $6.7\times10^{15}$},
+\emph{Journal of Integer Sequences} \textbf{14} (2011), article 11.9.2.
+\bibitem{Wu} C.~W.~Wu, \href{https://github.com/postvakje/Reformatted-Cunningham-Project-tables/tree/dff2e282ff15399b16b4fb840a410aa2a37076b7}{Reformatted Cunningham Project tables},
+revision \texttt{dff2e282}. Data from the \href{https://homes.cerias.purdue.edu/~ssw/cun/}{Cunningham Project}, tables of 6 April 2022.
+\bibitem{PARI} The PARI Group, \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html\#isprime}{PARI/GP arithmetic functions, \texttt{isprime}}. Version used for the primality checks, 2.17.3.
+\bibitem{Cond} \emph{A conditional exceptional set bound for squarefree shifts by powers of two}, companion research draft (2026), \texttt{ConditionalSquarefree.pdf}.
+\bibitem{Pan} M.~Pandey, \href{https://arxiv.org/abs/2608.06682}{Squarefree numbers in short intervals: explicit and formalized}, arXiv:2608.06682 (2026), Theorem 1.1.
+\end{thebibliography}
+\end{document}
