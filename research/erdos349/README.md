@@ -51,3 +51,10 @@ therefore different for large r. In particular their factor
 complexity divided by r tends to infinity. This does not exclude
 an all-odd tail, which would still have two residues available.
 
+The later revision [Nair–Kumar–Rout, Theorem 1.4(i)](https://arxiv.org/pdf/2506.02898v4#page=2)
+also supplies the positive-distance case after subsequence selection.
+See [AlgebraicBlocks.tex](AlgebraicBlocks.tex) for this comparison,
+a bounded-coefficient multishift extension with growing Hamming
+separation and the application to [Stephan's Problem 5.3](https://arxiv.org/pdf/2607.11648v4#page=13).
+The full manuscript is a mathematical draft, not a Lean certificate.
+

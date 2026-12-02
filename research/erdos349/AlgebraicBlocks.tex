@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Additive relations among blocks in rational bases}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Additive relations among blocks in rational bases}
+\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Additive relations among blocks\\[3pt] in rational bases\par}
+\medskip
+{\small Research draft \quad$\cdot$\quad 2 December 2026}
+\end{center}
+
+\begin{abstract}
+An integer sequence that tracks a geometric progression with nonintegral
+rational base and nonzero real algebraic multiplier has a bounded sequence
+of integer defects. Among defect blocks of length $r$ starting in the first
+$Cr$ positions, distinct multisets of bounded size have sums whose minimum
+Hamming distance tends to infinity. In particular, the nearest-integer
+steering word has superlinear factor complexity, answering Problem~5.3
+of Stephan \cite{steering}. A two-power specialization supplies the pair
+hypothesis in his Theorem~5.15 \cite{stephan} when the growth constant is
+algebraic. We discuss overlap with a result on $S$-units in Section~5.
+\end{abstract}
+
+\section{The block theorem}
+Fix coprime integers $u>v\ge2$ and put $\alpha=u/v$. Let $K$ be a nonzero
+real algebraic number. Assume $a_n\in\Z$ for $n\ge0$ and
+\[
+  a_n=K\alpha^n+O(1).
+\]
+Define the defect $d_n=va_{n+1}-ua_n$. The main terms cancel, so $d_n$ takes
+only finitely many values. Write
+\[
+ D_r(n)=(d_n,\ldots,d_{n+r-1})\in\Z^r,\qquad
+ \wt(V)=\#\{i:V_i\ne0\}.
+\]
+
+\begin{theorem}\label{blocks}
+Fix $C>0$ and positive integers $h,H$. As $r\to\infty$,
+\[
+ \min \wt\!\left(\sum_{j=1}^s c_j D_r(n_j)\right)\longrightarrow\infty,
+\]
+where the minimum ranges over $1\le s\le h$, $0\le n_1<\cdots<n_s\le Cr$
+and integers $c_j$ with $1\le |c_j|\le H$.
+\end{theorem}
+
+For fixed $h$, the blocks at these starts thus have the $B_h$ property for
+all sufficiently large $r$. In fact any two distinct multisets of at most
+$h$ starts, allowing repetitions and the empty multiset, yield sums separated
+by a Hamming distance tending uniformly to infinity. Subtract the sums,
+cancel common terms and apply Theorem~\ref{blocks} with parameters $2h,h$.
+
+Let $p_d(r)$ count the distinct length-$r$ factors of the infinite word $d$.
+Taking differences of two blocks gives $p_d(r)\ge\lfloor Cr\rfloor+1$
+eventually for each $C>0$. Thus $p_d(r)/r\to\infty$. The bound on starting
+positions is essential to the assertion about distinctness, since at each
+fixed length the finite alphabet permits only finitely many words.
+
+\medskip
+\noindent\small\emph{Draft status.} OpenAI Codex assisted with the argument,
+literature review and preparation of this note. Independent review is pending.
+\normalsize
+
+\newpage
+\section{Approximating sums of separated powers}
+
+Use the absolute values $|p|_p=p^{-1}$ for primes $p$ and the usual real
+absolute value at infinity. Schlickewei's Subspace Theorem
+\cite[Theorem~2.3]{bilu} states that for a finite set $S$ of these places
+containing infinity, and $m$ independent linear forms $L_{1,w},\ldots,L_{m,w}$
+with algebraic coefficients at each $w\in S$, the nonzero vectors
+$y\in\Z^m$ satisfying
+\[
+ \prod_{w\in S}\prod_{i=1}^m |L_{i,w}(y)|_w
+ \le \|y\|_\infty^{-\varepsilon}
+\]
+lie in finitely many proper rational linear subspaces, for any
+$\varepsilon>0$. Here $\|y\|_\infty=\max_i |y_i|$.
+
+\begin{lemma}\label{powers}
+Fix nonzero rationals $\beta_1,\ldots,\beta_\ell$ and $0<\theta<1$.
+There is no infinite sequence of integer tuples
+$0\le b_1<\cdots<b_\ell=B$ and $z\in\Z$ along which $B\to\infty$,
+all adjacent gaps tend to infinity and
+\[
+ \left|K\sum_{j=1}^{\ell}\beta_j\alpha^{b_j}-z\right|\le\theta^B .
+\]
+\end{lemma}
+\begin{proof}
+Take $S$ to consist of infinity and the primes dividing $uv$. Start with
+$x=(\alpha^{b_1},\ldots,\alpha^{b_\ell},z)$ and set $y=v^B x\in\Z^{\ell+1}$.
+Use the coordinate forms at all places, except that at infinity replace
+the last form by $K\sum_j\beta_j X_j-X_{\ell+1}$. They remain independent.
+
+Scaling by $v^B$ leaves the product of absolute values unchanged by the
+product formula. The first $\ell$ coordinates of $x$ are $S$-units,
+and $|z|_p\le1$ for every finite place. Hence the product is at most
+$\theta^B$. Also $\|y\|_\infty\ll u^B$. Taking
+$0<\varepsilon<-\log\theta/\log u$ gives the required inequality for
+large $B$.
+
+On an infinite subsequence, a nontrivial rational relation
+$\sum_j A_j\alpha^{b_j}+A z=0$ therefore holds. Substitution gives
+\[
+  \sum_j(A_j+A K\beta_j)\alpha^{b_j}=O(\theta^B).
+\]
+If any coefficient is nonzero, divide by the power at the largest such
+index. All smaller terms tend to zero by gap divergence, and so does
+the right side since every power is at least one. Thus all coefficients
+vanish, $A\ne0$, $K$ is rational and $z=K\sum_j\beta_j\alpha^{b_j}$.
+
+For a prime $p\mid v$, the $p$-adic valuations of these summands are
+$\operatorname{ord}_p(K\beta_j)-b_j\operatorname{ord}_p(v)$.
+The last is eventually negative and strictly smaller than all others.
+The sum has this same negative valuation, contradicting $z\in\Z$.
+\end{proof}
+
+\begin{corollary}\label{pairs}
+For any $0<\theta<1$, only finitely many $0\le a<c$ satisfy
+$\dist(K(\alpha^c-\alpha^a),\Z)\le\theta^c$.
+\end{corollary}
+\begin{proof}
+An infinite family would admit a subsequence with $c\to\infty$ and gap
+$c-a$ either divergent or constant. Use the lemma with coefficients
+$-1,1$ in the first case and the single coefficient $1-\alpha^{-(c-a)}$
+at exponent $c$ in the second.
+\end{proof}
+
+\newpage
+\section{Proof of Theorem~\ref{blocks}}
+
+\paragraph{Reducing to exact cancellation.}
+First prove that the vector sum in the theorem cannot vanish for
+arbitrarily large $r$, for any fixed $C,h,H$. If the claimed weight
+divergence fails, some fixed $M$ bounds the weight along a sequence
+$r\to\infty$. The zero coordinates then contain a consecutive run of
+length $r'\ge(r-M)/(M+1)$. Shifting all starts by the offset of the run
+preserves distinctness and gives new starts at most
+$(C+1)r\le 2(C+1)(M+1)r'$ for large $r$. Exact cancellation at these
+lengths would contradict the first assertion.
+
+\paragraph{Grouping nearby shifts.}
+Suppose exact cancellation occurs along $r\to\infty$. Pass to a subsequence
+on which $s$ and the coefficients are fixed. For each adjacent gap pass
+again to a subsequence on which it is either constant or tends to
+infinity. Join consecutive indices across constant gaps. In each group
+take the first start $b_j$ and encode the offsets by the fixed integer
+polynomial $Q_j(X)=\sum_i c_i X^{n_i-b_j}$, summing over that group.
+Each $Q_j$ is nonzero. With the forward shift $(Ef)_i=f_{i+1}$, we have
+\[
+ \sum_j (Q_j(E)d)_{b_j+i}=0\qquad(0\le i<r).
+\]
+
+\paragraph{Removing a common factor.}
+If all $Q_j(\alpha)=0$, write $Q_j=(vX-u)Q'_j$ with $Q'_j\in\Z[X]$
+by primitivity and Gauss's lemma. Put $W_i=\sum_j(Q'_j(E)d)_{b_j+i}$.
+These integers are uniformly bounded, since the polynomials are fixed
+and the defects bounded. The displayed relation gives
+$vW_{i+1}=uW_i$ for $0\le i<r$, hence $v^r\mid W_0$ by coprimality.
+For large $r$ this forces $W_0=0$, so $W_i=0$ throughout $0\le i\le r$.
+Replace each polynomial by its quotient and retain the original range
+$0\le i<r$. Degrees decrease, so after finitely many steps the index set
+$\I=\{j:Q_j(\alpha)\ne0\}$ is nonempty. The polynomials now in use
+are still fixed across the subsequence.
+
+\paragraph{Returning to the integer sequence.}
+Set $Z_i=\sum_j (Q_j(E)a)_{b_j+i}$, keeping \emph{all} groups here.
+Since $d=(vE-u)a$, we have $Z_r=\alpha^r Z_0$ and $v^r\mid Z_0$.
+The bounded approximation error in $a$ gives
+\[
+ Z_0=\alpha^{-r}Z_r
+   = K\sum_{j\in\I}Q_j(\alpha)\alpha^{b_j}+O(\alpha^{-r}).
+\]
+Let $B=\max_{j\in\I}b_j$. If $B$ stays bounded on a subsequence, there
+can be only one surviving group because the group gaps diverge.
+The integer $Z_0$ is bounded and divisible by $v^r$, hence eventually
+zero. The remaining term has magnitude bounded away from zero, a
+contradiction.
+
+Otherwise pass to $B\to\infty$. Since $B\le Cr$, the error is at most
+$\theta^B$ eventually for any $\alpha^{-1/C}<\theta<1$. The surviving
+groups still have diverging gaps. Lemma~\ref{powers} applies with
+$\beta_j=Q_j(\alpha)$, contradicting the last display and completing
+the proof.\hfill$\square$
+
+\newpage
+\section{Residues and the minimal word in base \texorpdfstring{$3/2$}{3/2}}
+
+\paragraph{Floor residues.}
+Take $a_n=\lfloor K\alpha^n\rfloor$ and $f_n=K\alpha^n-a_n$.
+Then $d_n=uf_n-vf_{n+1}$ belongs to
+$\{1-v,\ldots,u-1\}$. These $u+v-1$ integers are distinct modulo
+$u+v-1$, so two adjacent floor residues determine the intervening
+defect. Two residue blocks of length $r+1$ differing in $m$ positions
+give defect blocks differing in at most $2m$ positions. Consequently,
+for any fixed $C>0$ the minimum Hamming distance at distinct starts
+up to $Cr$ tends to infinity. The factor complexity of the residue
+word divided by the length tends to infinity as well.
+
+For sums of exactly $h$ residue blocks, the same argument works modulo
+any integer $L>h(u+v-2)$. Indeed, the corresponding defect sums lie
+between $h(1-v)$ and $h(u-1)$, so their residues modulo $L$ determine
+them uniquely. Thus even coordinatewise sums in $(\Z/L\Z)^{r+1}$ have
+the $B_h$ property for these starts at large $r$.
+
+\paragraph{Stephan's pair hypothesis.}
+For $\alpha=3/2$ and $x_0\in\Z$, $x_0\ge1$, take
+$x_{n+1}=\lceil\alpha x_n\rceil$ and $w_n=x_n\bmod 2$.
+Then $2x_{n+1}-3x_n=w_n$. The limit
+\[
+ K=\lim_{n\to\infty}\alpha^{-n}x_n
+   =x_0+\tfrac12\sum_{j\ge0} w_j\alpha^{-j-1}
+\]
+is positive and $0\le K\alpha^n-x_n\le1$ by the geometric tail bound.
+
+Stephan \cite[Definition~5.5 and Theorem~5.15]{stephan} assumes that for
+each rational $0<\theta<1$, every subset with pairwise distinct gaps
+$c-a$ of
+\[
+ \{(a,c)\in\Z^2: 2\le a<c,\ 
+          \dist(K(\alpha^c-\alpha^a),\Z)\le\theta^c\}
+\]
+is finite. If $K$ is algebraic, Corollary~\ref{pairs} proves finiteness
+of the entire set. Stephan treats rational multipliers in Theorem~5.6
+and algebraic irrational multipliers with bounded gaps in Theorem~5.14.
+For algebraic $K$, Theorem~\ref{blocks} applied to $a_n=x_n$ gives
+$p_w(r)/r\to\infty$, strengthening the unbounded-ratio conclusion of
+Theorem~5.15. The algebraicity of a given orbit's $K$ remains a separate
+question.
+
+\paragraph{Erd\H{o}s problem 349.}
+If $\lfloor(3/2)^n\rfloor$ is odd for all $n\ge N$, take $N$ large
+and put $x_j=(\lfloor(3/2)^{N+j}\rfloor-1)/2$. The floor defects on
+this tail are odd, hence $\pm1$, so $2x_{j+1}-3x_j\in\{0,1\}$.
+This is a ceiling orbit with rational $K=(3/2)^N/2$. On such a tail, the
+residues of the floors modulo $3$ also have superlinear complexity, since
+the next residue determines the defect $\pm1$. Modulo $4$ the conclusion
+holds unconditionally. An all-odd tail could still use both residues $1$
+and $3$ modulo $4$. The argument leaves open whether infinitely many
+floors are even. This is a subsidiary question of Erd\H{o}s problem~349
+\cite{erdos}, which asks for a classification of the pairs $(t,\alpha)$
+for which every sufficiently large integer is a sum of distinct members
+of $\{\lfloor t\alpha^n\rfloor:n\ge0\}$.
+
+\newpage
+\section{Steering words and related results}
+
+\begin{corollary}[Stephan's Problem~5.3 \cite{steering}]\label{steering}
+For every $\xi\in\Q^\times$ and coprime integers $p>q\ge2$, put
+\[
+ m_n=\operatorname{round}\!\left(\xi(p/q)^n\right),\qquad
+ T=(t_n)_{n\ge0},\qquad t_n=q m_{n+1}-p m_n .
+\]
+Then $p_T(r)/r\to\infty$. The conclusion holds also for every nonzero
+real algebraic $\xi$, with either choice at a nearest-integer tie.
+\end{corollary}
+\begin{proof}
+Take $u=p$, $v=q$, $K=\xi$ and $a_n=m_n$. The error is at most $1/2$
+in absolute value and the defect equals $t_n$. Apply the factor-count
+consequence of Theorem~\ref{blocks}.
+\end{proof}
+
+In \cite[\S5.1]{steering}, Stephan sketches the rational extension just
+before Problem~5.3 and suggests studying higher-order near-integer
+relations just after it. For $\xi=1$, $p/q=3/2$, he proves superlinearity
+and later shows that $p_T(r)>A r(\log r)^\eta$ for infinitely many $r$
+for every $A>0$ and $\eta<1/2$ \cite[Theorem~C]{half}. The present
+argument gives qualitative separation for sums of blocks, without a
+quantitative rate.
+
+\paragraph{Overlap in the approximation step.}
+Theorem~1.4(i) as stated in Nair, Kumar and Rout \cite{nkr} also
+implies the positive-distance case of Lemma~\ref{powers}. For clarity,
+take their units to be $U_j=\alpha^{b_j}$ in $\langle\alpha\rangle$,
+with coefficients $K\beta_j$. Conditions (P1) and (P2) follow from
+rationality and distinctness of the positive $U_j$. Gap divergence
+allows a subsequence on which each ratio $U_i/U_j$, $i\ne j$, takes
+distinct values. Their multiplicative heights satisfy
+$\prod_j H(U_j)\le u^{\ell B}$. Thus a positive distance at most
+$\theta^B$ meets their strict inequality for sufficiently small positive
+exponent. Their boundedness conclusion at finite places contradicts
+$|\alpha^B|_p\to\infty$ for $p\mid v$. Version~4 postdates the discussion
+of an earlier statement in \cite[Remark~1.12]{stephan}. Our direct proof
+uses only the Subspace Theorem and also handles exact integers.
+
+\begingroup\small
+\begin{thebibliography}{3}\small
+\setlength{\itemsep}{2pt}
+\bibitem{bilu} Y.~Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, expos\'e 967. \href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
+\bibitem{steering} R.~Stephan, \emph{Superlinear complexity of the
+$(3/2)^n$ steering word}, \href{https://arxiv.org/abs/2607.11648v4}{arXiv:2607.11648v4}.
+\href{https://github.com/rwst/Subspace-Theorems/blob/2fc7bea12d398fbc8ea758ecb8516efe8e3ef33d/Stephan2026a/Problems.lean}{Author's Lean statement of Problem~5.3}.
+\bibitem{stephan} R.~Stephan, \emph{Transcendence criteria for the minimal
+word of the rational base $3/2$}, \href{https://arxiv.org/abs/2609.19007v2}{arXiv:2609.19007v2}.
+\bibitem{half} R.~Stephan, \emph{The Evertse--Ferretti interval result for
+a set of weights, and the exponent $1/2$ in three complexity bounds},
+\href{https://arxiv.org/abs/2611.16536}{arXiv:2611.16536}.
+\bibitem{nkr} P.~S.~Nair, V.~Kumar and S.~S.~Rout,
+\emph{Algebraic approximations to linear combinations of $S$-units},
+\href{https://arxiv.org/abs/2506.02898v4}{arXiv:2506.02898v4}.
+\bibitem{erdos} T.~F. Bloom, \href{https://www.erdosproblems.com/349}{Erd\H{o}s Problem 349}.
+\end{thebibliography}
+\endgroup
+\end{document}
