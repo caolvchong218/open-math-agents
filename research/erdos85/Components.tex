@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\begin{center}
+{\Large Defect components in $C_4$-free graphs of odd square order}\\[3pt]
+AI-assisted research draft, 2 December 2026
+\end{center}
+This is a partial structural result related to
+\href{https://www.erdosproblems.com/85}{Erd\H{o}s problem 85}.
+It has not been formally verified or peer reviewed. We make no
+claim of priority. For background and earlier square-order reductions see
+\href{https://doi.org/10.5281/zenodo.23519149}{Walters et al.}
+and \href{https://hexagonmath.org/pdf/2611.00091v2}{Niedbala Giraudin}.
+
+\begin{theorem}
+Let $q$ be sufficiently large and odd. Suppose a simple $C_4$-free graph on
+$q^2$ vertices has minimum degree at least $q$. Call its vertices of
+degree $q+1$ high and the others low. Join two distinct low vertices
+in a new graph when they have no common neighbor in the original graph.
+If this defect graph is disconnected and the number $s$ of high vertices
+is less than $q$, then there are exactly two defect components,
+$s=k^2$ and $q=k(k+2)$ for some odd $k$.
+In particular this combination is impossible for odd prime powers $q$.
+\end{theorem}
+
+We give the proof by considering a sequence of such disconnected examples
+with $q\to\infty$, and proving the asserted identities eventually.
+The question of eventual monotonicity in problem 85 remains open.
+In particular the argument does not exclude connected examples or those
+with $s\ge q$.
+
+\section{Matrix identities}
+From any vertex, nonreturning two-step walks have distinct endpoints.
+Thus its degree is at most $(q^2-1)/(q-1)=q+1$. At a high vertex
+equality holds, its neighbors are all low, and every other vertex
+has a unique common neighbor with it. The degree sum makes $s$ odd,
+so $1\le s\le q-2$ by hypothesis. Write $U$ for the low-by-high
+incidence matrix, $L$ for low adjacency, $B$ for low defect adjacency
+and $t=U\one$. A low vertex $i$ has $t_i\le(q-1)/2$, since each high
+neighbor is matched with a distinct low neighbor inside the neighborhood
+of $i$. Indeed each high-low edge lies in a triangle and the
+neighborhood of any vertex induces a matching plus isolated vertices.
+Write $J$ for all-ones matrices of appropriate dimensions. We have
+\[
+ U^\top U=qI+J,\quad LU=J,\quad L\one=q\one-t,\quad
+ L^2=(q-1)I+J-UU^\top-B.
+\]
+These imply $BL=LB$, $BU=J-U$, $B\one=(q-1)\one-t$.
+For example $LJ-JL=L UU^\top-UU^\top L=\one t^\top-t\one^\top$.
+
+Let $\rho>\nu$ be the roots of $z^2-qz+s=0$. They are irrational
+since $q^2-4s\equiv5\bmod8$, and $0<\nu<1<q-1<\rho$.
+The vector $f=\rho\one-t$ is positive with $Lf=\rho f$ and
+$Bf=(\rho-1)f$. For each component $W$ of $B$ let $f_W$ be $f$
+restricted to $W$ and extended by zero. By Perron--Frobenius these
+vectors span the $(\rho-1)$-eigenspace of $B$. Put primes on
+quantities to denote algebraic conjugation $\rho\leftrightarrow\nu$.
+The vectors $f_W'$ are orthogonal to $f_W$, so every $W$ contains
+both $t_i=0$ and $t_i>0$.
+
+Every high vertex has the same number $a_W$ of low neighbors in
+$W$, and the same sum $b_W$ of $t_i$ over these neighbors.
+Indeed, differences of columns of $U$ have $B$-eigenvalue $-1$,
+and orthogonality to $f_W$ gives both claims by irrationality.
+Consequently
+\[
+ \sum_W a_W=q+1,\quad \sum_W b_W=q+s,\quad
+ 1\le a_W\le b_W\le (q-1)a_W/2,\quad
+ \sum_{i\in W}t_i=s a_W,\quad \sum_{i\in W}t_i^2=s b_W .
+\]
+Also $|W|=q a_W-b_W$ by summing $BU=J-U$ on $W$.
+Set $w_W=\rho a_W-b_W>0$ and $D=\sum_W w_W=\rho^2-\nu$.
+In particular $w'_W<0$.
+
+\newpage
+\section{An operator on the components}
+Since $L$ commutes with $B$, define $M$ by
+$L f_T=\sum_W M_{WT} f_W$. It is nonnegative with row sums $\rho$.
+The norm identity $\|f_W\|^2=(\rho-\nu)\rho w_W$
+follows from orthogonality to $f_W'$ and
+$\one^\top f_W=\rho w_W$. Thus $M$ is self-adjoint for weights $w_W$.
+The formula for $L^2$ gives
+\[
+ M^2=\nu I+\one w^\top.
+\]
+Indeed $U^\top f_T=w_T\one$ and $\one^\top f_T=\rho w_T$.
+Hence on the weighted orthogonal complement of constants the operator
+norm of $M$ is $\sqrt\nu$. Similarly $M'$ is self-adjoint for weights
+$-w_W'$ and has norm $\sqrt\rho$ on the complement, with row sums $\nu$.
+With $\pi_W=w_W/D$, projection of the coordinate vectors onto the
+complement and Cauchy--Schwarz give
+\[
+ |M_{WT}-\rho\pi_T|
+ \le\sqrt\nu\sqrt{\frac{w_T}{w_W}(1-\pi_W)(1-\pi_T)}. \tag{1}
+\]
+The conjugate version uses $\nu,\sqrt\rho,\pi'_W$ in place of
+$\rho,\sqrt\nu,\pi_W$ and the conjugate weight ratio.
+
+Write $M_{WT}=\alpha_{WT}\rho+\beta_{WT}$ with rational coefficients.
+For $i\in W$ the number of low neighbors in $T$ and their total $t$
+are respectively
+\[
+ (q-t_i)\alpha_{WT}+\beta_{WT},\qquad
+ s\alpha_{WT}+t_i\beta_{WT}. \tag{2}
+\]
+This follows by comparing the two coefficients in
+$(L f_T)_i=M_{WT}(\rho-t_i)$.
+Taking $t_i=0$ shows $\alpha_{WT}\ge0$. The $\alpha$ row sums are one,
+and the $\beta$ row sums are zero. For
+$g_W=\gcd\{t_i:i\in W\}$, (2) shows $g_W\alpha_{WT}\in\mathbb Z$.
+Also $g_W\mid s$, by $Bt=s\one-t$ at a vertex of weight zero.
+
+\section{A large component}
+Call a row deterministic if $g_W=1$. Its $\alpha$ row selects a single
+target with entry one, and its $\beta$ entries are integers.
+Rows not of this kind have $g_W\ge3$ and $b_W\ge3a_W$, so their
+total $a_W$ is at most $(s-1)/2$.
+
+There must be a deterministic row targeting itself. Otherwise on the
+deterministic rows draw each arrow whose target is deterministic.
+The underlying graph is three-colorable, since every induced subgraph
+has at most as many edges as vertices and thus has a vertex of degree
+at most two. Some independent class $S$ has $\sum_{W\in S}a_W\ge q/6$,
+so $\pi(S)\gg1$. On this principal submatrix $M=M'$. Its largest
+eigenvalue is at least $\rho\pi(S)-\sqrt\nu$ by the Rayleigh quotient
+of $\one_S$ in the $w$ inner product. Yet its conjugate description
+bounds the largest eigenvalue by $\sqrt\rho$, a contradiction.
+
+Fix such a row $W$. For $T\ne W$ write $k_T=M_{WT}=\beta_{WT}$,
+a nonnegative integer. Put
+\[
+ K=\sum_{T\ne W} k_T,\quad A=\sum_{T\ne W}a_T,\quad
+ b=\sum_{T\ne W}b_T.
+\]
+Thus $M_{WW}=\rho-K$. By the conjugate norm bound
+$K\le\sqrt\rho+\nu$. Applying (1) on the diagonal gives
+\[
+ \frac{\rho A-b}{\rho+\sqrt\nu}\le K
+ \le \frac{\rho A-b}{\rho-\sqrt\nu}< A,
+\]
+since $b\ge A>0$ and $\sqrt\nu<1$. As $b\le s-1+A$, the lower
+bound gives $A\le\sqrt q+O(1)$ and then $A-K<2$. Consequently
+\[
+ A=K+1,\qquad b\ge\rho-\sqrt\nu K,\qquad
+ s=q-O(\sqrt q),\qquad b_W-a_W=O(\sqrt q).
+\]
+
+\newpage
+\section{A second large component}
+For $y\in T\ne W$ we first prove $t_y=O(\sqrt q)$.
+Take a high vertex not neighboring $y$ (possible since $s\sim q$).
+Each of its pairings with the $t_y$ high neighbors of $y$ is
+witnessed by a unique low vertex. At most $b_W-a_W$ pairings
+are witnessed in $W$, and at most $A$ elsewhere since no low vertex
+other than $y$ can witness two of them.
+
+Uniformly in $T\ne W$, (1) gives $M_{TW}\ge q-O(\sqrt q)$,
+using $1-\pi_W=O(q^{-1/2})$ and $w_W/w_T=O(q)$.
+Hence $y$ has at least $(\rho-t_y)M_{TW}/\rho=q-O(\sqrt q)$
+neighbors in $W$. If $t_y>k_T$, none can have weight zero or one,
+by (2) in row $W$. This contradicts $(Lt)_y=s$. We have proved
+$t_y\le k_T$ and therefore $b_T\le k_T a_T$ for every $T\ne W$.
+
+Again by (1), uniformly for these $T$,
+\[
+ k_T=\rho w_T/D+O(q^{-1/2})
+     =a_T-b_T/\rho+O(q^{-1/2}).
+\]
+Indeed $w_T/w_W$ and $1-\pi_W$ are $O(q^{-1/2})$.
+Thus $k_T\le a_T$ by integrality. As $A-K=1$, there is exactly
+one $T$ with $k=k_T=a_T-1$. For this component $b_T=q+O(\sqrt q)$,
+so $k(k+1)\ge b_T$, $k=\sqrt q+O(1)$,
+and $\sum_{V\ne W,T}a_V=O(1)$.
+
+By symmetry with weights and conjugation,
+\[
+ M'_{TW}=k\,\frac{b_W-\nu a_W}{b_T-\nu a_T}=O(1),
+\]
+since $1-\nu=O(q^{-1/2})$ and $b_W-a_W=O(\sqrt q)$.
+For $M_{TW}$ the error in (1) is $O(1)$ since $w_T\asymp q^{3/2}$,
+so $M_{TW}=\rho-\sqrt q+O(1)$. Thus
+\[
+ 1-\alpha_{TW}=\frac{1+o(1)}{\sqrt q}.
+\]
+Since $g_T\alpha_{TW}$ is integral and $g_T\le k$, we have
+$g_T\sim\sqrt q$ and $1-\alpha_{TW}=1/g_T$.
+By (2) the total weights in $T$ seen from each $i\in W$ are $k t_i$,
+so $g_T\mid k$ because $g_W=1$. Hence $g_T=k$, all positive weights
+in $T$ equal $k$, and $b_T=k(k+1)$. In particular $k\mid s$ is odd.
+
+\section{Divisibility}
+Each $i\in W$ has exactly $t_i$ neighbors of positive weight in $T$.
+There are $s(k+1)/k$ such positive vertices, each with the same
+number of neighbors in $W$ and the same sum of their weights by (2).
+Counting incidence and weighted incidence gives these two numbers
+as $k a_W/(k+1)$ and $k b_W/(k+1)$. Write $a_W=(k+1)l$ and
+$b_W=(k+1)m$ with integers $l,m$.
+Now
+\[
+ M_{TW}=k\frac{\rho l-m}{\rho-k},\qquad
+ 1-\frac1k=\alpha_{TW}=\frac{k(kl-m)}{qk-k^2-s},
+\]
+by taking the difference with the conjugate and dividing by
+$\rho-\nu$. Thus $k-1$ divides $kl-m$, and consequently $m-l$.
+Since $m-l=O(1)$ we have $m=l$. It follows that
+$q=k(l+1)+s/k$.
+
+The remaining components have total $a_V=O(1)$ and
+$b_V\le k_Va_V\le a_V^2$. Counting $b_V-a_V$ over all components
+now gives $s-1=k^2-1+O(1)$. As $k\mid s$ we have $s=k^2$.
+Finally $\sum_{V\ne W,T}a_V=q-k-(k+1)l=k-l\ge0$ and
+$q=k(l+2)>k^2$. Odd parity forces $l=k$, as claimed.
+For odd $k>1$ the two factors $k,k+2$ are coprime.
+\end{document}
