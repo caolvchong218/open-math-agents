@@ -1,0 +1,6 @@
+'Erdos1159Audit.two_conics_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1159Audit.line_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1159Audit.unique_line_through_distinct_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1159Audit.unique_point_on_distinct_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1159Audit.quadrangle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1159Audit.no_projective_singular_point' depends on axioms: [propext, Classical.choice, Quot.sound]

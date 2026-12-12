@@ -1,0 +1,2 @@
+'MacMahonCoverage.greedy_nondivisor_after_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MacMahonCoverage.greedy_no_eventual_common_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]

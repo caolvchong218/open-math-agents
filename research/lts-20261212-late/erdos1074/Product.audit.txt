@@ -1,0 +1,2 @@
+'Erdos1074Partial.cofactor_sum_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1074Partial.factor_list_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

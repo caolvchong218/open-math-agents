@@ -1,0 +1,7 @@
+import TwoConics
+#print axioms Erdos1159Audit.two_conics_block
+#print axioms Erdos1159Audit.line_profile
+#print axioms Erdos1159Audit.unique_line_through_distinct_points
+#print axioms Erdos1159Audit.unique_point_on_distinct_lines
+#print axioms Erdos1159Audit.quadrangle_certificate
+#print axioms Erdos1159Audit.no_projective_singular_point
