@@ -1,0 +1,195 @@
+{
+  "recurrence": {
+    "dimensions_checked": 512,
+    "beta_6": "26/47",
+    "all_match": true
+  },
+  "pairing_examples": [
+    {
+      "inputs": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "minimum": "3650/6527"
+    },
+    {
+      "inputs": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4"
+      ],
+      "minimum": "7876/14277"
+    },
+    {
+      "inputs": [
+        "2/3",
+        "2/3",
+        "2/3",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "minimum": "961/1822"
+    }
+  ],
+  "expansion": [
+    {
+      "h": 1,
+      "m": 2,
+      "checked_dimensions": 2,
+      "max_abs_residual": "43/2688",
+      "max_abs_residual_decimal": 0.015997023809523808,
+      "worst_k": 1,
+      "proved_finite_remainder_bound": "1/48",
+      "max_scaled_error": "1/42",
+      "max_scaled_error_decimal": 0.023809523809523808,
+      "leading_maximum": "1/144"
+    },
+    {
+      "h": 2,
+      "m": 4,
+      "checked_dimensions": 4,
+      "max_abs_residual": "35401/2204160",
+      "max_abs_residual_decimal": 0.016060993757259,
+      "worst_k": 3,
+      "proved_finite_remainder_bound": "1/24",
+      "max_scaled_error": "128/4305",
+      "max_scaled_error_decimal": 0.029732868757259,
+      "leading_maximum": "1/72"
+    },
+    {
+      "h": 3,
+      "m": 8,
+      "checked_dimensions": 8,
+      "max_abs_residual": "335721/22538240",
+      "max_abs_residual_decimal": 0.0148956174040209,
+      "worst_k": 7,
+      "proved_finite_remainder_bound": "11/192",
+      "max_scaled_error": "3040/84723",
+      "max_scaled_error_decimal": 0.03588163780791521,
+      "leading_maximum": "1/48"
+    },
+    {
+      "h": 4,
+      "m": 16,
+      "checked_dimensions": 16,
+      "max_abs_residual": "1532365/107421696",
+      "max_abs_residual_decimal": 0.014264948860982422,
+      "worst_k": 7,
+      "proved_finite_remainder_bound": "13/192",
+      "max_scaled_error": "1051136/25047225",
+      "max_scaled_error_decimal": 0.041966165912591114,
+      "leading_maximum": "1/36"
+    },
+    {
+      "h": 5,
+      "m": 32,
+      "checked_dimensions": 32,
+      "max_abs_residual": "18736650749/1350763839488",
+      "max_abs_residual_decimal": 0.013871152159434495,
+      "worst_k": 23,
+      "proved_finite_remainder_bound": "19/256",
+      "max_scaled_error": "65728/1359789",
+      "max_scaled_error_decimal": 0.04833691109429478,
+      "leading_maximum": "5/144"
+    },
+    {
+      "h": 6,
+      "m": 64,
+      "checked_dimensions": 64,
+      "max_abs_residual": "60650201176687/4463976943845376",
+      "max_abs_residual_decimal": 0.01358658477398888,
+      "worst_k": 55,
+      "proved_finite_remainder_bound": "5/64",
+      "max_scaled_error": "2882125824/52466927705",
+      "max_scaled_error_decimal": 0.05493223922324956,
+      "leading_maximum": "1/24"
+    },
+    {
+      "h": 7,
+      "m": 128,
+      "checked_dimensions": 128,
+      "max_abs_residual": "175925324597908301/13113685688485150720",
+      "max_abs_residual_decimal": 0.013415398902871722,
+      "worst_k": 119,
+      "proved_finite_remainder_bound": "247/3072",
+      "max_scaled_error": "175573344256/2848080087195",
+      "max_scaled_error_decimal": 0.06164621038761506,
+      "leading_maximum": "7/144"
+    },
+    {
+      "h": 8,
+      "m": 256,
+      "checked_dimensions": 256,
+      "max_abs_residual": "1911977841838190515013/143522582070704079896576",
+      "max_abs_residual_decimal": 0.013321790997992815,
+      "worst_k": 247,
+      "proved_finite_remainder_bound": "251/3072",
+      "max_scaled_error": "45365357965606912/662572267284346881",
+      "max_scaled_error_decimal": 0.06846854329044547,
+      "leading_maximum": "1/18"
+    },
+    {
+      "h": 9,
+      "m": 512,
+      "checked_dimensions": 512,
+      "max_abs_residual": "103005314831360052436607/7759765665625285375033344",
+      "max_abs_residual_decimal": 0.013274281630392487,
+      "worst_k": 247,
+      "proved_finite_remainder_bound": "1013/12288",
+      "max_scaled_error": "449809345577156608/5970929907088542327",
+      "max_scaled_error_decimal": 0.07533321485538692,
+      "leading_maximum": "1/16"
+    },
+    {
+      "h": 10,
+      "m": 1024,
+      "checked_dimensions": 1024,
+      "max_abs_residual": "2043447593934780750045238803083/154230459823418350343397499207680",
+      "max_abs_residual_decimal": 0.013249312725089234,
+      "worst_k": 759,
+      "proved_finite_remainder_bound": "509/6144",
+      "max_scaled_error": "1219986752432126195400704/14834790753762516618344445",
+      "max_scaled_error_decimal": 0.08223821776001145,
+      "leading_maximum": "5/72"
+    },
+    {
+      "h": 11,
+      "m": 2048,
+      "checked_dimensions": 2048,
+      "max_abs_residual": "401599304843948974846302101897700347/30340567612004693559582791568080240640",
+      "max_abs_residual_decimal": 0.013236380742100892,
+      "worst_k": 1527,
+      "proved_finite_remainder_bound": "1361/16384",
+      "max_scaled_error": "71445123882781251079241728/801339599440817925313000641",
+      "max_scaled_error_decimal": 0.0891571113328685,
+      "leading_maximum": "11/144"
+    },
+    {
+      "h": 12,
+      "m": 4096,
+      "checked_dimensions": 4096,
+      "max_abs_residual": "3050820242274225944566609663302992274263/230605984355646507326184489958674385600512",
+      "max_abs_residual_decimal": 0.013229579669403429,
+      "worst_k": 3063,
+      "proved_finite_remainder_bound": "1363/16384",
+      "max_scaled_error": "1530926103891652758808935241089024/15932302347664913431866293037787471",
+      "max_scaled_error_decimal": 0.09608944586191775,
+      "leading_maximum": "1/12"
+    }
+  ],
+  "status": "All exact rational checks passed. The general theorem is proved separately."
+}

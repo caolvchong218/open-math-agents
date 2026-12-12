@@ -1,0 +1,7 @@
+Enclosure.lean:93:22: error(lean.unknownIdentifier): Unknown constant `Nat.one_le_factorial`
+Enclosure.lean:128:4: error: Type mismatch: After simplification, term
+  hround
+ has type
+  ↑D * ((↑(N + 2).factorial - 1)⁻¹ * 2) < ↑(D * 2 / ((N + 2).factorial - 1)) + 1
+but is expected to have type
+  ↑D * (2 / (↑(N + 2).factorial - 1)) < ↑(D * 2 / ((N + 2).factorial - 1)) + 1

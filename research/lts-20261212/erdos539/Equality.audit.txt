@@ -1,0 +1,5 @@
+.oma/dec12/beta_equality/Equality.lean:17:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Fixed539.beta_eq_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.beta_strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

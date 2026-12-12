@@ -1,0 +1,2 @@
+'Erdos68AccumulatorSpec.accumulate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos68AccumulatorSpec.upper_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

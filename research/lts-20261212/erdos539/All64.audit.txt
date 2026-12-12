@@ -1,0 +1,7 @@
+'Fixed539.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.sound_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.valid64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.beta_le64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.beta_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.unique64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed539.Certificate.optimal_split_le64' depends on axioms: [propext, Classical.choice, Quot.sound]

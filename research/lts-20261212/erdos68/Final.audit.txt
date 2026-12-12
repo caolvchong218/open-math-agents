@@ -1,0 +1,1 @@
+'Erdos68Certificate.denominator_at_least_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]

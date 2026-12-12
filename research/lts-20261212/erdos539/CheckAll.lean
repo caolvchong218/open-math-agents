@@ -1,0 +1,14 @@
+import SharpCoefficients
+import Propagation
+
+#print axioms Dyadic539Audit.interpolation_gap
+#print axioms Dyadic539Audit.orbit_quadratic_left
+#print axioms Dyadic539Audit.orbit_quadratic_right
+#print axioms Dyadic539Audit.denominator_bounds
+#print axioms Dyadic539Audit.coefficient_bounds
+#print axioms Dyadic539Audit.coefficient_identity
+#print axioms Dyadic539Audit.sixth_coefficient_bound
+#print axioms Dyadic539Audit.twelfth_error_budget_exact
+#print axioms Dyadic539Audit.twelfth_local_error_bound
+#print axioms Dyadic539Audit.twelfth_accumulated_error
+#print axioms Dyadic539Audit.propagation_defect

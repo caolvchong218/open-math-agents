@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\title{Audit of the dyadic exponent recurrence\\and an explicit remainder bound}
+\author{Research supplement, AI-assisted mathematical audit}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+This note independently checks the arguments in \texttt{Trees.tex} and
+\texttt{Dyadic.tex} dated 2 December 2026. No error was found in their
+optimal-tree argument or asymptotic constants. The proof below supplies
+details at the two delicate points (tree exchange and concave pairing), and
+replaces the unspecified second-order remainder by the explicit uniform bound
+$1/(12m^2)$.
+It concerns only the recurrence below. Its interpretation as the sharp
+fixed-dimensional exponent uses the earlier research development; it does
+not settle the unrestricted Erd\H{o}s problem 539.
+
+\section{Statement}
+Put
+\[
+ g(z)=\frac{z}{1+z},\qquad b_1=1,\qquad
+ b_d=\min_{1\le a<d} g(b_a+b_{d-a})\quad(d\ge2).
+\]
+For $d\ge1$, write $m=2^h\le d<2^{h+1}$, $t=(d-m)/m$, and
+\[
+ u_j=\frac{2^j}{2^{j+1}-1},\qquad
+ H(x)=\{x\}(1-\{x\}),\qquad
+ E_h(t)=b_d-(1-t)u_h-tu_{h+1}.
+\]
+Here $t$ belongs to the dyadic grid $\{0,1/m,\ldots,(m-1)/m\}$.
+
+\begin{theorem}\label{thm:main}
+The following assertions hold.
+\begin{enumerate}
+\item An optimal split for $d\ge2$ is
+\[
+ a=\begin{cases}m/2,&d\le3m/2,\\m,&d>3m/2.\end{cases}
+\]
+\item The interpolation error is nonnegative, and
+\[
+ 0\le m^2 E_h(t)\le\frac{h}{32},\qquad
+ \left|m^2 E_h(t)-\frac1{32}\sum_{\ell=0}^{h-1}H(2^\ell t)\right|
+ \le\frac1{12}.
+\]
+\item Consequently,
+\[
+ d(b_d-1/2)=\frac{(1+t)(2-t)}8+O\!\left(\frac{\log d}{d}\right),
+\]
+whose subsequential limits are exactly $[1/4,9/32]$. Moreover,
+\[
+ \left|m^2\max_{m\le d<2m}E_h((d-m)/m)-\frac h{144}\right|
+ \le\frac{19}{192}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Why an optimal tree has only two leaf depths}
+A full binary tree with $d$ leaves represents a candidate for $b_d$:
+each leaf has value $1$, and each internal vertex applies $g$ to the sum of
+its children's values. Conversely, every choice in the recurrence gives
+such a tree. There are finitely many tree shapes with $d$ leaves, so the
+minimum is attained. By induction, every value belongs to $(1/2,1]$.
+If the nearest leaf below a vertex has distance at least $j$, its value is
+at most $u_j$, since $u_0=1$ and $u_j=g(2u_{j-1})$.
+
+Suppose the least leaf depth is $r$, and the greatest is $L\ge r+2$.
+A deepest leaf has a sibling that is also a leaf. Collapse that sibling
+pair to a single leaf. The value at depth $L-1$ increases from $2/3$ to $1$.
+Every ancestor has input sum at least $1$, so $g'\le1/4$ along the change.
+The increase at the root is at most
+\[
+ \frac13\,4^{-(L-1)}\le\frac13\,4^{-(r+1)}.
+\]
+The original leaf at depth $r$ is unaffected by this collapse. Split it
+into two leaves, thereby reducing its value from $1$ to $2/3$. The tree
+after the collapse still has no leaf above depth $r$. The $j$th ancestor
+of the leaf being split therefore has value at most $u_j$, throughout
+this second change. Because $g'(z)=(1-g(z))^2$, the root decreases by at
+least
+\[
+ \frac13\prod_{j=1}^r(1-u_j)^2
+ =\frac1{3(2^{r+1}-1)^2}>
+ \frac13\,4^{-(r+1)}.
+\]
+The number of leaves was preserved, and the root strictly decreased.
+Thus an optimal tree has leaf depths differing by at most one.
+
+If its shallowest depth is $h$, all $2^h$ positions at that depth occur;
+some are leaves and the others each split into two leaves. Writing $k$
+for the number split gives $d=2^h+k$, with $0\le k<2^h$. Hence $m=2^h$
+is precisely the largest power of two at most $d$.
+
+\section{Why split leaves can be grouped together}
+For $2^j$ positive inputs, let $F_j$ be the minimum root value over all
+permutations of the inputs in a complete binary tree of height $j$.
+Each fixed arrangement is coordinatewise increasing and concave: this
+follows by composition, because $g$ is increasing and concave. A finite
+minimum of concave functions is concave, and a minimum of increasing
+functions is increasing. Thus $F_j$ is symmetric, increasing and concave.
+
+For any chosen bottom-level pairing, let its pair sums be $s_1,\ldots,s_q$.
+Optimizing the arrangement above that level gives
+\[
+ \Phi(s_1,\ldots,s_q)=F_{j-1}(g(s_1),\ldots,g(s_q)).
+\]
+This function is again symmetric and concave; here its concavity uses
+both the concavity and the coordinatewise monotonicity of $F_{j-1}$.
+
+Take the two smallest inputs $a\le b$. If their current partners are
+$c,d'$, respectively, replace the two pairs by $(a,b)$ and $(c,d')$.
+The old pair sums $a+c,b+d'$ both lie between $a+b$ and $c+d'$ and have
+the same total. Therefore their ordered pair is a convex combination of
+$(a+b,c+d')$ and its swap. Symmetry and concavity of $\Phi$ imply that
+the new pairing cannot increase the optimized root value. Fix this pair
+and repeat on the remaining inputs. An optimum therefore pairs sorted
+neighbors. The resulting values remain sorted, so the same rule applies
+at each higher level.
+
+At depth $h$ in the tree from the previous section there are $k=d-m$
+inputs equal to $2/3$ and $m-k$ inputs equal to $1$. They may therefore
+be placed in that order and paired consecutively at every level.
+If $k\le m/2$, the right root subtree has $m/2$ leaves. If $k>m/2$,
+the left root subtree has $m$ leaves. This proves the optimal split in
+Theorem~\ref{thm:main}, including the equality case.
+
+\section{Exact error recurrence}
+Consider a complete scaffold with $2^j$ bottom positions, of which the
+first $s2^j$ are split once more. Let its value be
+\[
+ V_j(s)=(1-s)u_j+s u_{j+1}+E_j(s),
+ \qquad s\in\{0,2^{-j},\ldots,1\}.
+\]
+Pure subtrees have $E_j(0)=E_j(1)=0$, and $E_0=0$ on its two-point domain.
+At most one child is mixed. Its split fraction is $\{2s\}$; when both
+children are pure its error is zero, so the same notation remains valid.
+
+For $j\ge1$, put $x=2^j$, $y=x^{-1}$, and
+\[
+ a=2u_{j-1}=\frac1{1-y},\qquad
+ b=2u_j=\frac1{1-y/2},\qquad z=(1-s)a+sb.
+\]
+The sum of the two children's actual values is $S=z+e$, where
+$e=E_{j-1}(\{2s\})$. Direct algebra gives the interpolation gap
+\[
+ g(z)-(1-s)g(a)-sg(b)
+ =\frac{s(1-s)(a-b)^2}{(1+a)(1+b)(1+z)}.
+\]
+Also $g(S)-g(z)=e/((1+z)(1+S))$. Thus, writing $A_j=4^jE_j$, we obtain
+\begin{equation}\label{eq:rec}
+ A_j(s)=\lambda_j(s)A_{j-1}(\{2s\})+c_j(s)H(s),
+\end{equation}
+where
+\[
+ \lambda_j(s)=\frac4{(1+z)(1+S)},\qquad
+ c_j(s)=\frac1{(1-y)(2-y)^2(4-y)(1+z)}.
+\]
+These formulas also apply at $s=0,1$ with zero error terms.
+Nonnegativity of all $E_j$ follows by induction from this recurrence.
+Both actual children have value at most $u_{j-1}$, so $1\le z\le S\le a$.
+It follows that
+\begin{equation}\label{eq:lambda}
+ 0\le1-\lambda_j(s)
+ \le1-\left(\frac{2(1-y)}{2-y}\right)^2
+ \le\frac43y.
+\end{equation}
+
+\section{Uniform coefficient bounds without differentiation}
+Regard $c_j(s)$ as the function $c(y,s)$ on $0\le y\le1/2$, $0\le s\le1$.
+Cancellation in its denominator gives
+\[
+ c(y,s)=\frac1{D(y,s)},\qquad
+ D(y,s)=(2-y)(4-y)\big((2-y)^2-sy\big).
+\]
+The three factors lie respectively in $[3/2,2]$, $[7/2,4]$ and
+$[7/4,4]$. Thus $147/16\le D\le32$, and in particular
+\[
+ \frac1{32}\le c(y,s)\le\frac{16}{147}<\frac18.
+\]
+We will also need the sharper bound $c(y,s)-1/32\le y/6$.
+Since $s\le1$,
+\[
+ D(y,s)\ge D(y,1)=(1-y)(2-y)(4-y)^2.
+\]
+The following polynomial identity is a positivity certificate:
+\[
+ (3+16y)D(y,1)-96=yQ(y),
+\]
+where
+\begin{align*}
+ Q(y)={}&320(1-2y)^4+1662y(1-2y)^3\\
+       &+2931y^2(1-2y)^2+1847y^3(1-2y)+162y^4.
+\end{align*}
+Every term is nonnegative on $0\le y\le1/2$. Therefore
+$(3+16y)D(y,s)\ge96$, which is precisely
+\[
+ \frac1{D(y,s)}\le\frac{3+16y}{96}=\frac1{32}+\frac y6.
+\]
+Using $0\le H\le1/4$ in \eqref{eq:rec} first proves
+$0\le A_j(s)\le j/32$. Equations \eqref{eq:rec} and \eqref{eq:lambda}
+then give the explicit local error estimate
+\[
+ \left|A_j(s)-A_{j-1}(\{2s\})-\frac{H(s)}{32}\right|
+ \le\frac43\,2^{-j}\frac{j-1}{32}+\frac{2^{-j}}6\frac14
+ =\frac{j}{24\cdot2^j}.
+\]
+Iterating along the doubling map and summing yields
+\[
+ \left|A_h(t)-\frac1{32}\sum_{\ell=0}^{h-1}H(2^\ell t)\right|
+ \le\sum_{j=1}^{h}\frac{j}{24\cdot2^j}
+ =\frac1{12}-\frac{h+2}{24\cdot2^h}\le\frac1{12}.
+\]
+The finite-sum identity follows either by induction or by subtracting the
+tail of the differentiated geometric series. This proves the explicit
+second-order estimate, including the stronger finite-$h$ remainder.
+
+\section{The oscillation and its maximum}
+Since
+\[
+ u_h=\frac12+\frac1{4m}+O(m^{-2}),\qquad
+ u_{h+1}=\frac12+\frac1{8m}+O(m^{-2}),
+\]
+the first-order assertion follows from $E_h=O(hm^{-2})$. The continuous
+function $(1+t)(2-t)/8$ maps $[0,1]$ onto $[1/4,9/32]$; the dyadic grids
+are dense and the error tends to zero. This proves the exact set of
+subsequential limits.
+
+For the second-order maximum, direct evaluation on $[0,1/2]$ gives
+\[
+ \frac{2H(x)+H(2x)}3=\frac{4x}{3}-2x^2\le\frac29.
+\]
+Symmetry under $x\mapsto1-x$ proves this for all $x\in\R$. Summing along
+an orbit shows
+\[
+ \sum_{\ell=0}^{h-1}H(2^\ell t)
+ \le\frac{2h}{9}+\frac{H(t)-H(2^ht)}3
+ \le\frac{2h}{9}+\frac1{12}.
+\]
+The orbit of $1/3$ alternates between $1/3$ and $2/3$, where $H=2/9$.
+Choose a nearest grid point $t=k/2^h$ to $1/3$. The periodic function $H$
+is $1$-Lipschitz, so its orbit sum differs from $2h/9$ by at most
+\[
+ \sum_{\ell=0}^{h-1}2^\ell|t-1/3|<\frac12.
+\]
+Together with the remainder bound, these estimates give
+\[
+ \frac h{144}-\frac{19}{192}
+ \le \max_t A_h(t)
+ \le\frac h{144}+\frac{11}{128}.
+\]
+The symmetric bound in Theorem~\ref{thm:main} follows because
+$11/128<19/192$.
+
+\section{Reproducible checks and limits of verification}
+The adjacent \texttt{audit.py} uses exact rational arithmetic. Its saved
+output is \texttt{results.json}. It checks:
+\begin{itemize}
+\item the original minimum-over-all-splits recurrence against the proposed
+split for every $1\le d\le512$, including $b_6=26/47$;
+\item all balanced recursive partitions for three eight-input examples,
+against sorted-neighbor pairing;
+\item the explicit expansion bound at every dimension $2\le d\le8191$.
+\end{itemize}
+Every check passed. The largest observed absolute scaled remainder was
+about $0.016061$, below the proved uniform bound $1/12$. These finite checks
+are supporting evidence, not the proof for unbounded dimensions.
+
+The general tree argument and its connection to the error recurrence above
+remain paper proofs. Companion Lean modules check the algebraic core:
+the interpolation-gap identity, both quadratic orbit inequalities, the
+coefficient bounds (including the displayed polynomial certificate), the
+propagation-factor estimate, the local error bound, and exact finite error
+accumulation. They do not identify the paper's tree values with formal
+objects satisfying every hypothesis; the full theorem is therefore not
+claimed as a Lean theorem. The earlier
+\texttt{FixedBeta.lean} defines the recurrence and proves its elementary
+minimum and range properties, but does not establish the tree optimizer or
+the asymptotic expansion. This audit is an additional AI-assisted check,
+not external peer review and not a claim of priority in the literature.
+\end{document}

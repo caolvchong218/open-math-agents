@@ -1,0 +1,1 @@
+'Erdos68Certificate.decimal_comparison' does not depend on any axioms

@@ -1,0 +1,1 @@
+'Erdos68Witness.binary_value' does not depend on any axioms

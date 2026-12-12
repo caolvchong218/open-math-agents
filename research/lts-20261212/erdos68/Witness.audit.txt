@@ -1,0 +1,5 @@
+'Erdos68Witness.determinant' does not depend on any axioms
+'Erdos68Witness.lower_endpoint' does not depend on any axioms
+'Erdos68Witness.upper_endpoint' does not depend on any axioms
+'Erdos68Witness.denominator_bound' does not depend on any axioms
+'Erdos68Witness.mediant_inside' does not depend on any axioms
