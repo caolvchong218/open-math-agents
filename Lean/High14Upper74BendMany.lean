@@ -1,0 +1,155 @@
+import High14Upper74BendPrice
+namespace E151Next.Frontier14.Slope.Bend
+open E151Bounded SimpleGraph Finset OMA.R_Erdos151_erdos_151_R3
+open E151Next.HighSwap E151Next.Outside E151Next.Outside.Labels
+open E151Next.Outside.Counting E151Next.Outside.Flexible14
+open E151Next.NearFlow (bareCore spill cross rough)
+open E151Next.NearFlow.Press22 (spokes spokes_ind spokes_link)
+open scoped Classical
+variable {n : ℕ} (G : SimpleGraph (Fin n)) {U W : Finset (Fin n)}
+    {z h k a b w v x y : Fin n}
+open Doubled (doubles)
+
+
+
+private lemma row_count (T : Setup G W z h k a b) (s : ℕ) (lim : s ≤ 2)
+    (act : s = 2 → a ≠ b → ¬ G.Adj h b ∨ ¬ G.Adj k b) :
+    (N G h ∩ W).card + (N G k ∩ W).card + s ≤
+      13 + (winners G W a b h k).card + (if a = b then 0 else 1) := by
+  have bare (v : Fin n) (hv : v ∈ N G z ∩ W) :
+      (N G v ∩ W).card ≤ (rows G W a b v).card +
+        (({a,b} : Finset (Fin n)).filter (G.Adj v)).card := by
+    have inc : N G v ∩ W ⊆ rows G W a b v ∪ (({a,b} : Finset (Fin n)).filter (G.Adj v)) := by
+      intro x hx
+      by_cases ex : x ∈ ({a,b} : Finset (Fin n))
+      · exact mem_union_right _ (mem_filter.mpr ⟨ex,(memN G).mp (mem_inter.mp hx).1⟩)
+      exact mem_union_left _ (mem_sdiff.mpr ⟨hx,ex⟩)
+    exact (card_le_card inc).trans (card_union_le _ _)
+  have ha := (slot_adj G T.ax).symm
+  have ka : ¬ G.Adj k a := fun e => T.hk (slot_own G T.ax (mem_inter.mp T.kmem).1 e.symm).symm
+  have first := bare h T.hmem
+  have second := bare k T.kmem
+  have tot := T.tally
+  by_cases ab : a = b
+  · subst b
+    rw [card_filter] at first second
+    simp only [insert_eq_of_mem (mem_singleton_self a),sum_singleton,if_pos ha,if_neg ka] at first second
+    rw [if_pos rfl]
+    omega
+  rw [if_neg ab]
+  have sum : (({a,b} : Finset (Fin n)).filter (G.Adj h)).card +
+      (({a,b} : Finset (Fin n)).filter (G.Adj k)).card + s ≤ 4 := by
+    rw [card_filter,card_filter, sum_pair ab, sum_pair ab]
+    have avoid := fun e => act e ab
+    by_cases e : s = 2
+    · have := avoid e
+      split_ifs <;> first | omega | tauto
+    split_ifs <;> omega
+  omega
+
+private lemma second (D : Data G U) (T : (N G z).card = 12)
+    (wa : a ∈ W) (af : a ∈ freeSet G z) (hc : c G z a = 1) :
+    ∃ b ∈ W, b ∈ freeSet G z ∧ ∀ x ∈ W, x ∈ freeSet G z → x = a ∨ x = b := by
+  have cap := free_sperner G (d := 12) D.fail T af
+  rw [hc] at cap
+  have small : (freeSet G z).card ≤ 2 := by simpa using cap
+  by_cases ex : ∃ b ∈ W, b ∈ freeSet G z ∧ b ≠ a
+  · obtain ⟨b,wb,bf,ba⟩ := ex
+    have eq : ({a,b} : Finset (Fin n)) = freeSet G z := by
+      refine eq_of_subset_of_card_le (insert_subset af (singleton_subset_iff.mpr bf)) ?_
+      simpa [ba.symm] using small
+    refine ⟨b,wb,bf,?_⟩
+    intro x _ xf
+    simpa [← eq] using xf
+  exact ⟨a,wa,af,fun x xw xf => .inl (Classical.byContradiction fun e => ex ⟨x,xw,xf,e⟩)⟩
+
+
+lemma many (D : Data G U) (hd : (N G z).card = 12) (wit : NearFlow.Witness22 G U)
+    (wu : W ⊆ U) (zw : z ∉ W)
+    (out : ∀ v ∈ N G z ∩ W, Bare G z v)
+    (cap : ∀ x ∈ W \ N G z, c G z x ≤ 2)
+    (pair : N G z ∩ W = {h,k}) (kh : k ≠ h)
+    (low : ∀ x ∈ W, ∀ v ∈ N G z ∩ W, ¬ Bare G x v)
+    (aslot : a ∈ slot G W z h)
+    (clean : ∀ x ∈ W, ¬ Bare G a x)
+    (wide : 16 ≤ (N G h ∩ W).card + (N G k ∩ W).card)
+    (lis : links G U h ⊆ N G h ∩ W) (kis : links G U k ⊆ N G k ∩ W) :
+    3 ≤ ∑ x ∈ spokes G U a h, bareCore G U x := by
+  have hh : h ∈ N G z ∩ W := by rw [pair];simp
+  have kt : k ∈ N G z ∩ W := by rw [pair];simp
+  have am := mem_sdiff.mp (mem_filter.mp aslot).1
+  have af := slot_free_local G zw (Subset.refl W) low hh aslot
+  have hc : c G z a = 1 := by unfold c;rw [(mem_filter.mp aslot).2,card_singleton]
+  obtain ⟨b,bw,bf,cov⟩ := second G D hd am.1 af hc
+  have T : Setup G W z h k a b := ⟨D.fail,zw,low,hd,pair,kh.symm,out,aslot,cov,cap⟩
+  have ah := slot_adj G aslot
+  have li : 8 ≤ (links G U h).card := D.core.eight h (wu (mem_inter.mp hh).2)
+  have lj := D.core.eight k (wu (mem_inter.mp kt).2)
+  have hbs := card_le_card lis
+  have kbs := card_le_card kis
+  by_cases both : a ≠ b ∧ G.Adj h b ∧ G.Adj k b
+  · obtain ⟨ab,hb,kb⟩ := both
+    have bn : b ∉ N G z := fun m => (out h hh).2 b ((memN G).mp m) hb
+    have hmem : h ∈ (N G z).filter (G.Adj b) :=
+      mem_filter.mpr ⟨(mem_inter.mp hh).1,hb.symm⟩
+    have kmem : k ∈ (N G z).filter (G.Adj b) :=
+      mem_filter.mpr ⟨(mem_inter.mp kt).1,kb.symm⟩
+    have eq : (N G z).filter (G.Adj b) = {h,k} := by
+      symm
+      exact eq_of_subset_of_card_le (insert_subset hmem (singleton_subset_iff.mpr kmem))
+        (by rw [card_pair kh.symm]; exact cap b (mem_sdiff.mpr ⟨bw,bn⟩))
+    have R : Trellis.Rules G W z h k a b :=
+      ⟨T,clean,bw,ab,bf,hb.symm,kb.symm,eq⟩
+    exact (Single.strong G R wu (by omega)).2 wide
+  let F := winners G W a b h k
+  have count := row_count G T 2 (by decide) (by
+    intro _ ab
+    by_contra! both'
+    exact both ⟨ab,both'⟩)
+  have bnot : b ∉ F := by
+    intro m
+    rcases mem_union.mp (mem_filter.mp m).1 with l|l <;>
+      exact (mem_sdiff.mp l).2 (by simp)
+  exfalso
+  have impossible : False := by
+    let Y := if a = b then F else insert b F
+    have inc : Y ⊆ spokes G U a h := by
+      intro x hx
+      by_cases xf : x ∈ F
+      · obtain ⟨xm,prize⟩ := mem_filter.mp xf
+        have xw : x ∈ W := by
+          rcases mem_union.mp xm with l|l <;> exact (mem_inter.mp (mem_sdiff.mp l).1).2
+        exact mem_filter.mpr ⟨wu xw,prize.resolve_left (clean x xw)⟩
+      have ab : a ≠ b := fun eq => xf (by simpa [Y,eq] using hx)
+      have xb : x = b := (mem_insert.mp (show x ∈ insert b F by simpa only [Y,if_neg ab] using hx)).resolve_right xf
+      subst x
+      refine mem_filter.mpr ⟨wu bw,?_⟩
+      have br := clean b bw
+      obtain ⟨q,hq,sub,aq,bq⟩ := free_clique G (d := 12) D.fail hd T.afree bf ab
+      obtain ⟨u,uq,ua,ub⟩ := extra_vertex G hq aq bq ab br
+      have un := (mem_insert.mp ((mem_insert.mp (sub uq)).resolve_left ua)).resolve_left ub
+      have uh := slot_own G aslot un (hq.1.1 aq uq ua.symm)
+      subst u
+      refine ⟨hq.1.1 uq bq ub,hq.1.1 aq bq ab,?_⟩
+      intro v va vh vb
+      obtain ⟨r,rq,miss⟩ := escapes_neighbor G v q hq
+      rcases mem_insert.mp (sub rq) with rfl|rt
+      · exact miss va
+      rcases mem_insert.mp rt with rfl|rn
+      · exact miss vb
+      have ra : r ≠ a := fun e => miss (e.symm ▸ va)
+      exact miss ((slot_own G aslot rn (hq.1.1 aq rq ra.symm)).symm ▸ vh)
+  
+    have yc : Y.card = F.card + (if a = b then 0 else 1) := by
+      unfold Y
+      split <;> simp [bnot]
+    have le := card_le_card inc
+    obtain ⟨E,sub,no,mini,inside⟩ := wit.minimal
+    have limit := Spokes.leave_four E G sub no mini inside (wu (mem_inter.mp hh).2)
+      (spokes_link G (wu am.1) ah) (spokes_ind G U a h)
+    change (N G h ∩ W).card + (N G k ∩ W).card + _ ≤ 13 + F.card + _ at count
+    omega
+  exact impossible
+
+end E151Next.Frontier14.Slope.Bend
+#print axioms E151Next.Frontier14.Slope.Bend.many
